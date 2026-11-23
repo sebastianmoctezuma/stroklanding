@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-22T20:30:00Z",
+  "title": "Design System: STROK",
+  "extensions": {
+    "colorMeta": {
+      "lime": { "role": "primary", "displayName": "Lima Eléctrico", "canonical": "#b6f23a", "tonalRamp": ["oklch(22% 0.05 128)", "oklch(32% 0.08 128)", "oklch(44% 0.12 128)", "oklch(56% 0.16 128)", "oklch(68% 0.19 128)", "oklch(80% 0.20 128)", "oklch(88% 0.21 128)", "oklch(95% 0.08 128)"] },
+      "lime-press": { "role": "primary", "displayName": "Lima Presionado", "canonical": "#a2dc2a", "tonalRamp": ["oklch(20% 0.05 128)", "oklch(30% 0.08 128)", "oklch(42% 0.12 128)", "oklch(54% 0.15 128)", "oklch(66% 0.18 128)", "oklch(76% 0.19 128)", "oklch(85% 0.19 128)", "oklch(94% 0.07 128)"] },
+      "green-dark": { "role": "secondary", "displayName": "Verde Oscuro", "canonical": "#4a7a00", "tonalRamp": ["oklch(18% 0.04 130)", "oklch(28% 0.07 130)", "oklch(38% 0.10 130)", "oklch(50% 0.13 130)", "oklch(62% 0.15 130)", "oklch(74% 0.14 130)", "oklch(85% 0.10 130)", "oklch(95% 0.04 130)"] },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#0b0b0b", "tonalRamp": ["#0b0b0b", "#131313", "#1c1c1e", "#2c2c2e", "#3a3a3c", "#636366", "#a1a1a6", "#f5f5f7"] },
+      "ink-raised": { "role": "neutral", "displayName": "Tinta Elevada", "canonical": "#131313", "tonalRamp": ["#0b0b0b", "#131313", "#1c1c1e", "#2c2c2e", "#3a3a3c", "#636366", "#a1a1a6", "#f5f5f7"] },
+      "paper": { "role": "neutral", "displayName": "Papel", "canonical": "#f5f5f7", "tonalRamp": ["#1c1c1e", "#3a3a3c", "#636366", "#86868b", "#a1a1a6", "#d2d2d7", "#e8e8ed", "#f5f5f7"] },
+      "muted": { "role": "neutral", "displayName": "Gris Medio", "canonical": "#a1a1a6", "tonalRamp": ["#1c1c1e", "#3a3a3c", "#636366", "#86868b", "#a1a1a6", "#d2d2d7", "#e8e8ed", "#f5f5f7"] },
+      "faint": { "role": "neutral", "displayName": "Gris Tenue", "canonical": "#86868b", "tonalRamp": ["#1c1c1e", "#3a3a3c", "#636366", "#86868b", "#a1a1a6", "#d2d2d7", "#e8e8ed", "#f5f5f7"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(245 245 247 / 0.075)" },
+      "line-strong": { "role": "neutral", "displayName": "Hairline Fuerte", "canonical": "rgb(245 245 247 / 0.16)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular del hero y del cierre de contacto; Archivo extendido wdth 118." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección; entran con barrido horizontal." },
+      "title": { "displayName": "Title", "purpose": "Nombres de servicios y pasos del proceso." },
+      "body": { "displayName": "Body", "purpose": "Leads y descripciones en gris medio." },
+      "body-sm": { "displayName": "Body small", "purpose": "Links secundarios, valores de tabla, navegación." },
+      "label": { "displayName": "Label", "purpose": "Rótulos de tabla, franja del hero, footer, folios." },
+      "caption-mono": { "displayName": "Caption mono", "purpose": "Pies de figura Fig. 0n en mayúsculas, cotas, hex del footer." }
+    },
+    "shadows": [
+      { "name": "glass-stack", "value": "inset 0 1px 0 0 rgb(255 255 255 / 0.1), inset 0 -1px 0 0 rgb(255 255 255 / 0.03), 0 10px 30px -12px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.5)", "purpose": "Solo el header de vidrio flotante." },
+      { "name": "lime-lift", "value": "0 6px 16px -8px rgb(0 0 0 / 0.8)", "purpose": "Botón lima grande en reposo." },
+      { "name": "lime-lift-hover", "value": "0 10px 22px -10px rgb(0 0 0 / 0.9)", "purpose": "Botón lima grande en hover." },
+      { "name": "switch-channel", "value": "inset 0 1px 2px rgb(0 0 0 / 0.4)", "purpose": "Canal hundido del selector de idioma." },
+      { "name": "switch-thumb", "value": "inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 3px rgb(0 0 0 / 0.4)", "purpose": "Indicador deslizante del selector de idioma." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Opacidad, trazos de regla, recortes, cambios de vidrio." },
+      { "name": "ease-step", "value": "cubic-bezier(0.34, 1.32, 0.64, 1)", "purpose": "Desplazamientos de una unidad con rebase leve (bloques, reveals, flechas)." },
+      { "name": "block-in", "value": "720ms ease-step, delay 260ms + i*110ms, desde -26px", "purpose": "Ensamblaje del símbolo en Fig. 01." },
+      { "name": "draw", "value": "900ms ease-out, delay 60ms + i*70ms", "purpose": "Trazo de contornos fantasma." },
+      { "name": "reveal", "value": "opacity 700ms ease-out, transform 760ms ease-step (14px), clip-path 1000ms ease-out", "purpose": "Reveal por scroll: fade, wipe, step." },
+      { "name": "rule-trace", "value": "scaleX/scaleY 1100ms ease-out", "purpose": "Las reglas se trazan antes que el contenido." },
+      { "name": "nav-spring", "value": "spring stiffness 520, damping 38-40", "purpose": "Píldora de navegación e indicador de idioma." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (lg)",
+      "kind": "button",
+      "refersTo": "button-primary-lg",
+      "description": "CTA de WhatsApp en hero y contacto: lima sólido, texto negro, flecha diagonal.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span>Escríbenos por WhatsApp</span><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 11.5 11.5 4.5M5.5 4.5h6v6\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 1rem; height: 4rem; padding: 0 1.5rem 0 2rem; border-radius: 9999px; background: var(--lime, #b6f23a); color: var(--ink, #0b0b0b); font-family: var(--font-archivo, Archivo), sans-serif; font-weight: 600; font-size: 1.125rem; text-decoration: none; box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.8); transition: background-color 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary svg { width: 1.05em; height: 1.05em; transition: transform 500ms cubic-bezier(0.34,1.32,0.64,1); } .ds-btn-primary:hover { background: var(--lime-press, #a2dc2a); box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.9); } .ds-btn-primary:hover svg { transform: translate(2px,-2px); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--lime, #b6f23a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button (header)",
+      "kind": "button",
+      "refersTo": "button-primary-sm",
+      "description": "CTA lima chico dentro del header de vidrio.",
+      "html": "<a class=\"ds-btn-primary-sm\" href=\"#\">WhatsApp<svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 11.5 11.5 4.5M5.5 4.5h6v6\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn-primary-sm { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.875rem 0 1rem; border-radius: 9999px; background: var(--lime, #b6f23a); color: var(--ink, #0b0b0b); font-family: var(--font-archivo, Archivo), sans-serif; font-weight: 600; font-size: 0.8125rem; text-decoration: none; transition: background-color 300ms, transform 300ms; } .ds-btn-primary-sm svg { width: 0.875rem; height: 0.875rem; } .ds-btn-primary-sm:hover { background: var(--lime-press, #a2dc2a); } .ds-btn-primary-sm:active { transform: scale(0.97); } .ds-btn-primary-sm:focus-visible { outline: 2px solid var(--lime, #b6f23a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Underline Link",
+      "kind": "custom",
+      "refersTo": "link-underline",
+      "description": "Acción secundaria: texto papel con subrayado hairline y flecha que baja.",
+      "html": "<a class=\"ds-link\" href=\"#\">Ver cómo trabajamos<svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M4 9l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; color: var(--paper, #f5f5f7); text-decoration: underline; text-decoration-color: var(--line-strong, rgb(245 245 247 / 0.16)); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color 150ms; } .ds-link svg { width: 0.875rem; height: 0.875rem; transition: transform 500ms cubic-bezier(0.34,1.32,0.64,1); } .ds-link:hover { text-decoration-color: var(--paper, #f5f5f7); } .ds-link:hover svg { transform: translateY(2px); } .ds-link:focus-visible { outline: 2px solid var(--lime, #b6f23a); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Glass Header Nav",
+      "kind": "nav",
+      "refersTo": "header-glass",
+      "description": "Header flotante de vidrio esmerilado con borde especular, anclas con píldora y CTA lima.",
+      "html": "<div class=\"ds-glass\"><div class=\"ds-glass-row\"><strong class=\"ds-glass-logo\">STROK</strong><nav><a class=\"ds-nav-link is-active\" href=\"#\">Servicios</a><a class=\"ds-nav-link\" href=\"#\">Proceso</a><a class=\"ds-nav-link\" href=\"#\">Contacto</a></nav></div></div>",
+      "css": ".ds-glass { position: relative; max-width: 68rem; border-radius: 1.375rem; background: rgb(22 22 23 / 0.52); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.1), inset 0 -1px 0 0 rgb(255 255 255 / 0.03), 0 10px 30px -12px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.5); } .ds-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(100deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.06) 22%, rgb(255 255 255 / 0.03) 70%, rgb(255 255 255 / 0.22)), linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 55%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; } .ds-glass-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.75rem; height: 3.5rem; padding: 0 0.5rem 0 1.25rem; } .ds-glass-logo { margin-right: auto; color: var(--paper, #f5f5f7); letter-spacing: -0.02em; } .ds-glass nav { display: flex; } .ds-nav-link { position: relative; display: block; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.875rem; color: var(--muted, #a1a1a6); text-decoration: none; transition: color 300ms, background-color 300ms; } .ds-nav-link:hover, .ds-nav-link.is-active { color: var(--paper, #f5f5f7); background: rgb(255 255 255 / 0.07); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08); } .ds-nav-link:focus-visible { outline: 2px solid var(--lime, #b6f23a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "chip",
+      "refersTo": "language-switch",
+      "description": "Selector ES/EN: canal hundido con indicador elevado.",
+      "html": "<div class=\"ds-lang\" role=\"group\"><button class=\"ds-lang-btn is-on\" aria-pressed=\"true\">es</button><button class=\"ds-lang-btn\" aria-pressed=\"false\">en</button></div>",
+      "css": ".ds-lang { display: inline-flex; padding: 2px; border-radius: 9999px; background: rgb(255 255 255 / 0.05); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4); } .ds-lang-btn { height: 2rem; min-width: 2.5rem; padding: 0 0.625rem; border: 0; border-radius: 9999px; background: transparent; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--faint, #86868b); cursor: pointer; transition: color 300ms; } .ds-lang-btn:hover { color: var(--paper, #f5f5f7); } .ds-lang-btn.is-on { color: var(--paper, #f5f5f7); background: rgb(255 255 255 / 0.11); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 3px rgb(0 0 0 / 0.4); } .ds-lang-btn:focus-visible { outline: 2px solid var(--lime, #b6f23a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Rule",
+      "kind": "custom",
+      "refersTo": "section-rule",
+      "description": "Cabecera de sección: hairline con cruces de registro y folio asentado a la derecha.",
+      "html": "<div class=\"ds-rule\"><span class=\"ds-rule-line\"></span><p class=\"ds-rule-folio\"><span>01</span>Servicios</p><span class=\"ds-rule-tail\"></span><svg class=\"ds-rule-x ds-l\" viewBox=\"0 0 13 13\" stroke=\"currentColor\"><path d=\"M0 6.5h13M6.5 0v13\"/></svg><svg class=\"ds-rule-x ds-r\" viewBox=\"0 0 13 13\" stroke=\"currentColor\"><path d=\"M0 6.5h13M6.5 0v13\"/></svg></div>",
+      "css": ".ds-rule { position: relative; display: flex; align-items: center; } .ds-rule-line { flex: 1; height: 1px; background: var(--line-strong, rgb(245 245 247 / 0.16)); } .ds-rule-tail { width: 0.75rem; height: 1px; background: var(--line-strong, rgb(245 245 247 / 0.16)); } .ds-rule-folio { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; padding: 0 1.25rem 0 1rem; font-size: 0.75rem; color: var(--faint, #86868b); } .ds-rule-folio span { font-family: var(--font-geist-mono, ui-monospace), monospace; font-variant-numeric: tabular-nums; color: var(--paper, #f5f5f7); } .ds-rule-x { position: absolute; top: 50%; width: 13px; height: 13px; color: var(--faint, #86868b); } .ds-l { left: 0; transform: translate(-50%,-50%); } .ds-r { right: 0; transform: translate(50%,-50%); }"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "card",
+      "refersTo": "spec-table",
+      "description": "Lo que incluye un servicio: rótulo y filas de valor separadas por hairlines.",
+      "html": "<dl class=\"ds-spec\"><dt>Incluye</dt><dd>Plataformas web</dd><dd>Apps internas</dd><dd>Paneles de control</dd></dl>",
+      "css": ".ds-spec { margin: 0; max-width: 18rem; } .ds-spec dt { padding-bottom: 0.5rem; font-size: 0.8125rem; color: var(--faint, #86868b); } .ds-spec dd { margin: 0; padding: 0.5rem 0; border-top: 1px solid var(--line, rgb(245 245 247 / 0.075)); font-size: 0.9375rem; line-height: 1.375; color: rgb(245 245 247 / 0.85); }"
+    },
+    {
+      "name": "Figure Caption",
+      "kind": "custom",
+      "refersTo": "figure-plate",
+      "description": "Pie de figura técnica en mono mayúsculas sobre borde hairline.",
+      "html": "<figcaption class=\"ds-figcap\"><span>Fig. 01 · Sistema modular</span><span>Proyección 2:1</span></figcaption>",
+      "css": ".ds-figcap { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line, rgb(245 245 247 / 0.075)); font-family: var(--font-geist-mono, ui-monospace), monospace; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--faint, #86868b); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Hoja de Especificación",
+    "overview": "La página es una lámina técnica de un manual de identidad: fondo negro, retícula de 12 columnas trazada con hairlines, secciones numeradas sobre una regla con marcas de registro, figuras con cotas y pies en monoespaciada. STROK demuestra precisión con la página misma; nada es adorno si no es también medida. La densidad es baja y la asimetría es deliberada: el texto ocupa ~7–8 columnas a la izquierda y el vacío a la derecha carga una figura o queda en silencio.\n\nEl lenguaje formal sale del símbolo: bloques isométricos en proyección 2:1. Los glifos de servicios, la pila del proceso y las figuras usan esa misma geometría, siempre en `paper` sobre `ink`, sólido para lo nuevo o activo y contorno para el resto. El único color fuera de la escala de grises es el lima, y solo vive en botones de acción, foco y selección.\n\nEl movimiento avanza por pasos de una unidad, rebasa apenas y se asienta; las reglas se trazan primero y el contenido entra después. Nada flota en loop. Visualmente se rechazan los degradados llamativos y las ilustraciones genéricas (compromiso de marca en PRODUCT.md).",
+    "keyCharacteristics": [
+      "Negro único (#0b0b0b) con retícula de hairlines al 7.5% visible bajo toda la página.",
+      "Display de Archivo extendido (wdth 118) alineado a la izquierda a escala arquitectónica.",
+      "Lima sólido con texto negro, solo en acciones.",
+      "Geometría isométrica 2:1 como único sistema de iconografía.",
+      "Cotas, marcas de registro y pies \"Fig. 0n\" como sistema, no decoración.",
+      "Header flotante de vidrio esmerilado como única superficie elevada."
+    ],
+    "rules": [
+      { "name": "The Lime Is Action Rule", "body": "El lima solo aparece como relleno de botón con texto negro, como foco o como selección. Nunca como color de texto, borde decorativo ni fondo de sección. Nunca texto lima sobre fondo claro.", "section": "colors" },
+      { "name": "The One Black Rule", "body": "No hay temas claros ni grises de fondo intermedios: la profundidad tonal se limita a `ink` y `ink-raised`.", "section": "colors" },
+      { "name": "The Two Widths Rule", "body": "El display siempre va extendido (wdth 118, -0.035em) y semibold; el cuerpo nunca. No mezclar pesos de display ni usar un tercer ancho.", "section": "typography" },
+      { "name": "The Mono Measures Rule", "body": "Geist Mono es para medidas, números y pies de figura. No se usa para titulares ni para párrafos.", "section": "typography" },
+      { "name": "The Sheet Grid Rule", "body": "Todo bloque se alinea a una columna de la retícula visible; si algo no cae en una línea de la retícula, está mal colocado.", "section": "layout" },
+      { "name": "The One Glass Rule", "body": "El vidrio esmerilado (blur 22px, saturate 170%) es exclusivo del header flotante. Las secciones y tarjetas no llevan vidrio ni sombra.", "section": "elevation" },
+      { "name": "The Sharp Sheet, Soft Controls Rule", "body": "El contenido y las figuras no se redondean; solo los controles interactivos son cápsulas.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do dibujar toda iconografía nueva como bloques isométricos 2:1 con trazo 1.25 en `paper`, sólido solo en la cara que importa.",
+      "Do abrir cada sección numerada con la regla de registro y su folio; trazar la regla antes de mostrar el contenido.",
+      "Do usar `ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) para opacidad, trazos y recortes, y `ease-step` (cubic-bezier(0.34, 1.32, 0.64, 1)) para desplazamientos de una unidad con rebase.",
+      "Do dejar el contenido visible sin JS y anular toda animación con `prefers-reduced-motion`.",
+      "Do alinear cada bloque a la retícula de 12 columnas y mantener la asimetría izquierda."
+    ],
+    "donts": [
+      "Don't usar lima como texto, borde, fondo de sección o adorno; nunca texto lima sobre fondo claro.",
+      "Don't introducir degradados llamativos ni ilustraciones genéricas.",
+      "Don't aplicar vidrio, sombras o radio a tarjetas o secciones de contenido; el vidrio es solo del header.",
+      "Don't animar en loop ni hacer flotar elementos; todo movimiento termina asentado.",
+      "Don't centrar el hero ni volver a la fila de tres tarjetas; los servicios son filas de especificación separadas por hairlines."
+    ]
+  }
+}

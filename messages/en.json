@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "title": "STROK | Custom Software Studio in Tampico, Mexico",
+    "description": "Software studio based in Tampico, Mexico. We build custom software, process automation and AI for companies and founders ready to scale.",
+    "ogAlt": "STROK, custom software studio"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "STROK, go to top",
+    "services": "Services",
+    "process": "Process",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "WhatsApp",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode"
+  },
+  "whatsapp": {
+    "message": "Hi STROK, I'd like to book a discovery session.",
+    "float": "Message us on WhatsApp"
+  },
+  "hero": {
+    "title": "We build custom software for companies and founders ready to scale.",
+    "lead": "Systems, automation and artificial intelligence built around how you operate. It all starts with a complimentary discovery session.",
+    "cta": "Message us on WhatsApp",
+    "secondary": "See how we work",
+    "figureCaption": "STROK symbol: an S made of blocks",
+    "location": "Software Studio · Tampico, Mexico"
+  },
+  "problems": {
+    "title": "Sound familiar?",
+    "lead": "Each one costs you hours, sales and customers, every single day. The expensive part isn't fixing it. It's staying like this.",
+    "items": [
+      "Your inventory lives in a spreadsheet only one person understands.",
+      "You enter the same data in three different places.",
+      "Your sales team quotes over WhatsApp and nobody knows what closed.",
+      "Monthly reports take days of work.",
+      "You pay for generic software that does not fit how you work.",
+      "You are growing, but your processes are still manual."
+    ],
+    "cta": "Tell us what you need",
+    "intro": "Your business is growing, but…",
+    "short": [
+      "inventory lives in a spreadsheet.",
+      "you enter the same data three times.",
+      "quotes get lost in WhatsApp.",
+      "reports take days.",
+      "your software doesn’t fit how you work.",
+      "everything is still manual."
+    ]
+  },
+  "services": {
+    "title": "What we build",
+    "lead": "Three kinds of software, built to the same standard as a product of our own.",
+    "includes": "Includes",
+    "items": [
+      {
+        "name": "Custom software",
+        "description": "Web platforms, internal systems and apps designed around how your business works, not the other way around.",
+        "points": [
+          "Web platforms and websites",
+          "Internal systems: inventory, CRM, operations",
+          "Apps for your team",
+          "Customer portals"
+        ]
+      },
+      {
+        "name": "Automation and integrations",
+        "description": "We connect your tools and remove repetitive work: less manual data entry, fewer errors.",
+        "points": [
+          "Automated workflows",
+          "System and API integrations",
+          "Reports that build themselves",
+          "WhatsApp and email wired into your operation"
+        ]
+      },
+      {
+        "name": "Applied artificial intelligence",
+        "description": "AI assistants and processes that solve specific tasks in your operation, no hype.",
+        "points": [
+          "Customer support assistants",
+          "Data extraction from documents",
+          "Automatic classification and summaries",
+          "AI built into your systems"
+        ]
+      }
+    ]
+  },
+  "showcase": {
+    "title": "This is what we build",
+    "lead": "Clear systems, made for your team’s day to day. This is an illustrative example with sample data.",
+    "badge": "Illustrative example · sample data",
+    "app": "Operations dashboard",
+    "today": "Today",
+    "nav": [
+      "Overview",
+      "Orders",
+      "Inventory",
+      "Customers",
+      "Reports"
+    ],
+    "kpis": [
+      {
+        "label": "Orders today",
+        "value": "48",
+        "delta": "+12% vs. yesterday"
+      },
+      {
+        "label": "To deliver",
+        "value": "17",
+        "delta": "6 on the road"
+      },
+      {
+        "label": "Low stock",
+        "value": "5",
+        "delta": "Need restocking"
+      }
+    ],
+    "ordersTitle": "Recent orders",
+    "cols": [
+      "Order",
+      "Customer",
+      "Total",
+      "Status"
+    ],
+    "orders": [
+      [
+        "P-1048",
+        "Hardware store · Counter",
+        "$12,480",
+        "Delivered"
+      ],
+      [
+        "P-1047",
+        "Grocery · Route 3",
+        "$3,920",
+        "On the road"
+      ],
+      [
+        "P-1046",
+        "Auto shop",
+        "$7,150",
+        "Preparing"
+      ],
+      [
+        "P-1045",
+        "Distributor · Wholesale",
+        "$21,300",
+        "Delivered"
+      ]
+    ],
+    "chartTitle": "Sales this week",
+    "days": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ],
+    "auto": "Weekly report emailed automatically"
+  },
+  "process": {
+    "title": "How we work",
+    "lead": "A clear process from start to finish. You always know what comes next.",
+    "steps": [
+      {
+        "name": "Discovery",
+        "description": "A complimentary session to understand how you operate, find where time or money is being lost, and define what is worth building."
+      },
+      {
+        "name": "Design and build",
+        "description": "We design and build in stages, with releases you can see and test from day one."
+      },
+      {
+        "name": "Evolution and support",
+        "description": "After launch we stay with you: maintenance, improvements and new features as your business grows."
+      }
+    ]
+  },
+  "about": {
+    "title": "Who is behind it",
+    "lead": "A software studio based in Tampico. Behind STROK are engineers with hands-on experience building software that companies use every day.",
+    "items": [
+      {
+        "name": "Systems in production",
+        "description": "We have built and maintained systems that run daily inside real companies. We know what it takes when something cannot fail."
+      },
+      {
+        "name": "Apps and web platforms",
+        "description": "We build complete products, from the database to the interface, and see them through until they are in users' hands."
+      },
+      {
+        "name": "Different industries",
+        "description": "We have worked with businesses in different sectors, so we quickly understand how yours operates."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Tell us what you want to build.",
+    "lead": "Answer three quick questions and book your complimentary discovery session.",
+    "cta": "Start my project",
+    "email": "Or email us at",
+    "direct": "or message us directly on WhatsApp"
+  },
+  "footer": {
+    "tagline": "Build. Scale. Innovate.",
+    "location": "Tampico, Tamaulipas, Mexico",
+    "rights": "All rights reserved.",
+    "studio": "Software Studio",
+    "follow": "Follow us",
+    "nav": "Site map",
+    "whatsapp": "Message us on WhatsApp"
+  },
+  "wizard": {
+    "title": "Tell us about your project",
+    "steps": [
+      {
+        "q": "What do you want to build?",
+        "label": "I want",
+        "options": [
+          "A custom system for my operation",
+          "To automate repetitive processes",
+          "An app or web platform",
+          "To integrate artificial intelligence",
+          "I am not sure yet"
+        ]
+      },
+      {
+        "q": "What stage are you at?",
+        "label": "Stage",
+        "options": [
+          "I have an idea and want to launch it",
+          "My business is running and I want to organize it",
+          "We are a company with a team and processes"
+        ]
+      },
+      {
+        "q": "When do you need it?",
+        "label": "Timing",
+        "options": [
+          "As soon as possible",
+          "In the next 1 to 3 months",
+          "No rush, I am exploring"
+        ]
+      }
+    ],
+    "summaryTitle": "Done. This is what you will send us:",
+    "nameLabel": "Your name (optional)",
+    "send": "Send via WhatsApp",
+    "note": "WhatsApp opens with your message ready to send. This site does not store your data.",
+    "back": "Back",
+    "close": "Close",
+    "progress": "Step {current} of {total}",
+    "greeting": "Hi STROK",
+    "iam": ", I'm {name}",
+    "closing": "I'd like to book a discovery session."
+  }
+}

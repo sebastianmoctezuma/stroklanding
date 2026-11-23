@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "title": "STROK | Estudio de software a la medida en Tampico, México",
+    "description": "Estudio de software en Tampico. Desarrollamos software a la medida, automatización de procesos e inteligencia artificial para empresas y emprendedores en México.",
+    "ogAlt": "STROK, estudio de software a la medida"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "home": "STROK, ir al inicio",
+    "services": "Servicios",
+    "process": "Proceso",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "cta": "WhatsApp",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú",
+    "language": "Idioma",
+    "skip": "Saltar al contenido",
+    "themeLight": "Cambiar a modo claro",
+    "themeDark": "Cambiar a modo oscuro"
+  },
+  "whatsapp": {
+    "message": "Hola STROK, me gustaría agendar una sesión de descubrimiento.",
+    "float": "Escríbenos por WhatsApp"
+  },
+  "hero": {
+    "title": "Construimos software a la medida para empresas y emprendedores listos para escalar.",
+    "lead": "Sistemas, automatización e inteligencia artificial hechos alrededor de tu operación. Todo empieza con una sesión de descubrimiento sin costo.",
+    "cta": "Escríbenos por WhatsApp",
+    "secondary": "Ver cómo trabajamos",
+    "figureCaption": "Símbolo de STROK: una S formada por bloques",
+    "location": "Estudio de software · Tampico, México"
+  },
+  "problems": {
+    "title": "¿Te suena familiar?",
+    "lead": "Cada uno te cuesta horas, ventas y clientes, todos los días. Lo caro no es arreglarlo: es seguir así.",
+    "items": [
+      "Tu inventario vive en un Excel que solo una persona entiende.",
+      "Capturas los mismos datos en tres lugares distintos.",
+      "Tus vendedores cotizan por WhatsApp y nadie sabe qué se cerró.",
+      "Los reportes del mes te cuestan días de trabajo.",
+      "Pagas un software genérico que no se adapta a cómo trabajas.",
+      "Creces, pero tus procesos siguen siendo manuales."
+    ],
+    "cta": "Cuéntanos qué necesitas",
+    "intro": "Tu negocio crece, pero…",
+    "short": [
+      "el inventario vive en un Excel.",
+      "capturas lo mismo tres veces.",
+      "las cotizaciones se pierden en WhatsApp.",
+      "los reportes tardan días.",
+      "tu software no se adapta a ti.",
+      "todo sigue siendo manual."
+    ]
+  },
+  "services": {
+    "title": "Qué construimos",
+    "lead": "Tres tipos de software, construidos con el mismo estándar que un producto propio.",
+    "includes": "Incluye",
+    "items": [
+      {
+        "name": "Software a la medida",
+        "description": "Plataformas web, sistemas internos y apps diseñados alrededor de cómo trabaja tu negocio, no al revés.",
+        "points": [
+          "Plataformas y sitios web",
+          "Sistemas internos: inventarios, CRM, operación",
+          "Apps para tu equipo",
+          "Portales para tus clientes"
+        ]
+      },
+      {
+        "name": "Automatización e integraciones",
+        "description": "Conectamos tus herramientas y eliminamos el trabajo repetitivo: menos captura manual, menos errores.",
+        "points": [
+          "Flujos de trabajo automáticos",
+          "Integración entre sistemas y APIs",
+          "Reportes que se generan solos",
+          "WhatsApp y correo conectados a tu operación"
+        ]
+      },
+      {
+        "name": "Inteligencia artificial aplicada",
+        "description": "Asistentes y procesos con IA que resuelven tareas concretas de tu operación, sin humo.",
+        "points": [
+          "Asistentes para atención a clientes",
+          "Extracción de datos de documentos",
+          "Clasificación y resúmenes automáticos",
+          "IA integrada a tus sistemas"
+        ]
+      }
+    ]
+  },
+  "showcase": {
+    "title": "Así se ve lo que construimos",
+    "lead": "Sistemas claros, hechos para el día a día de tu equipo. Este es un ejemplo ilustrativo con datos de muestra.",
+    "badge": "Ejemplo ilustrativo · datos de muestra",
+    "app": "Panel de operación",
+    "today": "Hoy",
+    "nav": [
+      "Resumen",
+      "Pedidos",
+      "Inventario",
+      "Clientes",
+      "Reportes"
+    ],
+    "kpis": [
+      {
+        "label": "Pedidos de hoy",
+        "value": "48",
+        "delta": "+12% vs. ayer"
+      },
+      {
+        "label": "Por entregar",
+        "value": "17",
+        "delta": "6 en ruta"
+      },
+      {
+        "label": "Stock bajo",
+        "value": "5",
+        "delta": "Requieren compra"
+      }
+    ],
+    "ordersTitle": "Pedidos recientes",
+    "cols": [
+      "Folio",
+      "Cliente",
+      "Total",
+      "Estado"
+    ],
+    "orders": [
+      [
+        "P-1048",
+        "Ferretería · Mostrador",
+        "$12,480",
+        "Entregado"
+      ],
+      [
+        "P-1047",
+        "Abarrotes · Ruta 3",
+        "$3,920",
+        "En ruta"
+      ],
+      [
+        "P-1046",
+        "Taller mecánico",
+        "$7,150",
+        "Preparando"
+      ],
+      [
+        "P-1045",
+        "Distribuidora · Mayoreo",
+        "$21,300",
+        "Entregado"
+      ]
+    ],
+    "chartTitle": "Ventas de la semana",
+    "days": [
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "auto": "Reporte semanal enviado por correo automáticamente"
+  },
+  "process": {
+    "title": "Cómo trabajamos",
+    "lead": "Un proceso claro de principio a fin. Sabes qué sigue en cada etapa.",
+    "steps": [
+      {
+        "name": "Descubrimiento",
+        "description": "Una sesión sin costo para entender tu operación, ubicar dónde se pierde tiempo o dinero y definir qué vale la pena construir."
+      },
+      {
+        "name": "Diseño y construcción",
+        "description": "Diseñamos y desarrollamos por etapas, con entregas que puedes ver y probar desde el inicio."
+      },
+      {
+        "name": "Evolución y soporte",
+        "description": "Después del lanzamiento seguimos contigo: mantenimiento, mejoras y nuevas funciones conforme tu negocio crece."
+      }
+    ]
+  },
+  "about": {
+    "title": "Quién está detrás",
+    "lead": "Un estudio de software con base en Tampico. Detrás de STROK hay ingenieros con experiencia real construyendo software que las empresas usan todos los días.",
+    "items": [
+      {
+        "name": "Sistemas en producción",
+        "description": "Hemos construido y mantenido sistemas que operan a diario en empresas reales. Sabemos lo que implica que algo no pueda fallar."
+      },
+      {
+        "name": "Apps y plataformas web",
+        "description": "Desarrollamos productos completos, de la base de datos a la interfaz, y los llevamos hasta que están en manos de sus usuarios."
+      },
+      {
+        "name": "Distintas industrias",
+        "description": "Hemos trabajado con negocios de giros diferentes, así que entendemos rápido cómo opera el tuyo."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Cuéntanos qué quieres construir.",
+    "lead": "Responde tres preguntas rápidas y agenda tu sesión de descubrimiento sin costo.",
+    "cta": "Empezar mi proyecto",
+    "email": "O escríbenos a",
+    "direct": "o escríbenos directo por WhatsApp"
+  },
+  "footer": {
+    "tagline": "Build. Scale. Innovate.",
+    "location": "Tampico, Tamaulipas, México",
+    "rights": "Todos los derechos reservados.",
+    "studio": "Estudio de software",
+    "follow": "Síguenos",
+    "nav": "Mapa del sitio",
+    "whatsapp": "Escríbenos por WhatsApp"
+  },
+  "wizard": {
+    "title": "Cuéntanos de tu proyecto",
+    "steps": [
+      {
+        "q": "¿Qué quieres construir?",
+        "label": "Quiero",
+        "options": [
+          "Un sistema a la medida para mi operación",
+          "Automatizar procesos repetitivos",
+          "Una app o plataforma web",
+          "Integrar inteligencia artificial",
+          "Todavía no lo tengo claro"
+        ]
+      },
+      {
+        "q": "¿En qué etapa estás?",
+        "label": "Etapa",
+        "options": [
+          "Tengo una idea y quiero lanzarla",
+          "Mi negocio ya opera y quiero ordenarlo",
+          "Somos una empresa con equipo y procesos"
+        ]
+      },
+      {
+        "q": "¿Para cuándo lo necesitas?",
+        "label": "Tiempo",
+        "options": [
+          "Lo antes posible",
+          "En los próximos 1 a 3 meses",
+          "Sin prisa, estoy explorando"
+        ]
+      }
+    ],
+    "summaryTitle": "Listo. Esto es lo que nos vas a enviar:",
+    "nameLabel": "Tu nombre (opcional)",
+    "send": "Enviar por WhatsApp",
+    "note": "Se abre WhatsApp con tu mensaje listo para enviar. Este sitio no guarda tus datos.",
+    "back": "Atrás",
+    "close": "Cerrar",
+    "progress": "Paso {current} de {total}",
+    "greeting": "Hola STROK",
+    "iam": ", soy {name}",
+    "closing": "Me gustaría agendar una sesión de descubrimiento."
+  }
+}

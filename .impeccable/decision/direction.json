@@ -1,0 +1,109 @@
+{
+  "title": "Dirección visual de la landing STROK",
+  "question": "La tirada asignó «Manual de identidad». Quédatela, toma la alternativa o vuelve a tirar. Paleta, modo oscuro, nav liquid glass y lima para botones quedan fijos en todas.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Manual de identidad",
+      "kicker": "THE ROLL",
+      "lineage": "Manuales de normas de identidad corporativa (programas tipo Vignelli/Unimark)",
+      "thesis": "La landing como la hoja de especificación de un sistema bien construido: STROK demuestra precisión con la página misma.",
+      "palette": ["#0B0B0B", "#B6F23A", "#F5F5F7", "#1A1A1A"],
+      "materials": ["retícula de hairlines medida", "secciones numeradas 01–04", "marcas de construcción", "bloques lima sólidos como única acción"],
+      "viewport": "Fondo negro con retícula fina; titular a escala grande alineado a la izquierda; el símbolo S isométrico enorme a la derecha, montándose bloque por bloque con sus cotas; CTA lima a WhatsApp bajo el titular; nav de vidrio flotando arriba.",
+      "risk": "Si las retículas se ponen tímidas, se lee como plantilla oscura de SaaS.",
+      "raised": [
+        {"from": "challenger-scher", "raise": "El titular se compone a escala arquitectónica: la palabra más grande es la puerta."},
+        {"from": "challenger-ikebana", "raise": "Espacio vacío activo y asimetría: cada sección deja un vacío cargado en lugar de llenar columnas."},
+        {"from": "challenger-blind", "raise": "Movimiento por pasos: los cambios avanzan una unidad, rebasan apenas y se asientan; nada flota."},
+        {"from": "challenger-sixpack", "raise": "Cada bloque es dueño de una sola verdad; el orden de lectura es un barrido de verificación."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Dibujo axonométrico",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Planos isométricos de arquitectura e ingeniería",
+      "thesis": "Toda la página se dibuja sobre la retícula isométrica del símbolo: servicios y proceso son módulos que se apilan.",
+      "palette": ["#0B0B0B", "#B6F23A", "#F5F5F7", "#2A2A2A"],
+      "materials": ["retícula isométrica a 30°", "módulos extruidos", "líneas de cota"],
+      "viewport": "El hero es un ensamblaje isométrico de los tres servicios como bloques que forman la S; el titular a la izquierda; CTA lima.",
+      "risk": "Es la lectura literal del logo y la dirección a la que llegaría casi cualquier estudio; puede volverse ilustración técnica genérica."
+    },
+    {
+      "id": "challenger-scher",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-scher-street-typography",
+      "label": "Cartel tipográfico callejero",
+      "verdict": "declined",
+      "lineage": "Carteles de teatro público con tipos de madera",
+      "thesis": "Mayúsculas gigantes en diagonal, recortadas por el borde.",
+      "palette": ["#F2C200", "#FFFFFF", "#0B0B0B", "#E8452C"],
+      "materials": ["tipos de madera", "papel de cartel"],
+      "viewport": "Muro de palabras gritando STROK en diagonales.",
+      "risk": "Grita donde la marca pide calma premium.",
+      "case": "Pierde en identificación (el cliente no busca ruido) y en claridad.",
+      "kept": "Escala arquitectónica del titular."
+    },
+    {
+      "id": "challenger-ikebana",
+      "kind": "challenger",
+      "catalogId": "growth-metamorphosis-branching-ikebana-ma-arrangement",
+      "label": "Ikebana y ma",
+      "verdict": "declined",
+      "lineage": "Arreglo en tokonoma",
+      "thesis": "El vacío como material activo.",
+      "palette": ["#E9E4DA", "#6B5E4F", "#3B4CA8", "#3A2E22"],
+      "materials": ["yeso", "pino", "bronce"],
+      "viewport": "Una sola rama asimétrica en un muro claro.",
+      "risk": "Ajeno al mundo de software y a la paleta fijada.",
+      "case": "Pierde en ambos ejes: no habla de construir sistemas.",
+      "kept": "Vacío cargado y asimetría."
+    },
+    {
+      "id": "challenger-blind",
+      "kind": "challenger",
+      "catalogId": "operate-c-depot-blind-courses",
+      "label": "Persiana de destinos",
+      "verdict": "declined",
+      "lineage": "Persianas de destino de autobús",
+      "thesis": "El contenido avanza por cursos de tela bajo una ventana fija.",
+      "palette": ["#1F4D35", "#F2C200", "#F3EEDF"],
+      "materials": ["lona teñida", "costuras"],
+      "viewport": "Cursos de tela con leyendas que avanzan paso a paso.",
+      "risk": "Es una superficie de monitoreo, no de persuasión.",
+      "case": "Pierde en ambos ejes.",
+      "kept": "Movimiento por pasos con rebase y asentamiento."
+    },
+    {
+      "id": "challenger-sixpack",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-night-flight-six-pack",
+      "label": "Instrumentos de vuelo nocturno",
+      "verdict": "declined",
+      "lineage": "Panel de seis instrumentos",
+      "thesis": "Seis diales calmados que generan confianza.",
+      "palette": ["#0A0A0A", "#F5F5F5", "#7CFF6B", "#FFB000"],
+      "materials": ["panel mate", "diales luminosos"],
+      "viewport": "Seis gauges en dos filas.",
+      "risk": "Disfraz de cabina; no hay datos reales que mostrar.",
+      "case": "Pierde en claridad del producto.",
+      "kept": "Cada elemento dueño de una sola verdad."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "El estándar de la categoría",
+    "thesis": "Landing de agencia tech oscura, ejecutada impecable.",
+    "palette": ["#0B0B0B", "#FFFFFF", "#B6F23A"],
+    "materials": ["retícula limpia", "tarjetas de servicio"],
+    "viewport": "Titular centrado, subtítulo, botón y una fila de tres tarjetas.",
+    "risk": "Indistinguible de la competencia por diseño."
+  },
+  "steer": true
+}

@@ -1,0 +1,595 @@
+@import "tailwindcss";
+
+/*
+ * STROK tokens. Dark is the default theme; light is opt-in via the header toggle
+ * (html[data-theme="light"]). Lime is reserved for actions (buttons): on dark it
+ * also draws focus; on light, focus and green text use --green-dark instead,
+ * because lime has no contrast on light grounds.
+ */
+:root {
+  --surface: #0b0b0b;
+  --surface-raised: #131313;
+  --fg: #f5f5f7;
+  --muted: #a1a1a6;
+  --faint: #86868b;
+  --line: rgb(245 245 247 / 0.075);
+  --line-strong: rgb(245 245 247 / 0.16);
+  --tint: rgb(255 255 255 / 0.07);
+  --tint-strong: rgb(255 255 255 / 0.12);
+  --well: rgb(255 255 255 / 0.05);
+
+  --lime: #b6f23a;
+  --lime-press: #a2dc2a;
+  --on-lime: #0b0b0b;
+  --green-dark: #4a7a00;
+  --focus: var(--lime);
+  --dot: var(--lime);
+  --dot-glow: rgb(182 242 58 / 0.6);
+
+  --glass-bg: rgb(11 11 12 / 0.32);
+  --glass-bg-scrolled: rgb(11 11 12 / 0.42);
+  --glass-bg-open: rgb(11 11 12 / 0.86);
+  --glass-brightness: 0.78;
+  --glass-top: rgb(255 255 255 / 0.05);
+  --glass-rim: rgb(255 255 255 / 0.08);
+  --glass-rim-shade: rgb(0 0 0 / 0.4);
+  --glass-inner: rgb(255 255 255 / 0.06);
+  --glass-sheen: rgb(255 255 255 / 0.2);
+  --glass-sheen-soft: rgb(255 255 255 / 0.025);
+  --glass-shadow: 0 16px 36px -18px rgb(0 0 0 / 0.7);
+  --glass-text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
+  --modal-bg: rgb(24 24 26 / 0.72);
+  --modal-rim: rgb(255 255 255 / 0.16);
+  --scrim: rgb(0 0 0 / 0.5);
+  --scrollbar: #2c2c2e;
+  --scrollbar-hover: #3a3a3c;
+
+  /* Dark: a neutral spotlight behind the symbol with only a trace of lime.
+     Deep green over black reads olive, so it stays out of the dark mesh. */
+  --mesh-a: rgb(255 255 255 / 0.07);
+  --mesh-b: rgb(182 242 58 / 0.06);
+  --mesh-c: rgb(255 255 255 / 0.035);
+  --grain-opacity: 0.07;
+
+  /* Strong custom curves; the built-in easings are too weak. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Slight overshoot, reserved for the hero blocks landing. */
+  --ease-step: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max: 82rem;
+  --header-h: 4.5rem;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --surface: #f5f5f7;
+  --surface-raised: #ffffff;
+  --fg: #0b0b0b;
+  --muted: #48484a;
+  --faint: #6e6e73;
+  --line: rgb(11 11 11 / 0.07);
+  --line-strong: rgb(11 11 11 / 0.17);
+  --tint: rgb(11 11 11 / 0.06);
+  --tint-strong: rgb(255 255 255 / 0.95);
+  --well: rgb(11 11 11 / 0.06);
+
+  --focus: var(--green-dark);
+  --dot: var(--green-dark);
+  --dot-glow: rgb(74 122 0 / 0.35);
+
+  --glass-bg: rgb(255 255 255 / 0.4);
+  --glass-bg-scrolled: rgb(255 255 255 / 0.5);
+  --glass-bg-open: rgb(245 245 247 / 0.9);
+  --glass-brightness: 1.08;
+  --glass-top: rgb(255 255 255 / 0.95);
+  --glass-rim: rgb(255 255 255 / 1);
+  --glass-rim-shade: rgb(11 11 11 / 0.08);
+  --glass-inner: rgb(255 255 255 / 0.85);
+  --glass-sheen: rgb(255 255 255 / 1);
+  --glass-sheen-soft: rgb(255 255 255 / 0.3);
+  --glass-shadow: 0 16px 36px -18px rgb(11 11 11 / 0.28);
+  --glass-text-shadow: 0 1px 2px rgb(255 255 255 / 0.7);
+  --modal-bg: rgb(250 250 252 / 0.78);
+  --modal-rim: rgb(255 255 255 / 1);
+  --scrim: rgb(11 11 11 / 0.28);
+  --scrollbar: #c7c7cc;
+  --scrollbar-hover: #aeaeb2;
+
+  --mesh-a: rgb(182 242 58 / 0.42);
+  --mesh-b: rgb(182 242 58 / 0.22);
+  --mesh-c: rgb(74 122 0 / 0.1);
+  --grain-opacity: 0.18;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-tint: var(--tint);
+  --color-tint-strong: var(--tint-strong);
+  --color-well: var(--well);
+  --color-lime: var(--lime);
+  --color-lime-press: var(--lime-press);
+  --color-on-lime: var(--on-lime);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-out-expo: var(--ease-out);
+  --ease-step: var(--ease-step);
+}
+
+html {
+  background: var(--surface);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--focus);
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+* {
+  scrollbar-color: var(--scrollbar) var(--surface);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border: 2px solid var(--surface);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* Theme switch: one short crossfade of the whole page, nothing per-element. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}
+
+/* Extended display voice, echoing the wordmark's width. */
+.font-display {
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.035em;
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pressable things answer the press immediately. */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Liquid glass bar ---------- */
+/*
+ * Square, edge to edge, attached to the top of the viewport. The material
+ * follows Apple's Liquid Glass: a clear pane, barely frosted, that lenses the
+ * content at its edges, splits the light slightly where it bends, and carries a
+ * bright rim. Legibility comes from dimming (dark) or lifting (light) the
+ * backdrop, not from hiding it behind blur.
+ *
+ * Base (every browser): clear tinted pane, moderate blur.
+ * html.liquid (Chromium): backdrop runs through #strok-liquid, an SVG lens with
+ * chromatic dispersion; blur drops so the refraction stays readable.
+ */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(var(--glass-brightness));
+  backdrop-filter: blur(16px) saturate(180%) brightness(var(--glass-brightness));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-top),
+    inset 0 -1px 0 0 var(--glass-rim),
+    inset 0 -2px 0 0 var(--glass-rim-shade),
+    inset 0 -18px 22px -18px var(--glass-inner),
+    var(--glass-shadow);
+  transition: background-color 300ms ease;
+}
+
+html.liquid .glass {
+  backdrop-filter: url(#strok-liquid) blur(5px) saturate(185%) brightness(var(--glass-brightness));
+}
+
+/* Body of the pane: a faint diagonal sheen, like light across a thick sheet. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(105deg, var(--glass-sheen-soft), transparent 28%, transparent 72%, var(--glass-sheen-soft)),
+    linear-gradient(180deg, var(--glass-sheen-soft), transparent 50%);
+  pointer-events: none;
+}
+
+/* Specular rim along the bottom lip: brightest off-centre, fading to the ends. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--glass-sheen) 12%,
+    var(--glass-rim) 45%,
+    var(--glass-sheen) 78%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+/* At rest over the page top the glass recedes; the rim appears once content scrolls under it. */
+.glass[data-scrolled="true"] {
+  background: var(--glass-bg-scrolled);
+}
+.glass[data-scrolled="true"]::after,
+.glass[data-open="true"]::after {
+  opacity: 1;
+}
+
+.glass[data-open="true"] {
+  background: var(--glass-bg-open);
+}
+
+/* Text on glass gets a soft contact shadow so it holds over busy content. */
+.on-glass {
+  text-shadow: var(--glass-text-shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--surface);
+  }
+}
+
+/* ---------- Liquid glass modal ---------- */
+.wizard-dialog:not([open]) {
+  display: none;
+}
+.wizard-scrim {
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+/* Same material as the header bar, thicker: clear tint, deep blur, bright rim. */
+.glass-modal {
+  background: var(--modal-bg);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(32px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 0 var(--modal-rim),
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 -24px 32px -28px var(--glass-inner),
+    0 30px 80px -20px rgb(0 0 0 / 0.55),
+    0 8px 24px -12px rgb(0 0 0 / 0.4);
+}
+.glass-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--glass-sheen-soft), transparent 35%, transparent 75%, var(--glass-sheen-soft));
+  pointer-events: none;
+}
+
+/* ---------- Hero atmosphere ---------- */
+.mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform;
+}
+.mesh-orb-a {
+  width: 46rem;
+  height: 46rem;
+  right: -10rem;
+  top: -8rem;
+  background: radial-gradient(closest-side, var(--mesh-a), transparent);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.mesh-orb-b {
+  width: 38rem;
+  height: 38rem;
+  right: 18%;
+  top: 30%;
+  background: radial-gradient(closest-side, var(--mesh-b), transparent);
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+.mesh-orb-c {
+  width: 30rem;
+  height: 30rem;
+  left: -8rem;
+  bottom: -6rem;
+  background: radial-gradient(closest-side, var(--mesh-c), transparent);
+  animation: drift-c 30s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(-6rem, 4rem, 0) scale(1.08);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(5rem, -3rem, 0) scale(0.92);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(4rem, -2rem, 0) scale(1.1);
+  }
+}
+
+/* Fine grain so the light reads as material, not as a flat CSS gradient. */
+.hero-grain {
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Autoplay progress on the active problem (linear: it measures time). */
+@keyframes progress-run {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.progress-run {
+  animation-name: progress-run;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.panel-glow {
+  background: radial-gradient(60% 55% at 100% 0%, var(--mesh-a), transparent 70%);
+  opacity: 0.7;
+}
+
+/*
+ * Problems sequence. Visible by default; the hidden start state applies only
+ * once JS has marked the document, and each piece is shown by the component.
+ */
+.seq-item,
+.seq-word,
+.seq-cta {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out),
+    filter 600ms var(--ease-out);
+}
+.seq-word {
+  transition-delay: var(--w, 0ms);
+}
+.seq-dot {
+  transition:
+    transform 500ms var(--ease-step),
+    background-color 600ms ease,
+    box-shadow 600ms ease;
+}
+html.js [data-seq]:not([data-shown]) {
+  opacity: 0;
+}
+html.js .seq-item:not([data-shown]) {
+  transform: translate3d(0, 14px, 0);
+  filter: blur(6px);
+}
+html.js .seq-item:not([data-shown]) .seq-dot {
+  transform: scale(0);
+}
+html.js .seq-word:not([data-shown]) {
+  transform: translate3d(0, 0.4em, 0);
+  filter: blur(4px);
+}
+html.js .seq-cta:not([data-shown]) {
+  transform: translate3d(0, 10px, 0) scale(0.97);
+}
+
+/* ---------- Motion ---------- */
+
+/* Hero assembly: each block steps in from above, overshoots slightly, settles. */
+@keyframes block-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -26px, 0);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.assemble-piece {
+  animation: block-in 720ms var(--ease-step) both;
+  animation-delay: calc(260ms + var(--i) * 110ms);
+}
+
+.assemble-ghost {
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-out) both;
+  animation-delay: calc(60ms + var(--i) * 70ms);
+}
+
+/* Hero copy: one staggered entrance on load. */
+.enter {
+  animation: fade-up 600ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/*
+ * Scroll reveals. Content is visible by default; the hidden start states only
+ * apply once JS has marked the document, so no-JS visitors see everything.
+ * Rules trace, then content rises a few pixels and sharpens. Short and once.
+ */
+[data-reveal] {
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 600ms var(--ease-out),
+    filter 500ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html.js [data-reveal]:not([data-inview]) {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+html.js [data-reveal="title"]:not([data-inview]) {
+  filter: blur(6px);
+}
+html.js [data-reveal="fade"]:not([data-inview]) {
+  transform: none;
+}
+html.js [data-reveal="step"]:not([data-inview]) {
+  transform: translate3d(0, -8px, 0);
+}
+
+[data-rule] {
+  transform-origin: left center;
+  transition: transform 800ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-rule="down"] {
+  transform-origin: center top;
+}
+html.js [data-rule]:not([data-inview]) {
+  transform: scaleX(0);
+}
+html.js [data-rule="down"]:not([data-inview]) {
+  transform: scaleY(0);
+}
+
+/* Reduced motion: keep the fades that aid comprehension, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .assemble-piece,
+  .assemble-ghost,
+  .enter {
+    animation: fade 200ms ease both;
+  }
+  html.js [data-reveal]:not([data-inview]) {
+    transform: none;
+    filter: none;
+  }
+  [data-reveal] {
+    transition: opacity 200ms ease;
+  }
+  html.js [data-rule]:not([data-inview]) {
+    transform: none;
+  }
+  [data-rule] {
+    transition: none;
+  }
+  .press:active {
+    transform: none;
+  }
+  .mesh-orb {
+    animation: none;
+  }
+  .seq-item,
+  .seq-word,
+  .seq-cta,
+  .seq-dot {
+    transition: opacity 200ms ease;
+  }
+  html.js .seq-item:not([data-shown]),
+  html.js .seq-word:not([data-shown]),
+  html.js .seq-cta:not([data-shown]) {
+    transform: none;
+    filter: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

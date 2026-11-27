@@ -147,6 +147,12 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 ### 5.2 Animación del asistente
 - **Qué:** las preguntas se cruzan como carrusel; un solo resorte mueve el deslizamiento, el fundido y el alto del modal para que todo llegue junto. La opción elegida confirma con palomita antes de avanzar.
 
+### 5.2b WhatsApp pendiente (2026-11-27)
+- **Qué:** se quitó el número personal del dueño. Mientras Strok no tenga su propio número, todos los botones de WhatsApp (hero, header en móvil, flotante, contacto, pie y el final del asistente) muestran un aviso: "WhatsApp está en camino. Estamos terminando de configurarlo. Mientras, escríbenos por Instagram y te respondemos" con un enlace a @strokhq. Los datos estructurados ya no publican teléfono.
+- **Por qué:** pedido del dueño: no exponer su número personal y dejar WhatsApp como pendiente.
+- **Dónde:** `whatsappUrl()` y `whatsappReady` en `src/lib/contact.ts`, `src/components/whatsapp-pending.tsx`, `structured-data.tsx`. Para activarlo: poner `NEXT_PUBLIC_WHATSAPP_NUMBER` en Vercel (solo dígitos, 52 + 10).
+- **Ojo:** el número viejo sigue en el historial de git (commits anteriores al 2026-11-27).
+
 ### 5.3 WhatsApp directo, sin página intermedia (para cualquier visitante)
 - **Qué:** cada visitante llega al chat con Strok con el mensaje ya escrito, según su dispositivo:
 

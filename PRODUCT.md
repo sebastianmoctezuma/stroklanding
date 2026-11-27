@@ -27,7 +27,7 @@ Soluciones construidas a la medida del negocio, no plantillas: sesión de descub
 
 ## Operating Context
 
-- Contacto principal: WhatsApp (número actual 52 833 439 4627, configurable por variable de entorno). Sin formularios.
+- Contacto principal: WhatsApp, **pendiente** (2026-11-27): el número personal del dueño se quitó del sitio. Mientras no haya número de Strok (`NEXT_PUBLIC_WHATSAPP_NUMBER` vacío), los botones de WhatsApp muestran el aviso "WhatsApp está en camino" con un enlace a Instagram. Sin formularios.
 - Dominio: strok.com.mx (comprado el 2026-11-27, 1 año; canónico https://www.strok.com.mx).
 - Correo: pendiente hasta crear el buzón en strok.com.mx. Nunca hardcodear correos.
 - Proceso de trabajo: descubrimiento (sesión sin costo) → diseño y construcción → evolución y soporte.

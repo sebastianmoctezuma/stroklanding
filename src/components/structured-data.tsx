@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { siteUrl, socials, whatsappNumber } from "@/lib/contact";
+import { siteUrl, socials, whatsappNumber, whatsappReady } from "@/lib/contact";
 
 /**
  * schema.org data for search engines: who Strok is, where it is, what it
@@ -27,7 +27,7 @@ export async function StructuredData({ locale }: { locale: string }) {
       url: `${siteUrl}/`,
       logo: `${siteUrl}/icon.svg`,
       image: `${siteUrl}/${locale}/opengraph-image`,
-      telephone: `+${whatsappNumber}`,
+      ...(whatsappReady ? { telephone: `+${whatsappNumber}` } : {}),
       address: {
         "@type": "PostalAddress",
         addressLocality: "Tampico",
@@ -41,13 +41,17 @@ export async function StructuredData({ locale }: { locale: string }) {
         { "@type": "Place", name: "Worldwide" },
       ],
       knowsLanguage: ["es", "en"],
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        telephone: `+${whatsappNumber}`,
-        url: `https://wa.me/${whatsappNumber}`,
-        availableLanguage: ["Spanish", "English"],
-      },
+      ...(whatsappReady
+        ? {
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "sales",
+              telephone: `+${whatsappNumber}`,
+              url: `https://wa.me/${whatsappNumber}`,
+              availableLanguage: ["Spanish", "English"],
+            },
+          }
+        : {}),
       sameAs: socials.map((s) => s.url),
       hasOfferCatalog: {
         "@type": "OfferCatalog",

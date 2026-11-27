@@ -59,6 +59,7 @@ Secciones:
 
 - WhatsApp sin página intermedia para cualquier visitante: en celular se deja `wa.me` (abre la app nativo); en computadora se intenta WhatsApp Desktop con `whatsapp://` y, si no está, WhatsApp Web. Detalle en `docs/decisiones.md` 5.3; ver `src/components/whatsapp-direct.tsx`.
 - Contacto: asistente de 3 preguntas de toque en un modal liquid glass ("Empezar mi proyecto" y "Cuéntanos qué necesitas") que termina abriendo WhatsApp con el mensaje ya redactado. No pide teléfono ni guarda datos: el número llega cuando el cliente envía el WhatsApp. Siempre hay una salida directa a WhatsApp sin el asistente. Si algún día se captura el número en el sitio, se necesita backend y aviso de privacidad.
+- **WhatsApp pendiente (2026-11-27):** no hay número de Strok todavía; el número personal del dueño se quitó. Con `NEXT_PUBLIC_WHATSAPP_NUMBER` vacío, `whatsappUrl()` devuelve `#whatsapp-pendiente` y `src/components/whatsapp-pending.tsx` intercepta el clic y muestra "WhatsApp está en camino" + enlace a Instagram; los datos estructurados omiten el teléfono. Al tener número, basta con poner la variable y todo vuelve a `wa.me`. Nunca volver a poner el número personal.
 - En móvil, botón flotante de WhatsApp (aparece tras el hero, se oculta en Contacto); el CTA del header solo en escritorio.
 - Header: barra liquid glass cuadrada, de lado a lado y pegada arriba (no pill flotante).
 - Sin anotaciones de geometría (cotas, marcas de registro, láminas "Fig.") ni muestras de la paleta en la página. La animación de ensamblaje del símbolo en el hero sí se queda.

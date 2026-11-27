@@ -23,7 +23,11 @@
   },
   "whatsapp": {
     "message": "Hi Strok, I'd like to book a discovery session.",
-    "float": "Message us on WhatsApp"
+    "float": "Message us on WhatsApp",
+    "pendingTitle": "WhatsApp is on its way",
+    "pendingBody": "We're still setting it up. In the meantime, message us on Instagram and we'll get back to you.",
+    "pendingCta": "Go to Instagram",
+    "close": "Close"
   },
   "hero": {
     "title": "We build custom software for companies and founders ready to scale.",

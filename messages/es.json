@@ -23,7 +23,11 @@
   },
   "whatsapp": {
     "message": "Hola Strok, me gustaría agendar una sesión de descubrimiento.",
-    "float": "Escríbenos por WhatsApp"
+    "float": "Escríbenos por WhatsApp",
+    "pendingTitle": "WhatsApp está en camino",
+    "pendingBody": "Estamos terminando de configurarlo. Mientras, escríbenos por Instagram y te respondemos.",
+    "pendingCta": "Ir a Instagram",
+    "close": "Cerrar"
   },
   "hero": {
     "title": "Construimos software a la medida para empresas y emprendedores listos para escalar.",

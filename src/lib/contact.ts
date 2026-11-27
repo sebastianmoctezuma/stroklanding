@@ -1,14 +1,18 @@
-const DEFAULT_WHATSAPP = "528334394627";
 
-/** Digits only, country code included (52 + 10 digits for México). */
-export const whatsappNumber = (
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? DEFAULT_WHATSAPP
-).replace(/\D/g, "");
+/**
+ * Digits only, country code included (52 + 10 digits for México).
+ * Pendiente: mientras no haya número de Strok, los botones de WhatsApp muestran
+ * un aviso de "en camino" en lugar de abrir un chat (ver whatsapp-pending.tsx).
+ */
+export const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+export const whatsappReady = whatsappNumber.length >= 10;
+export const WHATSAPP_PENDING_HREF = "#whatsapp-pendiente";
 
 /** Empty until the domain exists; the UI hides email when unset. */
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export function whatsappUrl(message: string) {
+  if (!whatsappReady) return WHATSAPP_PENDING_HREF;
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 

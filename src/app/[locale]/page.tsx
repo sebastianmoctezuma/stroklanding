@@ -6,6 +6,7 @@ import { ProjectWizard } from "@/components/project-wizard";
 import { SiteHeader } from "@/components/site-header";
 import { StructuredData } from "@/components/structured-data";
 import { WhatsAppDirect } from "@/components/whatsapp-direct";
+import { WhatsAppPending } from "@/components/whatsapp-pending";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -31,6 +32,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <ProjectWizard />
       <RevealObserver />
       <WhatsAppDirect />
+      <WhatsAppPending />
     </>
   );
 }

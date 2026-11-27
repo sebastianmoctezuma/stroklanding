@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "STROK | Estudio de software a la medida en Tampico, México",
+    "title": "Strok | Estudio de software a la medida en Tampico, México",
     "description": "Estudio de software con base en Tampico. Desarrollamos software a la medida, sitios web, tiendas en línea, automatización e inteligencia artificial para empresas y emprendedores en todo México y el extranjero, 100% en línea.",
-    "ogAlt": "STROK, estudio de software a la medida"
+    "ogAlt": "Strok, estudio de software a la medida"
   },
   "nav": {
     "label": "Navegación principal",
-    "home": "STROK, ir al inicio",
+    "home": "Strok, ir al inicio",
     "services": "Servicios",
     "process": "Proceso",
     "about": "Nosotros",
@@ -18,11 +18,11 @@
     "skip": "Saltar al contenido",
     "themeLight": "Cambiar a modo claro",
     "themeDark": "Cambiar a modo oscuro",
-    "why": "Por qué STROK",
+    "why": "Por qué Strok",
     "faq": "Preguntas"
   },
   "whatsapp": {
-    "message": "Hola STROK, me gustaría agendar una sesión de descubrimiento.",
+    "message": "Hola Strok, me gustaría agendar una sesión de descubrimiento.",
     "float": "Escríbenos por WhatsApp"
   },
   "hero": {
@@ -30,7 +30,7 @@
     "lead": "Sistemas, sitios web, tiendas en línea, automatización e inteligencia artificial hechos alrededor de tu operación. Todo empieza con una sesión de descubrimiento sin costo.",
     "cta": "Escríbenos por WhatsApp",
     "secondary": "Ver cómo trabajamos",
-    "figureCaption": "Símbolo de STROK: una S formada por bloques",
+    "figureCaption": "Símbolo de Strok: una S formada por bloques",
     "location": "Estudio de software en Tampico · Proyectos en línea para todo México y el extranjero",
     "trust": [
       "Precio cerrado",
@@ -244,7 +244,7 @@
   },
   "about": {
     "title": "Quién está detrás",
-    "lead": "Un estudio de software con base en Tampico que trabaja en línea con empresas de todo México y el extranjero. Detrás de STROK hay ingenieros con experiencia real construyendo software que las empresas usan todos los días.",
+    "lead": "Un estudio de software con base en Tampico que trabaja en línea con empresas de todo México y el extranjero. Detrás de Strok hay ingenieros con experiencia real construyendo software que las empresas usan todos los días.",
     "items": [
       {
         "name": "Sistemas en producción",
@@ -350,7 +350,7 @@
     "back": "Atrás",
     "close": "Cerrar",
     "progress": "Paso {current} de {total}",
-    "greeting": "Hola STROK",
+    "greeting": "Hola Strok",
     "iam": ", soy {name}",
     "closing": "Me gustaría agendar una sesión de descubrimiento."
   }

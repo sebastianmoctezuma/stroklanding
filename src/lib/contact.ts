@@ -24,7 +24,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 /**
- * STROK's own profiles. A network only appears in the site once its URL exists:
+ * Strok's own profiles. A network only appears in the site once its URL exists:
  * Instagram and TikTok are live; LinkedIn and Facebook show up when their env vars are set.
  */
 export const socials = [

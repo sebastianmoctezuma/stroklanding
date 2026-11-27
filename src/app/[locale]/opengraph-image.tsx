@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "STROK";
+export const alt = "Strok";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

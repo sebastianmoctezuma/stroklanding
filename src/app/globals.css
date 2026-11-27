@@ -7,7 +7,7 @@
 @custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
 
 /*
- * STROK tokens. Dark is the default theme; light is opt-in via the header toggle
+ * Strok tokens. Dark is the default theme; light is opt-in via the header toggle
  * (html[data-theme="light"]). Lime is reserved for actions (buttons): on dark it
  * also draws focus; on light, focus and green text use --green-dark instead,
  * because lime has no contrast on light grounds.
@@ -74,7 +74,7 @@
   color-scheme: dark;
 
 
-  /* shadcn/ui semantic tokens, mapped to the STROK palette (dark default). */
+  /* shadcn/ui semantic tokens, mapped to the Strok palette (dark default). */
   --background: var(--surface);
   --foreground: var(--fg);
   --card: var(--surface-raised);

@@ -3,7 +3,7 @@ import { routing } from "@/i18n/routing";
 import { siteUrl, socials, whatsappNumber } from "@/lib/contact";
 
 /**
- * schema.org data for search engines: who STROK is, where it is, what it
+ * schema.org data for search engines: who Strok is, where it is, what it
  * offers and how to reach it. Everything comes from the same copy and config
  * the page renders, so it can never claim something the page does not.
  */
@@ -20,7 +20,7 @@ export async function StructuredData({ locale }: { locale: string }) {
     {
       "@type": "ProfessionalService",
       "@id": `${siteUrl}/#organization`,
-      name: "STROK",
+      name: "Strok",
       alternateName: footer("studio"),
       description: meta("description"),
       slogan: footer("tagline"),
@@ -62,7 +62,7 @@ export async function StructuredData({ locale }: { locale: string }) {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: `${siteUrl}/`,
-      name: "STROK",
+      name: "Strok",
       inLanguage: ["es-MX", "en"],
       publisher: { "@id": `${siteUrl}/#organization` },
     },

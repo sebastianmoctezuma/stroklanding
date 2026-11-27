@@ -4,7 +4,7 @@ import { SYMBOL_PIECES, SYMBOL_VIEWBOX } from "./logo";
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 /**
- * The STROK symbol assembling itself: outlines trace first, then each block
+ * The Strok symbol assembling itself: outlines trace first, then each block
  * steps into place. Visible by default; CSS-only, and it fades instead of
  * moving under reduced motion.
  */

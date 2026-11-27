@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "STROK | Custom Software Studio in Tampico, Mexico",
+    "title": "Strok | Custom Software Studio in Tampico, Mexico",
     "description": "Software studio based in Tampico, Mexico. We build custom software, websites, online stores, automation and AI for companies and founders across Mexico and abroad, fully remote.",
-    "ogAlt": "STROK, custom software studio"
+    "ogAlt": "Strok, custom software studio"
   },
   "nav": {
     "label": "Main navigation",
-    "home": "STROK, go to top",
+    "home": "Strok, go to top",
     "services": "Services",
     "process": "Process",
     "about": "About",
@@ -18,11 +18,11 @@
     "skip": "Skip to content",
     "themeLight": "Switch to light mode",
     "themeDark": "Switch to dark mode",
-    "why": "Why STROK",
+    "why": "Why Strok",
     "faq": "FAQ"
   },
   "whatsapp": {
-    "message": "Hi STROK, I'd like to book a discovery session.",
+    "message": "Hi Strok, I'd like to book a discovery session.",
     "float": "Message us on WhatsApp"
   },
   "hero": {
@@ -30,7 +30,7 @@
     "lead": "Systems, websites, online stores, automation and artificial intelligence built around how you operate. It all starts with a complimentary discovery session.",
     "cta": "Message us on WhatsApp",
     "secondary": "See how we work",
-    "figureCaption": "STROK symbol: an S made of blocks",
+    "figureCaption": "Strok symbol: an S made of blocks",
     "location": "Software studio based in Tampico · Remote projects across Mexico and abroad",
     "trust": [
       "Fixed price",
@@ -244,7 +244,7 @@
   },
   "about": {
     "title": "Who's behind it",
-    "lead": "A software studio based in Tampico, working remotely with companies across Mexico and abroad. Behind STROK are engineers with hands-on experience building software that companies use every day.",
+    "lead": "A software studio based in Tampico, working remotely with companies across Mexico and abroad. Behind Strok are engineers with hands-on experience building software that companies use every day.",
     "items": [
       {
         "name": "Systems in production",
@@ -350,7 +350,7 @@
     "back": "Back",
     "close": "Close",
     "progress": "Step {current} of {total}",
-    "greeting": "Hi STROK",
+    "greeting": "Hi Strok",
     "iam": ", I'm {name}",
     "closing": "I'd like to book a discovery session."
   }

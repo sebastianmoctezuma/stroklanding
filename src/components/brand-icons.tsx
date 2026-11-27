@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 
 /*
  * Official brand marks (paths from Simple Icons, CC0), drawn in currentColor so
- * they follow the theme. Used only to link to STROK's own profiles.
+ * they follow the theme. Used only to link to Strok's own profiles.
  */
 const PATHS = {
   instagram:

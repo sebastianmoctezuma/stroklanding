@@ -203,7 +203,7 @@ export function Problems() {
 }
 
 /**
- * An illustrative system, drawn in HTML: the kind of operations panel STROK
+ * An illustrative system, drawn in HTML: the kind of operations panel Strok
  * builds. Clearly labelled as an example with sample data.
  */
 export function Showcase() {
@@ -629,7 +629,7 @@ export function SiteFooter() {
             {t("studio")} · {t("location")}
           </p>
           <p className="tabular">
-            © {year} STROK. {t("rights")}
+            © {year} Strok. {t("rights")}
           </p>
         </div>
       </div>

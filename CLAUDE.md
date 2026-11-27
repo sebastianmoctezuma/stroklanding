@@ -2,6 +2,7 @@
 
 ## Qué es
 Strok: startup de soluciones tecnológicas premium (software a la medida, automatización, apps internas) con base en Tampico, Tamaulipas, México. Mercado general, no enfocado a un nicho.
+- **Nombre de la marca:** en texto se escribe **Strok** (solo la S mayúscula), nunca "STROK". Solo el logo (símbolo + wordmark dibujado) va en mayúsculas. Aplica a títulos de pestaña, metadatos, copy en es/en, datos estructurados y textos para redes.
 - Dominio: **strok.com.mx**, comprado el 2026-11-27 por 1 año (renovar antes del 2027-11-27). El apex redirige a **https://www.strok.com.mx** (canónico). `src/lib/contact.ts` lo usa como respaldo en producción; `NEXT_PUBLIC_SITE_URL` lo puede sobrescribir. El correo sigue pendiente hasta crear el buzón: no hardcodear correos.
 - Modelo de negocio: por definir.
 

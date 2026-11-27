@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "STROK | Estudio de software",
-    short_name: "STROK",
+    name: "Strok | Estudio de software",
+    short_name: "Strok",
     description: "Software a la medida, automatización e inteligencia artificial.",
     start_url: "/",
     display: "standalone",

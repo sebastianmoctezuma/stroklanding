@@ -1,5 +1,5 @@
 ---
-name: STROK
+name: Strok
 description: Build. Scale. Innovate. Landing de una hoja de especificación técnica sobre negro.
 colors:
   ink: "#0b0b0b"
@@ -106,13 +106,13 @@ components:
     height: "2rem"
 ---
 
-# Design System: STROK
+# Design System: Strok
 
 ## Overview
 
 **Creative North Star: "La Hoja de Especificación"**
 
-La página es una lámina técnica de un manual de identidad: fondo negro, retícula de 12 columnas trazada con hairlines, secciones numeradas sobre una regla con marcas de registro, figuras con cotas y pies en monoespaciada. STROK demuestra precisión con la página misma; nada es adorno si no es también medida. La densidad es baja y la asimetría es deliberada: el texto ocupa ~7–8 columnas a la izquierda y el vacío a la derecha carga una figura o queda en silencio.
+La página es una lámina técnica de un manual de identidad: fondo negro, retícula de 12 columnas trazada con hairlines, secciones numeradas sobre una regla con marcas de registro, figuras con cotas y pies en monoespaciada. Strok demuestra precisión con la página misma; nada es adorno si no es también medida. La densidad es baja y la asimetría es deliberada: el texto ocupa ~7–8 columnas a la izquierda y el vacío a la derecha carga una figura o queda en silencio.
 
 El lenguaje formal sale del símbolo: bloques isométricos en proyección 2:1. Los glifos de servicios, la pila del proceso y las figuras usan esa misma geometría, siempre en `paper` sobre `ink`, sólido para lo nuevo o activo y contorno para el resto. El único color fuera de la escala de grises es el lima, y solo vive en botones de acción, foco y selección.
 

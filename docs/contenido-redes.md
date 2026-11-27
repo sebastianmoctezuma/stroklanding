@@ -1,6 +1,6 @@
 # Contenido para redes: decisiones (Instagram y TikTok)
 
-Registro de lo decidido para los videos de STROK, con el porqué y lo que el dueño ya rechazó, para no repetirlo. Mismo formato que `docs/decisiones.md`: **qué**, **por qué**, **dónde**. Cada decisión nueva se agrega aquí en el mismo cambio que la aplica.
+Registro de lo decidido para los videos de Strok, con el porqué y lo que el dueño ya rechazó, para no repetirlo. Mismo formato que `docs/decisiones.md`: **qué**, **por qué**, **dónde**. Cada decisión nueva se agrega aquí en el mismo cambio que la aplica.
 
 Cuentas: Instagram **@strokhq** y TikTok **@strokhq** (https://www.tiktok.com/@strokhq). Instagram correcto: **@strokhq** (el código tenía `strokmx` por error; corregido el 2026-11-27).
 
@@ -18,7 +18,7 @@ Estado al 2026-11-26: **la cuenta no tiene ninguna publicación todavía**; ya h
 ### 1.2 ElevenLabs
 - **Qué:** la clave vive en `.env` de este repo (ignorado por git). El 2026-11-27 el dueño subió a **Starter** (incluye licencia comercial y clonación de voz instantánea). Los videos hechos antes con el plan Free se pueden volver a generar si hace falta.
 - **Voces del dueño (clonadas):** español = **"SebastianV2"** (`LxAZKI4MGiOpRd27X0Uj`); inglés = **"Zebastian"** (`qYH4YSlGR65czGa57FFk`). La primera versión, "Sebastian" (`SwglHd2tAqicZo2Xwb1L`), quedó reemplazada por V2. También están Brian y "Diego".
-- **Pronunciación:** en el texto de la voz, "STROK" se escribe "Estrók" para que no suene a "Straw".
+- **Pronunciación:** en el texto de la voz, "Strok" se escribe "Estrók" para que no suene a "Straw".
 
 ---
 
@@ -42,7 +42,7 @@ Estado al 2026-11-26: **la cuenta no tiene ninguna publicación todavía**; ya h
 - **En ambas:** el gancho es una afirmación que genera intriga y que el video resuelve; no una pregunta genérica tipo "¿qué pasa cuando…?".
 
 ### 3.2 Nada inventado
-- **Qué:** sin clientes, testimonios ni métricas propias de STROK. Toda cifra va marcada como ejemplo ("Ejemplo ilustrativo", "cambia los números por los tuyos"), y la aritmética se verifica.
+- **Qué:** sin clientes, testimonios ni métricas propias de Strok. Toda cifra va marcada como ejemplo ("Ejemplo ilustrativo", "cambia los números por los tuyos"), y la aritmética se verifica.
 - **Sigue vigente:** nada de Controlify.
 
 ---
@@ -51,11 +51,11 @@ Estado al 2026-11-26: **la cuenta no tiene ninguna publicación todavía**; ya h
 
 ### 4.1 Sin venta al final (actualizado 2026-11-27)
 - **Cambio:** para la primera publicación de Instagram el dueño pidió cerrar ofreciendo los servicios ("una forma de ofrecer servicios y modernizar"). Ahora se permite una oferta **siempre que salga de la historia** (en el reel 12, los cubos del negocio se vuelven un sistema en una laptop) y use la oferta real de la landing: "Escríbenos por WhatsApp" + "sesión de descubrimiento sin costo". Lo que sigue rechazado es el salto brusco de lo informativo a la promoción y el logo suelto sin relación.
-- **Qué:** no saltar de lo informativo a "STROK lo construye para tu negocio" ni a "sesión de descubrimiento sin costo" dentro del video. La venta, si va, va en el texto de la publicación.
+- **Qué:** no saltar de lo informativo a "Strok lo construye para tu negocio" ni a "sesión de descubrimiento sin costo" dentro del video. La venta, si va, va en el texto de la publicación.
 - **Por qué:** el dueño lo rechazó dos veces: la transición informativo → promoción se siente forzada.
 
 ### 4.2 Sin "remate de logo" que no se conecta con el tema
-- **Qué:** el cierre donde la cámara se aleja, el camino forma la S de STROK y aparece el logo con un eslogan quedó **rechazado** ("no tiene sentido") en el reel 05.
+- **Qué:** el cierre donde la cámara se aleja, el camino forma la S de Strok y aparece el logo con un eslogan quedó **rechazado** ("no tiene sentido") en el reel 05.
 - **Por qué:** es un truco de marca que no sale de la historia. Las guías de formato corto dicen que el final debe ser la acción (comentar, guardar, seguir) y cortar ahí; un logo al final baja la retención y rompe el loop.
 - **Regla nueva:** el video termina en la acción que sale del contenido y corta: Instagram, **guardar y compartir** ("guárdalo para tu próxima suscripción y mándaselo a tu socio", "guárdalo y haz la cuenta con tus números"); el dueño pidió **no usar "cuéntanos en comentarios" en Instagram**; TikTok, el consejo o el dato final + "¿Te ha pasado? / ¿Lo sabías? Cuéntanos en comentarios". La marca va en el estilo visual, en un "@strokhq" discreto y en el perfil, no en un cierre aparte.
 
@@ -68,6 +68,9 @@ Estado al 2026-11-26: **la cuenta no tiene ninguna publicación todavía**; ya h
 ## 4.3 Inbound marketing
 - **Qué:** el contenido atrae por sí solo (historias reales, datos útiles) y deja la idea de que el software a la medida resuelve problemas reales, sin vender dentro del video. El cierre invita a una acción que genera prospectos (que nombren negocios o problemas en comentarios). La venta directa va en el perfil y en las respuestas a comentarios.
 - **Por qué:** pedido del dueño (2026-11-27): "en pocas palabras hay que hacer inbound marketing".
+
+## 4.5 Nombre en pantalla
+- **Qué:** en textos de videos nuevos y descripciones se escribe **Strok** (no "STROK"); en el guion de voz se sigue escribiendo "Estrók" solo para la pronunciación. Los videos ya publicados o terminados se quedan como están.
 
 ## 5. Voz
 
@@ -112,7 +115,7 @@ Estado al 2026-11-26: **la cuenta no tiene ninguna publicación todavía**; ya h
 | 09 | "¿Cuánto tardas en contestar?" | **Instagram #3** (49.5 s) | Para el dueño. **Primera vez con la voz clonada** (versión 1, "Sebastian"; pendiente pasarla a V2 si el dueño lo pide). Datos reales: HBR 2011 ("The Short Life of Online Sales Leads", 2,241 empresas de EE. UU.): 37 % contestó en menos de 1 h, 23 % nunca y el promedio fue de 42 h; contestar en la primera hora da ≈7× más probabilidad de una conversación real. 3D oscuro: burbuja de mensaje con un anillo de 60 minutos, 2,241 cubos que se acomodan en barras, un reloj de 42 h, torres de 1× contra 7×. Cierra en "Guárdalo" y "Mándaselo a quien atiende tus mensajes". |
 | 10 | "La pizzería que le ganó a Google" | **TikTok #5** (50.5 s, voz SebastianV2) | **Inbound marketing** (pedido del dueño: "hay que hacer inbound marketing"): una historia real que atrae y deja la idea de que un negocio normal ganó con su propio software. Domino's 2010–2017 (Quartz: le ganó en la bolsa a Google, Amazon y Apple, ~+2,000 %), "sabe a cartón" (2009), pedidos desde la web, el celular, un reloj o un emoji, el tracker, más de la mitad de las ventas digitales (2018). 3D: barras de la bolsa (ilustrativas), pizza de bloques (cartón → receta → onda de software), dispositivos, tracker de 5 estaciones con horno, gráfica de pastel, botón "Pedir". Cierra en "¿Qué negocio de tu ciudad necesita su propio tracker? Escríbelo en comentarios": los comentarios funcionan como prospectos. |
 | 11 | "El botón que patentó Amazon" | **Instagram #4** (49.5 s, voz SebastianV2) | Inbound para el dueño. Patente 1-Click (1999, licenciada por Apple en 2000) y Baymard (≈70 % de carritos abandonados; 17 % abandonó por un pago largo o complicado). 3D con **fondo claro**: botón "Comprar", escalera de pasos que se destruye, 100 clientes que suben y se caen en cada escalón, cuadrícula 70/30 y 17/100, y "en tu negocio" (Mensaje → Esperar → Comprobante → Confirmar) que se reduce a 1 paso. Cierra en "¿Cuántos pasos le pides a tu cliente?" + "Guárdalo" + "Mándaselo a quien maneja tus ventas". **v2 (2026-11-27), mismo guion y con objetos reales:** computadora beige de 1999 con una página web de la época, documento de patente (US 5,960,411) con sello de goma "PATENTADO", carrito, pin, tarjeta, ventanas de "¿Confirmar?" y moneda que salen volando, manzana que paga con monedas, personitas en vez de bolitas, 100 carritos (70 se voltean), celular con chat, reloj de arena, comprobante y palomita, bolsa de compra y confeti. La v1 quedó en `otros/`. |
-| 12 | "El Excel de 6,200 millones" | **Instagram: PRIMERA PUBLICACIÓN** (62 s, voz SebastianV2) | **v3 con oferta:** "En Estrók convertimos esos archivos en un sistema hecho para tu negocio…" + "Escríbenos por WhatsApp y agenda tu sesión de descubrimiento sin costo". Visual: los cubos se separan en Inventario/Ventas/Nómina y vuelan a una laptop con tablero, aparecen un candado ("seguro") y un equipo de 3 personas, y al final el logo STROK con la oferta. |
+| 12 | "El Excel de 6,200 millones" | **Instagram: PRIMERA PUBLICACIÓN** (62 s, voz SebastianV2) | **v3 con oferta:** "En Estrók convertimos esos archivos en un sistema hecho para tu negocio…" + "Escríbenos por WhatsApp y agenda tu sesión de descubrimiento sin costo". Visual: los cubos se separan en Inventario/Ventas/Nómina y vuelan a una laptop con tablero, aparecen un candado ("seguro") y un equipo de 3 personas, y al final el logo Strok con la oferta. |
 | 12 (v2) | | | El dueño lo pidió como "uno definitivo para la primera publicación". Inbound para el dueño: JPMorgan 2012 (modelo de riesgo en Excel, pegado a mano, SUMA en vez de PROMEDIO; 6,200 millones de dólares) e Inglaterra 2020 (15,841 casos fuera del conteo; según los reportes, el .xls se quedó sin filas; nadie lo notó en una semana). Remate: "Excel es buenísimo para empezar; el problema es cuando tu negocio entero vive ahí… y solo una persona sabe cómo funciona". 3D oscuro: hoja de cálculo real (textura), pila de dinero que se derrumba, error rojo que se propaga, copiar y pegar a mano, barra de riesgo real contra la que se mostraba, filas que caen por el borde de la hoja, torre Inventario/Ventas/Nómina sobre 1 persona que se derrumba al "borrar" y se reacomoda en un bloque ordenado. **v2 (más viva, a pedido del dueño: "más animaciones de objetos reales")**: banco de columnas, fajos de billetes, teclas Ctrl+C/Ctrl+V y cursor, medidor de riesgo con aguja, tubos de ensayo que caen por el borde, calendario que pasa los días, una persona cargando la torre y la tecla "Supr" que la borra. La v1 quedó en `otros/`. Cierre: "Guárdalo" + "Mándaselo a quien lleva tus números". El dato del 88 % de hojas con errores (Panko) se quitó porque no se pudo verificar. |
 
-**Entrega:** los finales están en `~/Downloads/STROK-videos/`, numerados en orden de publicación, con `LEEME-textos-para-publicar.md` (textos, hashtags y notas). Los descartados van en `otros/`.
+**Entrega:** los finales están en `~/Downloads/Strok-videos/`, numerados en orden de publicación, con `LEEME-textos-para-publicar.md` (textos, hashtags y notas). Los descartados van en `otros/`.

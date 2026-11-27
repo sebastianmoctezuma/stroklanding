@@ -12,15 +12,15 @@ Next.js (App Router) + TypeScript + Tailwind CSS, deploy en Vercel. Backend futu
 
 ## Users
 
-Cualquier negocio o emprendedor, desde quien tiene una idea hasta empresas establecidas, que necesita tecnología a la medida y no encuentra en el software genérico lo que su operación requiere. Llegan a la landing para decidir si vale la pena escribirle a STROK por WhatsApp.
+Cualquier negocio o emprendedor, desde quien tiene una idea hasta empresas establecidas, que necesita tecnología a la medida y no encuentra en el software genérico lo que su operación requiere. Llegan a la landing para decidir si vale la pena escribirle a Strok por WhatsApp.
 
 ## Product Purpose
 
-STROK es una startup de soluciones tecnológicas premium con base en Tampico, Tamaulipas, México. La landing existe para convertir visitas en conversaciones de WhatsApp: el éxito es que el visitante entienda qué hace STROK y escriba para agendar una sesión de descubrimiento.
+Strok es una startup de soluciones tecnológicas premium con base en Tampico, Tamaulipas, México. La landing existe para convertir visitas en conversaciones de WhatsApp: el éxito es que el visitante entienda qué hace Strok y escriba para agendar una sesión de descubrimiento.
 
 ## Positioning
 
-Software studio (no consultoría ni agencia). Descriptor: "Estudio de software" / "Software Studio". Hoy software a la medida para empresas; a futuro productos propios bajo la marca STROK. Ver CLAUDE.md.
+Software studio (no consultoría ni agencia). Descriptor: "Estudio de software" / "Software Studio". Hoy software a la medida para empresas; a futuro productos propios bajo la marca Strok. Ver CLAUDE.md.
 
 
 Soluciones construidas a la medida del negocio, no plantillas: sesión de descubrimiento sin costo, diseño y construcción a la medida, evolución y soporte. La marca expresa esto con su símbolo: una S hecha de bloques isométricos (construir sistemas, módulos).
@@ -40,7 +40,7 @@ Soluciones construidas a la medida del negocio, no plantillas: sesión de descub
 
 ## Brand Commitments
 
-- Nombre STROK, siempre en mayúsculas en el logotipo. Tagline: "Build. Scale. Innovate."
+- Nombre: Strok. En texto siempre "Strok" (nunca "Strok"); solo el logotipo va en mayúsculas. Tagline: "Build. Scale. Innovate."
 - Paleta fijada: negro `#0B0B0B`, acento lima `#B6F23A`, fondo claro `#F5F5F7`, verde oscuro `#4A7A00` solo para texto/links verdes sobre fondo claro.
 - Lima reservado para botones/CTAs y bloques con texto negro encima; nunca texto lima sobre fondo claro.
 - Tono directo y profesional, sin relleno. Estilo premium y limpio; sin degradados llamativos ni ilustraciones genéricas.
@@ -48,13 +48,13 @@ Soluciones construidas a la medida del negocio, no plantillas: sesión de descub
 
 ## Evidence on Hand
 
-- No hay clientes, casos, testimonios ni métricas propios de STROK todavía. No fabricar ninguno.
+- No hay clientes, casos, testimonios ni métricas propios de Strok todavía. No fabricar ninguno.
 - Prohibido usar proyectos, nombres de clientes o capturas de Controlify Solutions.
 - Sección "Nosotros": experiencia del equipo (sistemas en producción, apps y plataformas web, distintas industrias), sin nombres de personas, clientes, proyectos ni años.
 
 ## Product Principles
 
 1. Una sola acción: escribir por WhatsApp. Todo en la página empuja hacia ahí.
-2. Claridad antes que promesas: decir qué hace STROK sin claims que no se puedan respaldar.
+2. Claridad antes que promesas: decir qué hace Strok sin claims que no se puedan respaldar.
 3. Premium por precisión, no por adorno.
 4. Bilingüe de primera clase: el inglés no es una traducción de segunda.

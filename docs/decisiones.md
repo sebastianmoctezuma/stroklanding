@@ -1,4 +1,4 @@
-# Registro de decisiones: landing STROK
+# Registro de decisiones: landing Strok
 
 Decisiones tomadas al construir la landing, en orden, con el porqué. Cuando una decisión reemplaza a otra, la anterior queda marcada como **reemplazada** para que no se repita el camino.
 
@@ -10,13 +10,13 @@ Formato de cada entrada: **qué se decidió**, **por qué**, **dónde vive en el
 
 ### 1.1 Stack
 - **Qué:** Next.js 16 (App Router), TypeScript, Tailwind CSS 4, `next-intl` para idiomas, `motion` para animaciones. Deploy en Vercel.
-- **Por qué:** es el stack definido para STROK; Next 16 genera la página estática (rápida y buena para SEO).
+- **Por qué:** es el stack definido para Strok; Next 16 genera la página estática (rápida y buena para SEO).
 - **Ojo:** en Next 16 el middleware se llama `proxy` (`src/proxy.ts`).
 
 ### 1.1b Librería de componentes: shadcn/ui
-- **Qué:** regla de STROK: todo proyecto usa HeroUI, Material UI o shadcn/ui, la que mejor encaje con el stack. Aquí es **shadcn/ui** (base-nova, Base UI, lucide).
-- **Por qué shadcn:** encaja con Next.js + Tailwind 4; los componentes se copian como código y toman los tokens de la marca. HeroUI y Material UI traen su propio sistema visual que chocaría con STROK.
-- **Integración:** los tokens semánticos de shadcn se mapearon a la paleta de STROK (fondo, texto, lima como `primary`, verde oscuro como `ring` en claro). El nombre `--muted` ahora es el de shadcn (fondo tenue); el texto gris es `text-muted-foreground`.
+- **Qué:** regla de Strok: todo proyecto usa HeroUI, Material UI o shadcn/ui, la que mejor encaje con el stack. Aquí es **shadcn/ui** (base-nova, Base UI, lucide).
+- **Por qué shadcn:** encaja con Next.js + Tailwind 4; los componentes se copian como código y toman los tokens de la marca. HeroUI y Material UI traen su propio sistema visual que chocaría con Strok.
+- **Integración:** los tokens semánticos de shadcn se mapearon a la paleta de Strok (fondo, texto, lima como `primary`, verde oscuro como `ring` en claro). El nombre `--muted` ahora es el de shadcn (fondo tenue); el texto gris es `text-muted-foreground`.
 - **En uso:** `Accordion` (Preguntas frecuentes), `Tooltip` (botón de tema), `Button` disponible.
 - **Siguientes candidatos:** `Sheet` para el menú móvil, `Dialog` para el asistente, `Badge` y `Separator` en lugar de marcado propio. Migrarlos uno por uno, verificando que no cambie el diseño aprobado.
 
@@ -40,7 +40,7 @@ Formato de cada entrada: **qué se decidió**, **por qué**, **dónde vive en el
 - **Pendiente:** si existen los SVG oficiales, reemplazar en `src/components/logo.tsx`.
 
 ### 2.2 Posicionamiento
-- **Qué:** STROK es un **estudio de software** ("Software Studio"), no consultoría ni agencia. Prohibido: "consultoría", "agencia", "soluciones integrales".
+- **Qué:** Strok es un **estudio de software** ("Software Studio"), no consultoría ni agencia. Prohibido: "consultoría", "agencia", "soluciones integrales".
 - **Mensaje principal:** "Construimos software a la medida para empresas y emprendedores listos para escalar."
 - **Por qué:** el nombre suena a empresa de producto a propósito; a futuro habrá productos propios bajo la marca. "Escalar" amarra con el tagline *Build. Scale. Innovate.* Se atiende a empresas **y** emprendedores.
 - **Reemplazadas:** "Construimos el sistema que tu negocio necesita" y "…para empresas que quieren operar mejor" (dejaba fuera a emprendedores y era vago).
@@ -111,14 +111,14 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 ### 4.2a Proceso: "Cómo trabajamos · Tres pasos, sin rodeos"
 - **Qué:** tres pasos en una línea (vertical en móvil): **Platicamos** (sesión sin costo, precio y plazo fijos) · **Construimos** (avance cada semana) · **Te acompañamos** (si algo falla, se arregla sin costo). Cada paso tiene dos frases cortas y una mini muestra de lo que recibe el cliente: la propuesta, la barra de avance semanal, el aviso de soporte. Los pasos van unidos por una sola vía continua: al entrar en pantalla, una chispa lima corre de paso en paso; al llegar, el círculo con el número se rellena con un pequeño rebote, el número cambia a palomita, sale una onda y aparece la muestra de ese paso.
 - **Por qué:** el cliente debe entenderlo de un vistazo, sin rodeos; corto y concreto.
-- **Reemplazadas (no repetir):** líneas sueltas por paso con numeritos arriba del título (correcto pero sin personalidad); escalera de tres columnas con pilas de cubos y texto genérico; la S de STROK armándose con frases tipo "Primero escuchamos / Construimos a la vista / Y nos quedamos" (forzado, largo, con acomodo de plantilla).
+- **Reemplazadas (no repetir):** líneas sueltas por paso con numeritos arriba del título (correcto pero sin personalidad); escalera de tres columnas con pilas de cubos y texto genérico; la S de Strok armándose con frases tipo "Primero escuchamos / Construimos a la vista / Y nos quedamos" (forzado, largo, con acomodo de plantilla).
 - **Dónde:** `src/components/process-builder.tsx`, textos en `process`.
 
 ### 4.2b Diferenciador: "Lo que nos hace distintos"
 - **Contexto:** la competencia en Tampico son agencias de diseño/marketing y empresas de "sistemas a la medida" que no comunican nada concreto sobre precio, tiempos ni trato.
 - **Qué:** seis compromisos confirmados por el dueño: precio cerrado tras la sesión de descubrimiento, avances cada semana, primera versión en semanas (no meses), trato directo con los ingenieros, respuesta en menos de 24 horas hábiles y garantía en lo entregado (se corrige sin costo; sin plazo, a pedido del dueño).
 - **Dónde se ve:** una línea bajo el botón del hero ("Precio cerrado · Avances cada semana · Respuesta en menos de 24 h") y la sección completa antes de Nosotros.
-- **Regla:** solo se publican compromisos que STROK cumple con todos los clientes. No se agregan números (semanas, días) que no estén confirmados.
+- **Regla:** solo se publican compromisos que Strok cumple con todos los clientes. No se agregan números (semanas, días) que no estén confirmados.
 - **Dónde:** `Why` en `src/components/sections.tsx`, textos en `why` y `hero.trust`.
 
 ### 4.2c Preguntas frecuentes
@@ -148,7 +148,7 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Qué:** las preguntas se cruzan como carrusel; un solo resorte mueve el deslizamiento, el fundido y el alto del modal para que todo llegue junto. La opción elegida confirma con palomita antes de avanzar.
 
 ### 5.3 WhatsApp directo, sin página intermedia (para cualquier visitante)
-- **Qué:** cada visitante llega al chat con STROK con el mensaje ya escrito, según su dispositivo:
+- **Qué:** cada visitante llega al chat con Strok con el mensaje ya escrito, según su dispositivo:
 
   | Dispositivo | Qué pasa al tocar un botón de WhatsApp |
   | --- | --- |
@@ -172,7 +172,7 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Reemplazada:** botón de WhatsApp en el navbar.
 
 ### 5.5 Alcance geográfico
-- **Qué:** se aclara que STROK tiene base en Tampico pero trabaja **en línea con clientes en todo México y el extranjero**. Aparece en el hero (franja inferior), Nosotros, Contacto, pie, meta descripción y datos estructurados (`areaServed`: Tampico, México y Worldwide).
+- **Qué:** se aclara que Strok tiene base en Tampico pero trabaja **en línea con clientes en todo México y el extranjero**. Aparece en el hero (franja inferior), Nosotros, Contacto, pie, meta descripción y datos estructurados (`areaServed`: Tampico, México y Worldwide).
 - **Por qué:** decir solo "Tampico" hace pensar que solo se atiende localmente y pierde clientes de otras ciudades; para SEO conviene conservar Tampico (búsqueda local) y sumar el alcance nacional e internacional.
 
 ### 5.6 Botón flotante en móvil
@@ -196,8 +196,9 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 ---
 
 ## 7. Restricciones que siguen vigentes
+- El nombre se escribe **Strok** en todo texto (pestaña, metadatos, copy, redes); solo el logo va en mayúsculas. Pedido del dueño el 2026-11-27.
 - Nada de proyectos, clientes ni capturas de Controlify Solutions.
-- Sin portafolio hasta tener clientes propios de STROK.
+- Sin portafolio hasta tener clientes propios de Strok.
 - Sin precios ni planes hasta definir el modelo de negocio.
 - Copy en español de México e inglés neutro; tono directo, sin relleno.
 

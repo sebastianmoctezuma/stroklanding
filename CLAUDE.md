@@ -11,24 +11,24 @@ Strok: startup de soluciones tecnológicas premium (software a la medida, automa
 - Cada decisión nueva o cambio de rumbo se agrega ahí en el mismo cambio que la implementa.
 
 ## Posicionamiento
-- STROK es un **software studio**, no una consultoría ni una agencia. Nunca usar las palabras "consultoría", "agencia" ni "soluciones integrales".
+- Strok es un **software studio**, no una consultoría ni una agencia. Nunca usar las palabras "consultoría", "agencia" ni "soluciones integrales".
 - Descriptor oficial: "Software Studio" (EN) / "Estudio de software" (ES).
-- El nombre suena a startup de producto a propósito: hoy hacemos software a la medida para empresas, y a futuro lanzaremos productos propios bajo la marca STROK. El tono debe sentirse como empresa de producto, no como despacho de servicios.
+- El nombre suena a startup de producto a propósito: hoy hacemos software a la medida para empresas, y a futuro lanzaremos productos propios bajo la marca Strok. El tono debe sentirse como empresa de producto, no como despacho de servicios.
 - Mensaje principal: "Construimos software a la medida para empresas y emprendedores listos para escalar." / "We build custom software for companies and founders ready to scale." (Atendemos empresas y emprendedores.)
 - Primer paso con el cliente: "sesión de descubrimiento" sin costo (EN: "discovery session"). No usar "diagnóstico gratis".
 
 ## Stack
 Next.js (App Router), TypeScript, Tailwind, Vercel. Para backend cuando aplique: PostgreSQL, Prisma, Supabase, Stripe.
 
-### Librería de componentes (regla para todos los proyectos de STROK)
+### Librería de componentes (regla para todos los proyectos de Strok)
 - Siempre se construye sobre una librería moderna de componentes: HeroUI, Material UI o shadcn/ui, la que mejor encaje con el stack.
 - En este proyecto (Next.js + Tailwind 4 + TypeScript) es **shadcn/ui** (estilo `base-nova`, primitivas Base UI, íconos lucide). Componentes en `src/components/ui/`, config en `components.json`.
 - Antes de hacer UI a mano, buscar el componente: `npx shadcn@latest search` / `npx shadcn@latest docs <componente>`. Agregar con `npx shadcn@latest add <componente>`.
-- Los tokens de shadcn (`--background`, `--primary`, `--muted-foreground`, etc.) están mapeados a la paleta de STROK en `globals.css` para ambos temas; no sobreescribir colores por componente. El tema oscuro se controla con `data-theme` (variante `dark:` incluida), no con la clase `.dark`.
+- Los tokens de shadcn (`--background`, `--primary`, `--muted-foreground`, etc.) están mapeados a la paleta de Strok en `globals.css` para ambos temas; no sobreescribir colores por componente. El tema oscuro se controla con `data-theme` (variante `dark:` incluida), no con la clase `.dark`.
 - Texto gris secundario: `text-muted-foreground` (ya no existe `text-muted`).
 
 ## Marca
-- Nombre: STROK (siempre en mayúsculas en el logotipo).
+- Nombre: Strok. En texto siempre "Strok"; solo el logotipo va en mayúsculas.
 - Símbolo: S formada por bloques isométricos (construir sistemas, módulos). Wordmark geométrico extendido, peso bold.
 - Tagline: "Build. Scale. Innovate."
 - Paleta:

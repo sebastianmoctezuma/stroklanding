@@ -6,13 +6,14 @@ import { StrokLogo } from "./logo";
 import { BrandIcon, type Brand } from "./brand-icons";
 import { HeroBackdrop } from "./hero-backdrop";
 import { ProblemExplorer } from "./problem-explorer";
+import { ProcessBuilder } from "./process-builder";
+import { FaqList } from "./faq";
 import { ProjectButton } from "./project-wizard";
 import { WhatsAppButton } from "./whatsapp-button";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 type ServiceItem = { name: string; description: string; points: string[] };
-type StepItem = { name: string; description: string };
 type AboutItem = { name: string; description: string };
 
 /**
@@ -59,7 +60,7 @@ function SectionHead({
         <p
           data-reveal
           style={delay(160)}
-          className="col-span-4 max-w-[30rem] self-end text-[1.0625rem] leading-relaxed text-muted lg:col-span-4 lg:col-start-9 lg:pl-6"
+          className="col-span-4 max-w-[30rem] self-end text-[1.0625rem] leading-relaxed text-muted-foreground lg:col-span-4 lg:col-start-9 lg:pl-6"
         >
           {lead}
         </p>
@@ -70,6 +71,7 @@ function SectionHead({
 
 export function Hero() {
   const t = useTranslations("hero");
+  const messages = useMessages() as { hero: { trust: string[] } };
   const tw = useTranslations("whatsapp");
   const tf = useTranslations("footer");
 
@@ -85,13 +87,13 @@ export function Hero() {
             {t("title")}
           </h1>
           <p
-            className="enter mt-7 max-w-[36rem] text-[1.0625rem] leading-relaxed text-muted sm:text-lg"
+            className="enter mt-7 max-w-[36rem] text-[1.0625rem] leading-relaxed text-muted-foreground sm:text-lg"
             style={delay(160)}
           >
             {t("lead")}
           </p>
           <div className="enter mt-10 flex flex-wrap items-center gap-x-7 gap-y-5" style={delay(240)}>
-            <WhatsAppButton label={t("cta")} message={tw("message")} size="lg" />
+            <WhatsAppButton label={t("cta")} message={tw("message")} size="lg" icon="whatsapp" />
             <a
               href="#process"
               className="group inline-flex items-center gap-2 text-[0.9375rem] text-fg underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors hover:decoration-fg"
@@ -102,6 +104,16 @@ export function Hero() {
               </svg>
             </a>
           </div>
+          <ul className="enter mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.875rem] text-muted-foreground" style={delay(320)}>
+            {(messages.hero.trust as string[]).map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="size-3.5 text-(--dot)">
+                  <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="col-span-4 lg:col-span-4 lg:col-start-9">
@@ -114,7 +126,7 @@ export function Hero() {
           className="enter flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line py-5 text-[0.8125rem] text-faint"
           style={delay(400)}
         >
-          <span className="font-display tracking-[-0.01em] text-muted">{tf("tagline")}</span>
+          <span className="font-display tracking-[-0.01em] text-muted-foreground">{tf("tagline")}</span>
           <span>{t("location")}</span>
         </div>
       </div>
@@ -147,7 +159,7 @@ export function Services() {
                 <p
                   data-reveal
                   style={delay(120 + i * 60)}
-                  className="col-span-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted lg:col-span-4 lg:pr-8"
+                  className="col-span-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted-foreground lg:col-span-4 lg:pr-8"
                 >
                   {item.description}
                 </p>
@@ -223,7 +235,7 @@ export function Showcase() {
           <p
             data-reveal
             style={delay(80)}
-            className="col-span-4 max-w-[30rem] self-end text-[1.0625rem] leading-relaxed text-muted lg:col-span-4 lg:col-start-9 lg:pl-6"
+            className="col-span-4 max-w-[30rem] self-end text-[1.0625rem] leading-relaxed text-muted-foreground lg:col-span-4 lg:col-start-9 lg:pl-6"
           >
             {t("lead")}
           </p>
@@ -242,7 +254,7 @@ export function Showcase() {
                   </span>
                   <span className="text-[0.8125rem] font-medium text-fg">{t("app")}</span>
                 </div>
-                <span className="rounded-full bg-well px-3 py-1 text-[0.6875rem] text-muted ring-1 ring-line">
+                <span className="rounded-full bg-well px-3 py-1 text-[0.6875rem] text-muted-foreground ring-1 ring-line">
                   {t("badge")}
                 </span>
               </div>
@@ -253,7 +265,7 @@ export function Showcase() {
                   {nav.map((item, i) => (
                     <div
                       key={item}
-                      className={`rounded-lg px-3 py-2 text-[0.8125rem] ${i === 0 ? "bg-tint text-fg" : "text-muted"}`}
+                      className={`rounded-lg px-3 py-2 text-[0.8125rem] ${i === 0 ? "bg-tint text-fg" : "text-muted-foreground"}`}
                     >
                       {item}
                     </div>
@@ -265,7 +277,7 @@ export function Showcase() {
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {kpis.map((k, i) => (
                       <div key={k.label} className="rounded-xl bg-well p-4 ring-1 ring-line">
-                        <p className="text-[0.75rem] text-muted">{k.label}</p>
+                        <p className="text-[0.75rem] text-muted-foreground">{k.label}</p>
                         <p className="mt-2 font-display text-[2rem] font-semibold leading-none text-fg tabular">{k.value}</p>
                         <p className="mt-2 flex items-center gap-1.5 text-[0.75rem] text-faint">
                           <span className={`size-1.5 rounded-full ${i === 0 ? "bg-lime" : "bg-line-strong"}`} />
@@ -296,11 +308,11 @@ export function Showcase() {
                         <tbody>
                           {orders.map((row, r) => (
                             <tr key={row[0]} className="border-t border-line">
-                              <td className="px-4 py-3 font-mono text-[0.75rem] text-muted tabular">{row[0]}</td>
+                              <td className="px-4 py-3 font-mono text-[0.75rem] text-muted-foreground tabular">{row[0]}</td>
                               <td className="hidden px-4 py-3 text-fg sm:table-cell">{row[1]}</td>
                               <td className="px-4 py-3 text-right text-fg tabular">{row[2]}</td>
                               <td className="px-4 py-3">
-                                <span className="inline-flex items-center gap-2 text-muted">
+                                <span className="inline-flex items-center gap-2 text-muted-foreground">
                                   <span className={`size-1.5 rounded-full ${statusTone[r]}`} />
                                   {row[3]}
                                 </span>
@@ -327,7 +339,7 @@ export function Showcase() {
                           </div>
                         ))}
                       </div>
-                      <p className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[0.75rem] text-muted">
+                      <p className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[0.75rem] text-muted-foreground">
                         <svg viewBox="0 0 16 16" fill="none" className="size-3.5 shrink-0" aria-hidden="true">
                           <path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -347,7 +359,7 @@ export function Showcase() {
 
 /**
  * One block per service, each a different face of the same module:
- * software is the solid block, automation the linked pair, AI the block with a live core.
+ * custom software is the solid block, web the browser window, automation and AI the linked pair.
  */
 function ServiceMark({ index }: { index: number }) {
   return (
@@ -362,6 +374,16 @@ function ServiceMark({ index }: { index: number }) {
         )}
         {index === 1 && (
           <>
+            {/* Browser window: websites, stores, catalogs */}
+            <rect x="5" y="8" width="30" height="24" rx="2.5" fill="none" />
+            <path d="M5 14h30" fill="none" />
+            <rect x="9" y="18" width="10" height="10" rx="1" fill="currentColor" />
+            <path d="M23 19h8M23 23h8M23 27h5" fill="none" strokeLinecap="round" />
+          </>
+        )}
+        {index === 2 && (
+          <>
+            {/* Linked blocks: automation and AI */}
             <polygon points="13,9 23,14 13,19 3,14" fill="currentColor" />
             <polygon points="3,14 13,19 13,27 3,22" fill="none" />
             <polygon points="23,14 13,19 13,27 23,22" fill="none" />
@@ -370,93 +392,78 @@ function ServiceMark({ index }: { index: number }) {
             <polygon points="37,22 27,27 27,35 37,30" fill="currentColor" />
           </>
         )}
-        {index === 2 && (
-          <>
-            <polygon points="20,6 34,13 20,20 6,13" fill="none" />
-            <polygon points="6,13 20,20 20,34 6,27" fill="none" />
-            <polygon points="34,13 20,20 20,34 34,27" fill="none" />
-            <polygon points="20,10 26,13 20,16 14,13" fill="currentColor" />
-          </>
-        )}
       </g>
     </svg>
   );
 }
 
-/**
- * Process as one construction sequence: each step sits one module lower and
- * further right on a stepped rule, and the stack gains one block per step.
- */
 export function Process() {
   const t = useTranslations("process");
   const tn = useTranslations("nav");
-  const messages = useMessages() as { process: { steps: StepItem[] } };
-  const steps = messages.process.steps;
-  const offsets = ["lg:mt-0", "lg:mt-20", "lg:mt-40"];
 
   return (
-    <section id="process" aria-labelledby="process-title" className="relative bg-surface-raised/60 pb-28 pt-24 sm:pb-40 sm:pt-32">
+    <section id="process" aria-labelledby="process-title" className="relative bg-surface-raised/60 pb-24 pt-24 sm:pb-32 sm:pt-32">
       <div className="shell">
         <SectionHead index={2} name={tn("process")} id="process-title" title={t("title")} lead={t("lead")} />
-
-        <ol className="mt-16 grid grid-cols-1 gap-14 sm:mt-24 lg:grid-cols-12 lg:gap-0">
-          {steps.map((step, i) => (
-            <li key={step.name} className={`relative lg:col-span-4 ${offsets[i]}`}>
-              <StepStack count={i + 1} />
-              <div className="relative mt-7">
-                <div data-rule style={delay(i * 140)} className="h-px bg-line-strong" />
-                <span
-                  aria-hidden="true"
-                  data-reveal="fade"
-                  style={delay(100 + i * 140)}
-                  className="absolute -top-[3.5px] left-0 size-2 rounded-full bg-fg"
-                />
-                {/* Riser down to the next step's rule */}
-                {i < steps.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    data-rule="down"
-                    style={delay(240 + i * 140)}
-                    className="absolute right-0 top-0 hidden h-20 w-px bg-line-strong lg:block"
-                  />
-                )}
-              </div>
-              <div data-reveal style={delay(120 + i * 140)} className="mt-7 lg:pr-10">
-                <h3 className="font-display text-[1.6rem] font-semibold leading-tight text-fg">{step.name}</h3>
-                <p className="mt-4 max-w-[26rem] text-[1.0625rem] leading-relaxed text-muted">{step.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <ProcessBuilder />
       </div>
     </section>
   );
 }
 
-/** Process glyph: the build grows by one block per step; the newest block is solid. */
-function StepStack({ count }: { count: number }) {
-  const blocks = Array.from({ length: count }, (_, i) => i);
+type WhyItem = { name: string; description: string };
+
+/** Line icons for the commitments, one stroke weight, drawn for this page. */
+const WHY_ICONS = [
+  // price tag
+  <path key="0" d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0L3.5 12.2ZM8 8h.01" />,
+  // calendar with tick
+  <path key="1" d="M4 6.5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5ZM4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4" />,
+  // fast forward
+  <path key="2" d="M4 6.5v11l7-5.5-7-5.5ZM12 6.5v11l7-5.5-7-5.5Z" />,
+  // two people
+  <path key="3" d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.5a2.6 2.6 0 0 1 0 5.2M17.5 14.6c1.6.6 2.7 2 3 4.4" />,
+  // clock
+  <path key="4" d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM12 7.5V12l3 2" />,
+  // shield with tick
+  <path key="5" d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5ZM9 12l2 2 4-4" />,
+];
+
+export function Why() {
+  const t = useTranslations("why");
+  const tn = useTranslations("nav");
+  const messages = useMessages() as { why: { items: WhyItem[] } };
+  const items = messages.why.items;
+
   return (
-    <svg viewBox="0 0 64 70" aria-hidden="true" className="h-20 w-auto text-fg">
-      {blocks.map((b) => {
-        const y = 34 - b * 12;
-        const isNew = b === count - 1;
-        return (
-          <g
-            key={b}
-            data-reveal="step"
-            style={delay(80 + b * 70)}
-            stroke="currentColor"
-            strokeWidth="1.25"
-            strokeLinejoin="round"
-          >
-            <polygon points={`32,${y} 56,${y + 12} 32,${y + 24} 8,${y + 12}`} fill={isNew ? "currentColor" : "var(--surface)"} />
-            <polygon points={`8,${y + 12} 32,${y + 24} 32,${y + 36} 8,${y + 24}`} fill="var(--surface)" />
-            <polygon points={`56,${y + 12} 32,${y + 24} 32,${y + 36} 56,${y + 24}`} fill="var(--surface)" />
-          </g>
-        );
-      })}
-    </svg>
+    <section id="why" aria-labelledby="why-title" className="relative pb-28 pt-24 sm:pb-36 sm:pt-32">
+      <div className="shell">
+        <SectionHead index={3} name={tn("why")} id="why-title" title={t("title")} lead={t("lead")} />
+        <ul className="mt-14 grid gap-x-12 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, i) => (
+            <li key={item.name} className="relative">
+              <div data-rule style={delay((i % 3) * 70)} className="h-px bg-line-strong" />
+              <div data-reveal style={delay(80 + (i % 3) * 70)} className="pb-10 pt-7">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-7 text-fg"
+                >
+                  {WHY_ICONS[i]}
+                </svg>
+                <h3 className="mt-5 font-display text-[1.35rem] font-semibold leading-tight text-fg">{item.name}</h3>
+                <p className="mt-3 max-w-[24rem] text-[1rem] leading-relaxed text-muted-foreground">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -469,7 +476,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative pb-28 pt-24 sm:pb-36 sm:pt-32">
       <div className="shell">
-        <SectionRule index={3} name={tn("about")} />
+        <SectionRule index={4} name={tn("about")} />
         <div className="grid grid-cols-4 gap-y-12 pt-10 sm:pt-12 lg:grid-cols-12">
           <div className="col-span-4 lg:col-span-5 lg:pr-10">
             <h2
@@ -480,7 +487,7 @@ export function About() {
             >
               {t("title")}
             </h2>
-            <p data-reveal style={delay(160)} className="mt-7 max-w-[30rem] text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
+            <p data-reveal style={delay(160)} className="mt-7 max-w-[30rem] text-[1.0625rem] leading-relaxed text-muted-foreground sm:text-lg">
               {t("lead")}
             </p>
           </div>
@@ -490,13 +497,26 @@ export function About() {
                 <div data-rule style={delay(120 + i * 70)} className="h-px bg-line" />
                 <div data-reveal style={delay(180 + i * 70)} className="grid gap-x-8 gap-y-2 py-7 sm:grid-cols-[13rem_1fr]">
                   <dt className="font-display text-[1.25rem] font-semibold leading-tight text-fg">{item.name}</dt>
-                  <dd className="text-[1.0625rem] leading-relaxed text-muted">{item.description}</dd>
+                  <dd className="text-[1.0625rem] leading-relaxed text-muted-foreground">{item.description}</dd>
                 </div>
               </div>
             ))}
             <div data-rule style={delay(120 + items.length * 70)} className="h-px bg-line" />
           </dl>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Faq() {
+  const t = useTranslations("faq");
+  const tn = useTranslations("nav");
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="relative pb-28 pt-24 sm:pb-36 sm:pt-32">
+      <div className="shell">
+        <SectionHead index={5} name={tn("faq")} id="faq-title" title={t("title")} lead={t("lead")} />
+        <FaqList />
       </div>
     </section>
   );
@@ -510,7 +530,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative bg-surface-raised/60 pb-28 pt-24 sm:pb-40 sm:pt-32">
       <div className="shell">
-        <SectionRule index={4} name={tn("contact")} />
+        <SectionRule index={6} name={tn("contact")} />
         <div className="pt-10 sm:pt-12">
           <h2
             id="contact-title"
@@ -520,7 +540,7 @@ export function Contact() {
           >
             {t("title")}
           </h2>
-          <p data-reveal style={delay(160)} className="mt-7 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted sm:text-lg">
+          <p data-reveal style={delay(160)} className="mt-7 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted-foreground sm:text-lg">
             {t("lead")}
           </p>
           <div data-reveal style={delay(240)} className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
@@ -529,12 +549,12 @@ export function Contact() {
               href={whatsappUrl(tw("message"))}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[0.9375rem] text-muted underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-fg hover:decoration-fg"
+              className="text-[0.9375rem] text-muted-foreground underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-fg hover:decoration-fg"
             >
               {t("direct")}
             </a>
             {contactEmail && (
-              <p className="text-[0.9375rem] text-muted">
+              <p className="text-[0.9375rem] text-muted-foreground">
                 {t("email")}{" "}
                 <a
                   href={`mailto:${contactEmail}`}
@@ -568,14 +588,14 @@ export function SiteFooter() {
         <div className="grid gap-10 border-t border-line py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <StrokLogo className="text-[1.15rem] text-fg" />
-            <p className="mt-4 font-display text-[0.9375rem] tracking-[-0.01em] text-muted">{t("tagline")}</p>
+            <p className="mt-4 font-display text-[0.9375rem] tracking-[-0.01em] text-muted-foreground">{t("tagline")}</p>
           </div>
 
           <nav aria-label={t("nav")}>
             <ul className="space-y-2.5 text-[0.9375rem]">
               {links.map((id) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="text-muted transition-colors duration-150 hover:text-fg">
+                  <a href={`#${id}`} className="text-muted-foreground transition-colors duration-150 hover:text-fg">
                     {tn(id)}
                   </a>
                 </li>

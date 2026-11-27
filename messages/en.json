@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "STROK | Custom Software Studio in Tampico, Mexico",
-    "description": "Software studio based in Tampico, Mexico. We build custom software, process automation and AI for companies and founders ready to scale.",
+    "description": "Software studio based in Tampico, Mexico. We build custom software, websites, online stores, automation and AI for companies and founders across Mexico and abroad, fully remote.",
     "ogAlt": "STROK, custom software studio"
   },
   "nav": {
@@ -11,13 +11,15 @@
     "process": "Process",
     "about": "About",
     "contact": "Contact",
-    "cta": "WhatsApp",
+    "cta": "Start a project",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "language": "Language",
     "skip": "Skip to content",
     "themeLight": "Switch to light mode",
-    "themeDark": "Switch to dark mode"
+    "themeDark": "Switch to dark mode",
+    "why": "Why STROK",
+    "faq": "FAQ"
   },
   "whatsapp": {
     "message": "Hi STROK, I'd like to book a discovery session.",
@@ -25,11 +27,16 @@
   },
   "hero": {
     "title": "We build custom software for companies and founders ready to scale.",
-    "lead": "Systems, automation and artificial intelligence built around how you operate. It all starts with a complimentary discovery session.",
+    "lead": "Systems, websites, online stores, automation and artificial intelligence built around how you operate. It all starts with a complimentary discovery session.",
     "cta": "Message us on WhatsApp",
     "secondary": "See how we work",
     "figureCaption": "STROK symbol: an S made of blocks",
-    "location": "Software Studio · Tampico, Mexico"
+    "location": "Software studio based in Tampico · Remote projects across Mexico and abroad",
+    "trust": [
+      "Fixed price",
+      "Weekly progress",
+      "Replies within 24 h"
+    ]
   },
   "problems": {
     "title": "Sound familiar?",
@@ -39,8 +46,8 @@
       "You enter the same data in three different places.",
       "Your sales team quotes over WhatsApp and nobody knows what closed.",
       "Monthly reports take days of work.",
-      "You pay for generic software that does not fit how you work.",
-      "You are growing, but your processes are still manual."
+      "You pay for generic software that doesn't fit how you work.",
+      "You're growing, but your processes are still manual."
     ],
     "cta": "Tell us what you need",
     "intro": "Your business is growing, but…",
@@ -55,44 +62,44 @@
   },
   "services": {
     "title": "What we build",
-    "lead": "Three kinds of software, built to the same standard as a product of our own.",
+    "lead": "Three areas, all built to the same standard as our own products.",
     "includes": "Includes",
     "items": [
       {
         "name": "Custom software",
-        "description": "Web platforms, internal systems and apps designed around how your business works, not the other way around.",
+        "description": "Internal systems, platforms and apps designed around how your business works, not the other way around.",
         "points": [
-          "Web platforms and websites",
           "Internal systems: inventory, CRM, operations",
-          "Apps for your team",
-          "Customer portals"
+          "Web platforms and apps",
+          "Customer portals",
+          "Apps for your team"
         ]
       },
       {
-        "name": "Automation and integrations",
-        "description": "We connect your tools and remove repetitive work: less manual data entry, fewer errors.",
+        "name": "Websites and online stores",
+        "description": "A digital presence that sells: fast, built to rank on Google and easy to manage.",
+        "points": [
+          "Landing pages and company websites",
+          "Online stores (e-commerce)",
+          "Digital catalogs",
+          "Digital event invitations"
+        ]
+      },
+      {
+        "name": "Automation and AI",
+        "description": "We connect your tools, remove repetitive work and add AI where it genuinely helps.",
         "points": [
           "Automated workflows",
           "System and API integrations",
-          "Reports that build themselves",
-          "WhatsApp and email wired into your operation"
-        ]
-      },
-      {
-        "name": "Applied artificial intelligence",
-        "description": "AI assistants and processes that solve specific tasks in your operation, no hype.",
-        "points": [
-          "Customer support assistants",
-          "Data extraction from documents",
-          "Automatic classification and summaries",
-          "AI built into your systems"
+          "WhatsApp and email connected to your operation",
+          "AI assistants and data extraction"
         ]
       }
     ]
   },
   "showcase": {
     "title": "This is what we build",
-    "lead": "Clear systems, made for your team’s day to day. This is an illustrative example with sample data.",
+    "lead": "Clear systems, built for your team's daily work. This is an illustrative example with sample data.",
     "badge": "Illustrative example · sample data",
     "app": "Operations dashboard",
     "today": "Today",
@@ -110,9 +117,9 @@
         "delta": "+12% vs. yesterday"
       },
       {
-        "label": "To deliver",
+        "label": "Pending delivery",
         "value": "17",
-        "delta": "6 on the road"
+        "delta": "6 out for delivery"
       },
       {
         "label": "Low stock",
@@ -130,7 +137,7 @@
     "orders": [
       [
         "P-1048",
-        "Hardware store · Counter",
+        "Hardware store · Walk-in",
         "$12,480",
         "Delivered"
       ],
@@ -138,7 +145,7 @@
         "P-1047",
         "Grocery · Route 3",
         "$3,920",
-        "On the road"
+        "Out for delivery"
       ],
       [
         "P-1046",
@@ -167,50 +174,136 @@
   },
   "process": {
     "title": "How we work",
-    "lead": "A clear process from start to finish. You always know what comes next.",
+    "lead": "Three steps, no detours.",
     "steps": [
       {
-        "name": "Discovery",
-        "description": "A complimentary session to understand how you operate, find where time or money is being lost, and define what is worth building."
+        "name": "We talk",
+        "description": "Tell us what you need in a complimentary session. You get a fixed price and timeline.",
+        "card": {
+          "title": "Proposal",
+          "rows": [
+            "Fixed price",
+            "Set timeline"
+          ],
+          "tag": "Ready"
+        }
       },
       {
-        "name": "Design and build",
-        "description": "We design and build in stages, with releases you can see and test from day one."
+        "name": "We build",
+        "description": "We work in stages, and every week you see and test the progress.",
+        "card": {
+          "title": "This week's progress",
+          "rows": [
+            "Stage 2 of 4"
+          ],
+          "tag": "In progress"
+        }
       },
       {
-        "name": "Evolution and support",
-        "description": "After launch we stay with you: maintenance, improvements and new features as your business grows."
+        "name": "We stay with you",
+        "description": "We launch and stick around. If something breaks, we fix it at no cost.",
+        "card": {
+          "title": "Support",
+          "rows": [
+            "Issue fixed"
+          ],
+          "tag": "Resolved"
+        }
+      }
+    ]
+  },
+  "why": {
+    "title": "What sets us apart",
+    "lead": "Commitments we keep with every client, from the very first session.",
+    "items": [
+      {
+        "name": "Fixed price",
+        "description": "After the discovery session you get a fixed price and timeline. No hourly billing, no surprises halfway through."
+      },
+      {
+        "name": "Weekly progress",
+        "description": "Every week you see and test real progress. You never wait months to find out how your project is going."
+      },
+      {
+        "name": "First version in weeks",
+        "description": "Not months. We start with the essentials so you can use it soon, and build from there."
+      },
+      {
+        "name": "Talk to the people building it",
+        "description": "You work directly with the engineers on your project. No salespeople, no middlemen."
+      },
+      {
+        "name": "Replies within 24 hours",
+        "description": "Every message gets a reply within one business day."
+      },
+      {
+        "name": "Guaranteed work",
+        "description": "If something we built breaks, we fix it at no cost."
       }
     ]
   },
   "about": {
-    "title": "Who is behind it",
-    "lead": "A software studio based in Tampico. Behind STROK are engineers with hands-on experience building software that companies use every day.",
+    "title": "Who's behind it",
+    "lead": "A software studio based in Tampico, working remotely with companies across Mexico and abroad. Behind STROK are engineers with hands-on experience building software that companies use every day.",
     "items": [
       {
         "name": "Systems in production",
-        "description": "We have built and maintained systems that run daily inside real companies. We know what it takes when something cannot fail."
+        "description": "We've built and maintained systems that run daily inside real companies. We know what it takes when something can't fail."
       },
       {
         "name": "Apps and web platforms",
         "description": "We build complete products, from the database to the interface, and see them through until they are in users' hands."
       },
       {
-        "name": "Different industries",
-        "description": "We have worked with businesses in different sectors, so we quickly understand how yours operates."
+        "name": "Multiple industries",
+        "description": "We've worked with businesses across different sectors, so we quickly understand how yours operates."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "lead": "What people usually ask us before getting started.",
+    "items": [
+      {
+        "q": "How much does a project cost?",
+        "a": "It depends on what you need built. After the discovery session, which is complimentary, you get a fixed price and timeline. No hourly billing, no surprises halfway through."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "The first version is ready in weeks, not months. We start with the essentials so you can use it soon, and the exact timeline is set in your proposal."
+      },
+      {
+        "q": "What kind of projects do you take on?",
+        "a": "Custom systems (inventory, CRM, operations, portals), websites, landing pages, online stores, digital catalogs and invitations, plus process automation and AI."
+      },
+      {
+        "q": "Do you only work in Tampico?",
+        "a": "No. We're based in Tampico and work remotely with companies and founders across Mexico and abroad."
+      },
+      {
+        "q": "How do I know how my project is going?",
+        "a": "Every week you see and test real progress, and you work directly with the engineers building it, with no middlemen."
+      },
+      {
+        "q": "What if something breaks after delivery?",
+        "a": "We fix it at no cost, and we stay with you for maintenance and improvements as your business grows."
+      },
+      {
+        "q": "How do we get started?",
+        "a": "Message us on WhatsApp or answer three quick questions under \"Start a project\". We reply within one business day to schedule your discovery session."
       }
     ]
   },
   "contact": {
     "title": "Tell us what you want to build.",
-    "lead": "Answer three quick questions and book your complimentary discovery session.",
+    "lead": "Answer three quick questions and book your complimentary discovery session. We work remotely, wherever you are.",
     "cta": "Start my project",
     "email": "Or email us at",
     "direct": "or message us directly on WhatsApp"
   },
   "footer": {
     "tagline": "Build. Scale. Innovate.",
-    "location": "Tampico, Tamaulipas, Mexico",
+    "location": "Tampico, Mexico · Serving clients remotely across Mexico and worldwide",
     "rights": "All rights reserved.",
     "studio": "Software Studio",
     "follow": "Follow us",
@@ -222,13 +315,13 @@
     "steps": [
       {
         "q": "What do you want to build?",
-        "label": "I want",
+        "label": "Project",
         "options": [
           "A custom system for my operation",
-          "To automate repetitive processes",
-          "An app or web platform",
-          "To integrate artificial intelligence",
-          "I am not sure yet"
+          "A website, landing page or online store",
+          "A digital catalog or invitation",
+          "Automating processes or adding AI",
+          "I'm not sure yet"
         ]
       },
       {
@@ -237,7 +330,7 @@
         "options": [
           "I have an idea and want to launch it",
           "My business is running and I want to organize it",
-          "We are a company with a team and processes"
+          "We're a company with a team and processes"
         ]
       },
       {
@@ -246,14 +339,14 @@
         "options": [
           "As soon as possible",
           "In the next 1 to 3 months",
-          "No rush, I am exploring"
+          "No rush, I'm exploring"
         ]
       }
     ],
-    "summaryTitle": "Done. This is what you will send us:",
+    "summaryTitle": "Done. Here's what you'll send us:",
     "nameLabel": "Your name (optional)",
     "send": "Send via WhatsApp",
-    "note": "WhatsApp opens with your message ready to send. This site does not store your data.",
+    "note": "WhatsApp opens with your message ready to send. We don't store your data on this site.",
     "back": "Back",
     "close": "Close",
     "progress": "Step {current} of {total}",

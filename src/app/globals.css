@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*
+ ---break---
+ */
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
 
 /*
  * STROK tokens. Dark is the default theme; light is opt-in via the header toggle
@@ -10,7 +16,6 @@
   --surface: #0b0b0b;
   --surface-raised: #131313;
   --fg: #f5f5f7;
-  --muted: #a1a1a6;
   --faint: #86868b;
   --line: rgb(245 245 247 / 0.075);
   --line-strong: rgb(245 245 247 / 0.16);
@@ -44,12 +49,16 @@
   --scrollbar: #2c2c2e;
   --scrollbar-hover: #3a3a3c;
 
-  /* Dark: a neutral spotlight behind the symbol with only a trace of lime.
-     Deep green over black reads olive, so it stays out of the dark mesh. */
-  --mesh-a: rgb(255 255 255 / 0.07);
-  --mesh-b: rgb(182 242 58 / 0.06);
-  --mesh-c: rgb(255 255 255 / 0.035);
-  --grain-opacity: 0.07;
+  /* Dark: a soft grey spotlight falling from the upper left onto the headline,
+     darkening toward the edges (vignette), like a studio-lit backdrop. The
+     orbs only add a slow, faint drift on top. No green: over black it reads olive. */
+  --spot: rgb(255 255 255 / 0.11);
+  --spot-2: rgb(255 255 255 / 0.045);
+  --vignette: rgb(0 0 0 / 0.55);
+  --mesh-a: rgb(255 255 255 / 0.035);
+  --mesh-b: rgb(255 255 255 / 0.02);
+  --mesh-c: rgb(255 255 255 / 0.02);
+  --grain-opacity: 0.06;
 
   /* Strong custom curves; the built-in easings are too weak. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -63,13 +72,34 @@
   --header-h: 4.5rem;
 
   color-scheme: dark;
+
+
+  /* shadcn/ui semantic tokens, mapped to the STROK palette (dark default). */
+  --background: var(--surface);
+  --foreground: var(--fg);
+  --card: var(--surface-raised);
+  --card-foreground: var(--fg);
+  --popover: #161617;
+  --popover-foreground: var(--fg);
+  --primary: var(--lime);
+  --primary-foreground: var(--on-lime);
+  --secondary: #1c1c1e;
+  --secondary-foreground: var(--fg);
+  --muted: #1c1c1e;
+  --muted-foreground: #a1a1a6;
+  --accent: #1c1c1e;
+  --accent-foreground: var(--fg);
+  --destructive: #ff6b5e;
+  --border: var(--line-strong);
+  --input: var(--line-strong);
+  --ring: var(--lime);
+  --radius: 0.75rem;
 }
 
 :root[data-theme="light"] {
   --surface: #f5f5f7;
   --surface-raised: #ffffff;
   --fg: #0b0b0b;
-  --muted: #48484a;
   --faint: #6e6e73;
   --line: rgb(11 11 11 / 0.07);
   --line-strong: rgb(11 11 11 / 0.17);
@@ -78,6 +108,14 @@
   --well: rgb(11 11 11 / 0.06);
 
   --focus: var(--green-dark);
+
+  --popover: #ffffff;
+  --secondary: #e9e9ec;
+  --muted: #e9e9ec;
+  --muted-foreground: #48484a;
+  --accent: #e9e9ec;
+  --destructive: #c4321f;
+  --ring: var(--green-dark);
   --dot: var(--green-dark);
   --dot-glow: rgb(74 122 0 / 0.35);
 
@@ -99,10 +137,14 @@
   --scrollbar: #c7c7cc;
   --scrollbar-hover: #aeaeb2;
 
-  --mesh-a: rgb(182 242 58 / 0.42);
-  --mesh-b: rgb(182 242 58 / 0.22);
-  --mesh-c: rgb(74 122 0 / 0.1);
-  --grain-opacity: 0.18;
+  --spot: transparent;
+  --spot-2: transparent;
+  --vignette: transparent;
+  /* Light: a very soft charcoal haze behind the symbol, no lime. */
+  --mesh-a: rgb(11 11 11 / 0.07);
+  --mesh-b: rgb(11 11 11 / 0.045);
+  --mesh-c: rgb(11 11 11 / 0.03);
+  --grain-opacity: 0.12;
 
   color-scheme: light;
 }
@@ -111,7 +153,6 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-fg: var(--fg);
-  --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -125,6 +166,32 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ease-out-expo: var(--ease-out);
   --ease-step: var(--ease-step);
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 html {
@@ -380,6 +447,15 @@ html.liquid .glass {
   }
 }
 
+.hero-spot {
+  background:
+    radial-gradient(ellipse 60% 55% at 28% 18%, var(--spot), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 78% 45%, var(--spot-2), transparent 70%);
+}
+.hero-vignette {
+  background: radial-gradient(ellipse 85% 80% at 40% 35%, transparent 55%, var(--vignette) 100%);
+}
+
 /* Fine grain so the light reads as material, not as a flat CSS gradient. */
 .hero-grain {
   opacity: var(--grain-opacity);
@@ -591,5 +667,25 @@ html.js [data-rule="down"]:not([data-inview]) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+}
+/*
+ ---break---
+ */
+/*
+ ---break---
+ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
   }
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "STROK | Estudio de software a la medida en Tampico, México",
-    "description": "Estudio de software en Tampico. Desarrollamos software a la medida, automatización de procesos e inteligencia artificial para empresas y emprendedores en México.",
+    "description": "Estudio de software con base en Tampico. Desarrollamos software a la medida, sitios web, tiendas en línea, automatización e inteligencia artificial para empresas y emprendedores en todo México y el extranjero, 100% en línea.",
     "ogAlt": "STROK, estudio de software a la medida"
   },
   "nav": {
@@ -11,13 +11,15 @@
     "process": "Proceso",
     "about": "Nosotros",
     "contact": "Contacto",
-    "cta": "WhatsApp",
+    "cta": "Empezar proyecto",
     "menuOpen": "Abrir menú",
     "menuClose": "Cerrar menú",
     "language": "Idioma",
     "skip": "Saltar al contenido",
     "themeLight": "Cambiar a modo claro",
-    "themeDark": "Cambiar a modo oscuro"
+    "themeDark": "Cambiar a modo oscuro",
+    "why": "Por qué STROK",
+    "faq": "Preguntas"
   },
   "whatsapp": {
     "message": "Hola STROK, me gustaría agendar una sesión de descubrimiento.",
@@ -25,11 +27,16 @@
   },
   "hero": {
     "title": "Construimos software a la medida para empresas y emprendedores listos para escalar.",
-    "lead": "Sistemas, automatización e inteligencia artificial hechos alrededor de tu operación. Todo empieza con una sesión de descubrimiento sin costo.",
+    "lead": "Sistemas, sitios web, tiendas en línea, automatización e inteligencia artificial hechos alrededor de tu operación. Todo empieza con una sesión de descubrimiento sin costo.",
     "cta": "Escríbenos por WhatsApp",
     "secondary": "Ver cómo trabajamos",
     "figureCaption": "Símbolo de STROK: una S formada por bloques",
-    "location": "Estudio de software · Tampico, México"
+    "location": "Estudio de software en Tampico · Proyectos en línea para todo México y el extranjero",
+    "trust": [
+      "Precio cerrado",
+      "Avances cada semana",
+      "Respuesta en menos de 24 h"
+    ]
   },
   "problems": {
     "title": "¿Te suena familiar?",
@@ -55,37 +62,37 @@
   },
   "services": {
     "title": "Qué construimos",
-    "lead": "Tres tipos de software, construidos con el mismo estándar que un producto propio.",
+    "lead": "Tres frentes, construidos con el mismo estándar que un producto propio.",
     "includes": "Incluye",
     "items": [
       {
         "name": "Software a la medida",
-        "description": "Plataformas web, sistemas internos y apps diseñados alrededor de cómo trabaja tu negocio, no al revés.",
+        "description": "Sistemas internos, plataformas y apps diseñados alrededor de cómo trabaja tu negocio, no al revés.",
         "points": [
-          "Plataformas y sitios web",
           "Sistemas internos: inventarios, CRM, operación",
-          "Apps para tu equipo",
-          "Portales para tus clientes"
+          "Plataformas y apps web",
+          "Portales para tus clientes",
+          "Apps para tu equipo"
         ]
       },
       {
-        "name": "Automatización e integraciones",
-        "description": "Conectamos tus herramientas y eliminamos el trabajo repetitivo: menos captura manual, menos errores.",
+        "name": "Sitios web y tiendas en línea",
+        "description": "Presencia digital que vende: rápida, pensada para posicionarse en Google y fácil de administrar.",
+        "points": [
+          "Landing pages y sitios corporativos",
+          "Tiendas en línea (e-commerce)",
+          "Catálogos digitales",
+          "Invitaciones digitales para eventos"
+        ]
+      },
+      {
+        "name": "Automatización e inteligencia artificial",
+        "description": "Conectamos tus herramientas, eliminamos el trabajo repetitivo y sumamos IA donde de verdad ayuda.",
         "points": [
           "Flujos de trabajo automáticos",
           "Integración entre sistemas y APIs",
-          "Reportes que se generan solos",
-          "WhatsApp y correo conectados a tu operación"
-        ]
-      },
-      {
-        "name": "Inteligencia artificial aplicada",
-        "description": "Asistentes y procesos con IA que resuelven tareas concretas de tu operación, sin humo.",
-        "points": [
-          "Asistentes para atención a clientes",
-          "Extracción de datos de documentos",
-          "Clasificación y resúmenes automáticos",
-          "IA integrada a tus sistemas"
+          "WhatsApp y correo conectados a tu operación",
+          "Asistentes y extracción de datos con IA"
         ]
       }
     ]
@@ -167,25 +174,77 @@
   },
   "process": {
     "title": "Cómo trabajamos",
-    "lead": "Un proceso claro de principio a fin. Sabes qué sigue en cada etapa.",
+    "lead": "Tres pasos, sin rodeos.",
     "steps": [
       {
-        "name": "Descubrimiento",
-        "description": "Una sesión sin costo para entender tu operación, ubicar dónde se pierde tiempo o dinero y definir qué vale la pena construir."
+        "name": "Platicamos",
+        "description": "Nos cuentas qué necesitas en una sesión sin costo. Te damos precio y plazo fijos.",
+        "card": {
+          "title": "Propuesta",
+          "rows": [
+            "Precio fijo",
+            "Plazo definido"
+          ],
+          "tag": "Lista"
+        }
       },
       {
-        "name": "Diseño y construcción",
-        "description": "Diseñamos y desarrollamos por etapas, con entregas que puedes ver y probar desde el inicio."
+        "name": "Construimos",
+        "description": "Trabajamos por etapas y cada semana ves y pruebas el avance.",
+        "card": {
+          "title": "Avance de la semana",
+          "rows": [
+            "Etapa 2 de 4"
+          ],
+          "tag": "En curso"
+        }
       },
       {
-        "name": "Evolución y soporte",
-        "description": "Después del lanzamiento seguimos contigo: mantenimiento, mejoras y nuevas funciones conforme tu negocio crece."
+        "name": "Te acompañamos",
+        "description": "Lanzamos y seguimos contigo. Si algo falla, lo arreglamos sin costo.",
+        "card": {
+          "title": "Soporte",
+          "rows": [
+            "Error corregido"
+          ],
+          "tag": "Resuelto"
+        }
+      }
+    ]
+  },
+  "why": {
+    "title": "Lo que nos hace distintos",
+    "lead": "Compromisos que cumplimos con cada cliente, desde la primera sesión.",
+    "items": [
+      {
+        "name": "Precio cerrado",
+        "description": "Después de la sesión de descubrimiento recibes un precio fijo y un plazo. Sin cobros por hora ni sorpresas a mitad del proyecto."
+      },
+      {
+        "name": "Avances cada semana",
+        "description": "Cada semana ves y pruebas avances reales. Nunca esperas meses para saber cómo va tu proyecto."
+      },
+      {
+        "name": "Primera versión en semanas",
+        "description": "No en meses. Arrancamos con lo esencial para que lo empieces a usar pronto y crecemos desde ahí."
+      },
+      {
+        "name": "Hablas con quien lo construye",
+        "description": "Tratas directo con los ingenieros de tu proyecto, sin vendedores ni intermediarios."
+      },
+      {
+        "name": "Respuesta en menos de 24 horas",
+        "description": "Todo mensaje recibe respuesta en menos de 24 horas hábiles."
+      },
+      {
+        "name": "Garantía en lo que entregamos",
+        "description": "Si algo de lo que construimos falla, lo corregimos sin costo."
       }
     ]
   },
   "about": {
     "title": "Quién está detrás",
-    "lead": "Un estudio de software con base en Tampico. Detrás de STROK hay ingenieros con experiencia real construyendo software que las empresas usan todos los días.",
+    "lead": "Un estudio de software con base en Tampico que trabaja en línea con empresas de todo México y el extranjero. Detrás de STROK hay ingenieros con experiencia real construyendo software que las empresas usan todos los días.",
     "items": [
       {
         "name": "Sistemas en producción",
@@ -201,16 +260,50 @@
       }
     ]
   },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "lead": "Lo que más nos preguntan antes de empezar.",
+    "items": [
+      {
+        "q": "¿Cuánto cuesta un proyecto?",
+        "a": "Depende de lo que necesites construir. Después de la sesión de descubrimiento, que no tiene costo, recibes un precio cerrado y un plazo. No cobramos por hora ni hay sorpresas a mitad del proyecto."
+      },
+      {
+        "q": "¿Cuánto tiempo tarda?",
+        "a": "La primera versión está en semanas, no en meses. Arrancamos con lo esencial para que lo empieces a usar pronto, y el plazo exacto queda definido en tu propuesta."
+      },
+      {
+        "q": "¿Qué tipo de proyectos hacen?",
+        "a": "Sistemas a la medida (inventarios, CRM, operación, portales), sitios web, landing pages, tiendas en línea, catálogos e invitaciones digitales, y automatización de procesos con inteligencia artificial."
+      },
+      {
+        "q": "¿Trabajan solo en Tampico?",
+        "a": "No. Tenemos base en Tampico y trabajamos en línea con empresas y emprendedores de todo México y el extranjero."
+      },
+      {
+        "q": "¿Cómo sé cómo va mi proyecto?",
+        "a": "Cada semana ves y pruebas avances reales, y tratas directo con los ingenieros que lo construyen, sin intermediarios."
+      },
+      {
+        "q": "¿Qué pasa si algo falla después de la entrega?",
+        "a": "Lo corregimos sin costo. Además seguimos contigo con mantenimiento y mejoras conforme tu negocio crece."
+      },
+      {
+        "q": "¿Cómo empezamos?",
+        "a": "Escríbenos por WhatsApp o responde tres preguntas rápidas en \"Empezar proyecto\". Te contestamos en menos de 24 horas hábiles para agendar tu sesión de descubrimiento."
+      }
+    ]
+  },
   "contact": {
     "title": "Cuéntanos qué quieres construir.",
-    "lead": "Responde tres preguntas rápidas y agenda tu sesión de descubrimiento sin costo.",
+    "lead": "Responde tres preguntas rápidas y agenda tu sesión de descubrimiento sin costo. Trabajamos en línea, estés donde estés.",
     "cta": "Empezar mi proyecto",
     "email": "O escríbenos a",
     "direct": "o escríbenos directo por WhatsApp"
   },
   "footer": {
     "tagline": "Build. Scale. Innovate.",
-    "location": "Tampico, Tamaulipas, México",
+    "location": "Tampico, México · Atención en línea a nivel nacional e internacional",
     "rights": "Todos los derechos reservados.",
     "studio": "Estudio de software",
     "follow": "Síguenos",
@@ -222,12 +315,12 @@
     "steps": [
       {
         "q": "¿Qué quieres construir?",
-        "label": "Quiero",
+        "label": "Proyecto",
         "options": [
           "Un sistema a la medida para mi operación",
-          "Automatizar procesos repetitivos",
-          "Una app o plataforma web",
-          "Integrar inteligencia artificial",
+          "Una página web, landing o tienda en línea",
+          "Un catálogo o invitación digital",
+          "Automatizar procesos o integrar IA",
           "Todavía no lo tengo claro"
         ]
       },

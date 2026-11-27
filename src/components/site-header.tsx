@@ -1,12 +1,30 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  useTransition,
+} from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { StrokLogo } from "./logo";
-import { WhatsAppButton } from "./whatsapp-button";
+import { ProjectButton } from "./project-wizard";
 
 const SECTIONS = ["services", "process", "about", "contact"] as const;
 type Section = (typeof SECTIONS)[number];
@@ -39,7 +57,6 @@ function useThemePersistence() {
 export function SiteHeader() {
   useThemePersistence();
   const t = useTranslations("nav");
-  const tw = useTranslations("whatsapp");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<Section | null>(null);
@@ -52,7 +69,10 @@ export function SiteHeader() {
     const el = glassRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
-      setSize({ width: Math.round(el.offsetWidth), height: Math.round(el.offsetHeight) });
+      setSize({
+        width: Math.round(el.offsetWidth),
+        height: Math.round(el.offsetHeight),
+      });
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -74,7 +94,10 @@ export function SiteHeader() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) setActive(entry.target.id as Section);
-          else if (entry.target.id === "services" && entry.boundingClientRect.top > 0)
+          else if (
+            entry.target.id === "services" &&
+            entry.boundingClientRect.top > 0
+          )
             setActive(null);
         }
       },
@@ -92,115 +115,142 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-surface"
-      >
-        {t("skip")}
-      </a>
-      <LiquidFilter width={size.width} height={size.height} />
-      <div ref={glassRef} data-scrolled={scrolled} data-open={open} className="glass">
-        <div className="shell flex h-(--header-h) items-center gap-2">
-          <a href="#top" aria-label={t("home")} className="mr-auto rounded-md text-fg">
-            <StrokLogo className="text-[1.15rem] sm:text-[1.4rem]" />
-          </a>
+    <TooltipProvider delay={400}>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-surface"
+        >
+          {t("skip")}
+        </a>
+        <LiquidFilter width={size.width} height={size.height} />
+        <div
+          ref={glassRef}
+          data-scrolled={scrolled}
+          data-open={open}
+          className="glass"
+        >
+          <div className="shell flex h-(--header-h) items-center gap-2">
+            <a
+              href="#top"
+              aria-label={t("home")}
+              className="mr-auto rounded-md text-fg"
+            >
+              <StrokLogo className="text-[1.15rem] sm:text-[1.4rem]" />
+            </a>
 
-          <nav aria-label={t("label")} className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {SECTIONS.map((id) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    aria-current={active === id ? "location" : undefined}
-                    className={`on-glass block px-3 py-2 text-[0.875rem] transition-colors duration-150 hover:text-fg ${
-                      active === id ? "text-fg" : "text-muted"
-                    }`}
-                  >
-                    {t(id)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label={t("label")} className="hidden lg:block">
+              <ul className="flex items-center gap-1">
+                {SECTIONS.map((id) => (
+                  <li key={id}>
+                    <a
+                      href={`#${id}`}
+                      aria-current={active === id ? "location" : undefined}
+                      className={`on-glass block px-3 py-2 text-[0.875rem] transition-colors duration-150 hover:text-fg ${
+                        active === id ? "text-fg" : "text-muted-foreground"
+                      }`}
+                    >
+                      {t(id)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="hidden items-center gap-1.5 lg:flex lg:pl-2">
-            <LanguageSwitch group="desktop" />
-            <ThemeToggle />
+            <div className="hidden items-center gap-1.5 lg:flex lg:pl-2">
+              <LanguageSwitch group="desktop" />
+              <ThemeToggle />
+            </div>
+
+            <span className="ml-1 hidden lg:block">
+              <ProjectButton label={t("cta")} size="sm" />
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? t("menuClose") : t("menuOpen")}
+              className="press grid size-10 place-items-center rounded-lg text-fg hover:bg-tint lg:hidden"
+            >
+              <span className="relative block h-3 w-4">
+                <span
+                  className={`absolute left-0 h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out-expo ${
+                    open ? "top-[5px] rotate-45" : "top-0.5"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out-expo ${
+                    open ? "top-[5px] -rotate-45" : "top-[8.5px]"
+                  }`}
+                />
+              </span>
+            </button>
           </div>
 
-          <span className="ml-1 hidden lg:block">
-            <WhatsAppButton label={t("cta")} message={tw("message")} size="sm" />
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t("menuClose") : t("menuOpen")}
-            className="press grid size-10 place-items-center rounded-lg text-fg hover:bg-tint lg:hidden"
-          >
-            <span className="relative block h-3 w-4">
-              <span
-                className={`absolute left-0 h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out-expo ${
-                  open ? "top-[5px] rotate-45" : "top-0.5"
-                }`}
-              />
-              <span
-                className={`absolute left-0 h-[1.5px] w-4 rounded-full bg-current transition-transform duration-200 ease-out-expo ${
-                  open ? "top-[5px] -rotate-45" : "top-[8.5px]"
-                }`}
-              />
-            </span>
-          </button>
-        </div>
-
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              id="mobile-menu"
-              key="menu"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{
-                height: "auto",
-                opacity: 1,
-                transition: { duration: reduce ? 0 : 0.32, ease: EASE_DRAWER },
-              }}
-              // Exit faster than enter: the system is responding, not presenting.
-              exit={{ height: 0, opacity: 0, transition: { duration: reduce ? 0 : 0.2, ease: EASE_OUT } }}
-              className="overflow-hidden lg:hidden"
-            >
-              <nav aria-label={t("label")} className="shell border-t border-line pb-4 pt-2">
-                <ul>
-                  {SECTIONS.map((id, i) => (
-                    <motion.li
-                      key={id}
-                      initial={{ opacity: 0, transform: "translateY(-6px)" }}
-                      animate={{ opacity: 1, transform: "translateY(0px)" }}
-                      transition={{ duration: reduce ? 0 : 0.28, delay: reduce ? 0 : 0.04 + i * 0.04, ease: EASE_OUT }}
-                    >
-                      <a
-                        href={`#${id}`}
-                        onClick={() => setOpen(false)}
-                        className="-mx-3 flex items-center justify-between rounded-lg px-3 py-3.5 text-[1.0625rem] text-fg transition-colors duration-150 active:bg-tint"
+          <AnimatePresence initial={false}>
+            {open && (
+              <motion.div
+                id="mobile-menu"
+                key="menu"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{
+                  height: "auto",
+                  opacity: 1,
+                  transition: {
+                    duration: reduce ? 0 : 0.32,
+                    ease: EASE_DRAWER,
+                  },
+                }}
+                // Exit faster than enter: the system is responding, not presenting.
+                exit={{
+                  height: 0,
+                  opacity: 0,
+                  transition: { duration: reduce ? 0 : 0.2, ease: EASE_OUT },
+                }}
+                className="overflow-hidden lg:hidden"
+              >
+                <nav
+                  aria-label={t("label")}
+                  className="shell border-t border-line pb-4 pt-2"
+                >
+                  <ul>
+                    {SECTIONS.map((id, i) => (
+                      <motion.li
+                        key={id}
+                        initial={{ opacity: 0, transform: "translateY(-6px)" }}
+                        animate={{ opacity: 1, transform: "translateY(0px)" }}
+                        transition={{
+                          duration: reduce ? 0 : 0.28,
+                          delay: reduce ? 0 : 0.04 + i * 0.04,
+                          ease: EASE_OUT,
+                        }}
                       >
-                        {t(id)}
-                        <span className="text-[0.8125rem] text-faint tabular">0{i + 1}</span>
-                      </a>
-                    </motion.li>
-                  ))}
-                </ul>
-                <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
-                  <LanguageSwitch group="mobile" />
-                  <ThemeToggle />
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </header>
+                        <a
+                          href={`#${id}`}
+                          onClick={() => setOpen(false)}
+                          className="-mx-3 flex items-center justify-between rounded-lg px-3 py-3.5 text-[1.0625rem] text-fg transition-colors duration-150 active:bg-tint"
+                        >
+                          {t(id)}
+                          <span className="text-[0.8125rem] text-faint tabular">
+                            0{i + 1}
+                          </span>
+                        </a>
+                      </motion.li>
+                    ))}
+                  </ul>
+                  <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
+                    <LanguageSwitch group="mobile" />
+                    <ThemeToggle />
+                  </div>
+                </nav>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </header>
+    </TooltipProvider>
   );
 }
 
@@ -259,12 +309,41 @@ function LiquidFilter({ width, height }: { width: number; height: number }) {
           height={height}
           colorInterpolationFilters="sRGB"
         >
-          <feImage href={lensMap(height)} x="0" y="0" width={width} height={height} preserveAspectRatio="none" result="map" />
-          <feDisplacementMap in="SourceGraphic" in2="map" scale="50" xChannelSelector="R" yChannelSelector="G" result="dr" />
+          <feImage
+            href={lensMap(height)}
+            x="0"
+            y="0"
+            width={width}
+            height={height}
+            preserveAspectRatio="none"
+            result="map"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="map"
+            scale="50"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="dr"
+          />
           <feColorMatrix in="dr" type="matrix" values={ONLY_R} result="r" />
-          <feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G" result="dg" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="map"
+            scale="46"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="dg"
+          />
           <feColorMatrix in="dg" type="matrix" values={ONLY_G} result="g" />
-          <feDisplacementMap in="SourceGraphic" in2="map" scale="42" xChannelSelector="R" yChannelSelector="G" result="db" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="map"
+            scale="42"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="db"
+          />
           <feColorMatrix in="db" type="matrix" values={ONLY_B} result="b" />
           <feBlend in="r" in2="g" mode="screen" result="rg" />
           <feBlend in="rg" in2="b" mode="screen" />
@@ -328,15 +407,24 @@ type Theme = "dark" | "light";
 
 function subscribeTheme(onChange: () => void) {
   const mo = new MutationObserver(onChange);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  mo.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   return () => mo.disconnect();
 }
 const readTheme = (): Theme =>
-  document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  document.documentElement.getAttribute("data-theme") === "light"
+    ? "light"
+    : "dark";
 
 function ThemeToggle() {
   const t = useTranslations("nav");
-  const theme = useSyncExternalStore<Theme>(subscribeTheme, readTheme, () => "dark");
+  const theme = useSyncExternalStore<Theme>(
+    subscribeTheme,
+    readTheme,
+    () => "dark",
+  );
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -349,54 +437,75 @@ function ThemeToggle() {
         localStorage.setItem("strok-theme", next);
       } catch {}
     };
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     // One page-level crossfade instead of every element transitioning its own colours.
-    if (!reduceMotion && "startViewTransition" in document) document.startViewTransition(apply);
+    if (!reduceMotion && "startViewTransition" in document)
+      document.startViewTransition(apply);
     else apply();
   };
 
   const isLight = theme === "light";
 
+  const label = isLight ? t("themeDark") : t("themeLight");
+
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={isLight ? t("themeDark") : t("themeLight")}
-      title={isLight ? t("themeDark") : t("themeLight")}
-      className="press relative grid size-10 place-items-center rounded-lg text-muted hover:bg-tint hover:text-fg"
-    >
-      {/* Both icons stay mounted; they trade places with scale, blur and opacity. */}
-      <svg
-        viewBox="0 0 20 20"
-        fill="none"
-        aria-hidden="true"
-        className={`absolute size-[1.125rem] transition-[opacity,transform,filter] duration-200 ease-out-expo ${
-          isLight ? "scale-50 opacity-0 blur-[3px]" : "scale-100 opacity-100 blur-0"
-        }`}
-      >
-        <path
-          d="M16.5 11.2A6.7 6.7 0 0 1 8.8 3.5a6.7 6.7 0 1 0 7.7 7.7Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <svg
-        viewBox="0 0 20 20"
-        fill="none"
-        aria-hidden="true"
-        className={`absolute size-[1.125rem] transition-[opacity,transform,filter] duration-200 ease-out-expo ${
-          isLight ? "scale-100 opacity-100 blur-0" : "scale-50 opacity-0 blur-[3px]"
-        }`}
-      >
-        <circle cx="10" cy="10" r="3.25" stroke="currentColor" strokeWidth="1.5" />
-        <path
-          d="M10 2.5v1.75M10 15.75v1.75M2.5 10h1.75M15.75 10h1.75M4.7 4.7l1.24 1.24M14.06 14.06l1.24 1.24M4.7 15.3l1.24-1.24M14.06 5.94l1.24-1.24"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-      </svg>
-    </button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={label}
+            className="press relative grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-tint hover:text-fg"
+          >
+            {/* Both icons stay mounted; they trade places with scale, blur and opacity. */}
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className={`absolute size-[1.125rem] transition-[opacity,transform,filter] duration-200 ease-out-expo ${
+                isLight
+                  ? "scale-50 opacity-0 blur-[3px]"
+                  : "scale-100 opacity-100 blur-0"
+              }`}
+            >
+              <path
+                d="M16.5 11.2A6.7 6.7 0 0 1 8.8 3.5a6.7 6.7 0 1 0 7.7 7.7Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className={`absolute size-[1.125rem] transition-[opacity,transform,filter] duration-200 ease-out-expo ${
+                isLight
+                  ? "scale-100 opacity-100 blur-0"
+                  : "scale-50 opacity-0 blur-[3px]"
+              }`}
+            >
+              <circle
+                cx="10"
+                cy="10"
+                r="3.25"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M10 2.5v1.75M10 15.75v1.75M2.5 10h1.75M15.75 10h1.75M4.7 4.7l1.24 1.24M14.06 14.06l1.24 1.24M4.7 15.3l1.24-1.24M14.06 5.94l1.24-1.24"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        }
+      />
+      <TooltipContent side="bottom">{label}</TooltipContent>
+    </Tooltip>
   );
 }

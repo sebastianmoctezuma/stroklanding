@@ -28,8 +28,8 @@ const STEP_VARIANTS = {
 };
 
 /** Any button that should start the conversation. Looks like the primary CTA; opens the wizard. */
-export function ProjectButton({ label, size = "lg", className = "" }: { label: string; size?: "md" | "lg"; className?: string }) {
-  const sizes = { md: "h-13 px-6 text-[0.9375rem] gap-2.5", lg: "h-15 px-7 text-base sm:text-[1.0625rem] gap-3" };
+export function ProjectButton({ label, size = "lg", className = "" }: { label: string; size?: "sm" | "md" | "lg"; className?: string }) {
+  const sizes = { sm: "h-10 px-4 text-[0.8125rem] gap-2", md: "h-13 px-6 text-[0.9375rem] gap-2.5", lg: "h-15 px-7 text-base sm:text-[1.0625rem] gap-3" };
   return (
     <button
       type="button"
@@ -163,14 +163,14 @@ export function ProjectWizard() {
               {/* Header: title, close, progress */}
               <div className="relative px-6 pt-5 sm:px-8 sm:pt-7">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 id="wizard-title" className="text-[0.875rem] font-medium text-muted">
+                  <h2 id="wizard-title" className="text-[0.875rem] font-medium text-muted-foreground">
                     {t("title")}
                   </h2>
                   <button
                     type="button"
                     onClick={close}
                     aria-label={t("close")}
-                    className="press -mr-2 grid size-10 cursor-pointer place-items-center rounded-full text-muted hover:bg-tint hover:text-fg"
+                    className="press -mr-2 grid size-10 cursor-pointer place-items-center rounded-full text-muted-foreground hover:bg-tint hover:text-fg"
                   >
                     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="size-4">
                       <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -252,7 +252,7 @@ export function ProjectWizard() {
                     transition={{ duration: 0.25, delay: 0.15 }}
                     type="button"
                     onClick={back}
-                    className="press mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full py-2 pl-2 pr-3 text-[0.875rem] text-muted hover:bg-tint hover:text-fg"
+                    className="press mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full py-2 pl-2 pr-3 text-[0.875rem] text-muted-foreground hover:bg-tint hover:text-fg"
                   >
                     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="size-3.5 rotate-180">
                       <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

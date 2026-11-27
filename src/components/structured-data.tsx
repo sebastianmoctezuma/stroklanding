@@ -12,6 +12,7 @@ export async function StructuredData({ locale }: { locale: string }) {
   const footer = await getTranslations({ locale, namespace: "footer" });
   const messages = (await import(`../../messages/${locale}.json`)).default as {
     services: { items: { name: string; description: string }[] };
+    faq: { items: { q: string; a: string }[] };
   };
   const url = locale === routing.defaultLocale ? `${siteUrl}/` : `${siteUrl}/${locale}`;
 
@@ -33,7 +34,12 @@ export async function StructuredData({ locale }: { locale: string }) {
         addressRegion: "Tamaulipas",
         addressCountry: "MX",
       },
-      areaServed: { "@type": "Country", name: "México" },
+      // Based in Tampico, but the work is remote: Mexico first, and abroad.
+      areaServed: [
+        { "@type": "City", name: "Tampico" },
+        { "@type": "Country", name: "México" },
+        { "@type": "Place", name: "Worldwide" },
+      ],
       knowsLanguage: ["es", "en"],
       contactPoint: {
         "@type": "ContactPoint",
@@ -69,6 +75,16 @@ export async function StructuredData({ locale }: { locale: string }) {
       inLanguage: locale === "es" ? "es-MX" : "en",
       isPartOf: { "@id": `${siteUrl}/#website` },
       about: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      inLanguage: locale === "es" ? "es-MX" : "en",
+      mainEntity: messages.faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
     },
   ];
 

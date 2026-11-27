@@ -13,6 +13,13 @@ Formato de cada entrada: **qué se decidió**, **por qué**, **dónde vive en el
 - **Por qué:** es el stack definido para STROK; Next 16 genera la página estática (rápida y buena para SEO).
 - **Ojo:** en Next 16 el middleware se llama `proxy` (`src/proxy.ts`).
 
+### 1.1b Librería de componentes: shadcn/ui
+- **Qué:** regla de STROK: todo proyecto usa HeroUI, Material UI o shadcn/ui, la que mejor encaje con el stack. Aquí es **shadcn/ui** (base-nova, Base UI, lucide).
+- **Por qué shadcn:** encaja con Next.js + Tailwind 4; los componentes se copian como código y toman los tokens de la marca. HeroUI y Material UI traen su propio sistema visual que chocaría con STROK.
+- **Integración:** los tokens semánticos de shadcn se mapearon a la paleta de STROK (fondo, texto, lima como `primary`, verde oscuro como `ring` en claro). El nombre `--muted` ahora es el de shadcn (fondo tenue); el texto gris es `text-muted-foreground`.
+- **En uso:** `Accordion` (Preguntas frecuentes), `Tooltip` (botón de tema), `Button` disponible.
+- **Siguientes candidatos:** `Sheet` para el menú móvil, `Dialog` para el asistente, `Badge` y `Separator` en lugar de marcado propio. Migrarlos uno por uno, verificando que no cambie el diseño aprobado.
+
 ### 1.2 Bilingüe
 - **Qué:** español en `/` (default) e inglés en `/en`. Todo el texto vive en `messages/es.json` y `messages/en.json`; nada de copy en los componentes.
 - **Por qué:** requisito de marca; el español sin prefijo es la URL principal para el mercado mexicano.
@@ -57,7 +64,7 @@ Formato de cada entrada: **qué se decidió**, **por qué**, **dónde vive en el
 - **Se conservó:** la animación del símbolo armándose en el hero.
 
 ### 3.2 Fondo
-- **Qué:** sin retícula de líneas. En el hero, una malla de luz muy sutil con grano. Modo claro: brillo lima. Modo oscuro: luz neutra con apenas un rastro de lima.
+- **Qué:** sin retícula de líneas. En el hero, una malla de luz muy sutil con grano. Modo claro: malla gris carbón muy tenue (el brillo lima detrás del logo no se veía bien). Modo oscuro: luz gris de estudio que cae desde arriba a la izquierda, con viñeta.
 - **Por qué:** el hero necesitaba profundidad. El verde oscuro sobre negro se veía oliva, por eso el oscuro va neutro.
 - **Dónde:** `src/components/hero-backdrop.tsx`, variables `--mesh-*` en `globals.css`.
 
@@ -80,7 +87,7 @@ Formato de cada entrada: **qué se decidió**, **por qué**, **dónde vive en el
 
 ## 4. Secciones
 
-Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que construimos → Proceso → Nosotros → Contacto → Pie.
+Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que construimos → Proceso → Lo que nos hace distintos → Nosotros → Contacto → Pie.
 
 ### 4.1 "¿Te suena familiar?"
 - **Qué:** "Tu negocio crece, pero…" y los **seis problemas visibles a la vez**, sin clics ni scroll. Al entrar en pantalla corre sola una secuencia: los problemas aparecen uno por uno, luego la frase de costo palabra por palabra y al final el botón.
@@ -89,9 +96,35 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Reemplazadas (no repetir):** tarjetas en cuadrícula, demo con soluciones animadas, historia fija al scroll con tachado, frases que se encienden con el scroll, frase rotativa con rayitas, frase rotativa con botones, resaltado con "escalera de síes". Motivos: tarjetas poco profesionales, no mostrar soluciones, nada que requiera clic o scroll para leerse.
 - **Dónde:** `src/components/problem-explorer.tsx`.
 
+### 4.1b Servicios
+- **Qué:** tres frentes (respeta el máximo de 3): **Software a la medida** · **Sitios web y tiendas en línea** (landing pages, e-commerce, catálogos digitales, invitaciones digitales) · **Automatización e inteligencia artificial**.
+- **Por qué:** los clientes también piden landing pages, tiendas, catálogos e invitaciones; deben encontrarlo en la página, en el asistente ("Una página web, landing o tienda en línea", "Un catálogo o invitación digital") y en Google (meta descripción y datos estructurados).
+- **Reemplazada:** Software a la medida · Automatización e integraciones · IA aplicada (no mencionaba nada de web).
+
+### 4.1c Revisión del inglés
+- **Qué:** el inglés se escribe como inglés nativo, no como traducción: contracciones ("doesn't", "I'm"), términos usuales ("Out for delivery", "Walk-in", "Ongoing support") y etiquetas que se lean bien dentro del mensaje de WhatsApp ("Project:" en lugar de "I want:").
+
 ### 4.2 Vista ilustrativa del sistema
 - **Qué:** panel de operación hecho en HTML, marcado "Ejemplo ilustrativo · datos de muestra". Los clientes del ejemplo son giros genéricos ("Ferretería · Mostrador"), no nombres.
 - **Por qué:** el cliente compra lo que puede imaginar. Se evitan nombres para no coincidir con negocios reales de Tampico.
+
+### 4.2a Proceso: "Cómo trabajamos · Tres pasos, sin rodeos"
+- **Qué:** tres pasos en una línea (vertical en móvil): **Platicamos** (sesión sin costo, precio y plazo fijos) · **Construimos** (avance cada semana) · **Te acompañamos** (si algo falla, se arregla sin costo). Cada paso tiene dos frases cortas y una mini muestra de lo que recibe el cliente: la propuesta, la barra de avance semanal, el aviso de soporte. Los pasos van unidos por una sola vía continua: al entrar en pantalla, una chispa lima corre de paso en paso; al llegar, el círculo con el número se rellena con un pequeño rebote, el número cambia a palomita, sale una onda y aparece la muestra de ese paso.
+- **Por qué:** el cliente debe entenderlo de un vistazo, sin rodeos; corto y concreto.
+- **Reemplazadas (no repetir):** líneas sueltas por paso con numeritos arriba del título (correcto pero sin personalidad); escalera de tres columnas con pilas de cubos y texto genérico; la S de STROK armándose con frases tipo "Primero escuchamos / Construimos a la vista / Y nos quedamos" (forzado, largo, con acomodo de plantilla).
+- **Dónde:** `src/components/process-builder.tsx`, textos en `process`.
+
+### 4.2b Diferenciador: "Lo que nos hace distintos"
+- **Contexto:** la competencia en Tampico son agencias de diseño/marketing y empresas de "sistemas a la medida" que no comunican nada concreto sobre precio, tiempos ni trato.
+- **Qué:** seis compromisos confirmados por el dueño: precio cerrado tras la sesión de descubrimiento, avances cada semana, primera versión en semanas (no meses), trato directo con los ingenieros, respuesta en menos de 24 horas hábiles y garantía en lo entregado (se corrige sin costo; sin plazo, a pedido del dueño).
+- **Dónde se ve:** una línea bajo el botón del hero ("Precio cerrado · Avances cada semana · Respuesta en menos de 24 h") y la sección completa antes de Nosotros.
+- **Regla:** solo se publican compromisos que STROK cumple con todos los clientes. No se agregan números (semanas, días) que no estén confirmados.
+- **Dónde:** `Why` en `src/components/sections.tsx`, textos en `why` y `hero.trust`.
+
+### 4.2c Preguntas frecuentes
+- **Qué:** siete preguntas con respuestas que solo usan hechos confirmados: precio cerrado, primera versión en semanas, tipos de proyecto, trabajo en línea fuera de Tampico, avances semanales con trato directo, corrección sin costo, cómo empezar (respuesta en <24 h hábiles).
+- **Por qué:** resuelve objeciones antes del contacto y suma SEO (datos estructurados FAQPage).
+- **Dónde:** `src/components/faq.tsx`, textos en `faq`.
 
 ### 4.3 Nosotros
 - **Qué:** experiencia del equipo en voz "nosotros": sistemas en producción, apps y plataformas web, distintas industrias. Sin nombres de personas, clientes, proyectos ni años.
@@ -133,7 +166,16 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Dónde:** `src/components/whatsapp-direct.tsx`.
 - **Pendiente:** probar en un iPhone y un Android reales.
 
-### 5.4 Botón flotante en móvil
+### 5.4 Botón del navbar
+- **Qué:** el botón del navbar dice "Empezar proyecto" y abre el asistente. El del hero es WhatsApp directo (con el logo).
+- **Por qué:** antes ambos eran WhatsApp y al entrar se veían dos botones iguales. Así hay dos caminos distintos desde el inicio: escribir ya, o calificarse en tres toques. El botón que acompaña todo el scroll lleva al camino que trae mejores prospectos.
+- **Reemplazada:** botón de WhatsApp en el navbar.
+
+### 5.5 Alcance geográfico
+- **Qué:** se aclara que STROK tiene base en Tampico pero trabaja **en línea con clientes en todo México y el extranjero**. Aparece en el hero (franja inferior), Nosotros, Contacto, pie, meta descripción y datos estructurados (`areaServed`: Tampico, México y Worldwide).
+- **Por qué:** decir solo "Tampico" hace pensar que solo se atiende localmente y pierde clientes de otras ciudades; para SEO conviene conservar Tampico (búsqueda local) y sumar el alcance nacional e internacional.
+
+### 5.6 Botón flotante en móvil
 - **Qué:** aparece después del hero y se esconde en Contacto. En móvil el CTA del header se oculta para no duplicar.
 
 ---
@@ -143,10 +185,11 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 ### 6.1 SEO técnico
 - **Qué:** título y descripción con palabras de búsqueda ("estudio de software a la medida en Tampico"), canonical y hreflang (es-MX, en, x-default), `sitemap.xml`, `robots.txt`, manifest, ícono de iPhone, imagen para compartir 1200×630 por idioma y datos estructurados (ProfessionalService con ubicación, teléfono, Instagram y servicios).
 - **Dónde:** `generateMetadata` en `src/app/[locale]/layout.tsx`, `src/app/sitemap.ts`, `robots.ts`, `manifest.ts`, `apple-icon.tsx`, `[locale]/opengraph-image.tsx`, `src/components/structured-data.tsx`.
-- **Pendiente de tu lado:** poner `NEXT_PUBLIC_SITE_URL` con el dominio, dar de alta Google Search Console (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) y crear el Perfil de Negocio de Google en Tampico.
+- **Dominio (2026-11-27):** se compró **strok.com.mx** por 1 año (renovar antes del 2027-11-27). El apex redirige a **https://www.strok.com.mx**, que es el canónico. Producción usa ese dominio como respaldo en `siteUrl` (`src/lib/contact.ts`), así que canonical, `og:url`, sitemap, robots y datos estructurados ya no apuntan a `stroklanding.vercel.app`. `NEXT_PUBLIC_SITE_URL` en Vercel lo puede sobrescribir.
+- **Pendiente de tu lado:** dar de alta Google Search Console con el dominio nuevo (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), crear el buzón de correo en strok.com.mx y ponerlo en `NEXT_PUBLIC_CONTACT_EMAIL`, y crear el Perfil de Negocio de Google en Tampico.
 
 ### 6.2 Redes
-- **Qué:** logos oficiales (Simple Icons). Activas: Instagram (`instagram.com/strokmx`) y WhatsApp. LinkedIn y Facebook preparadas pero ocultas hasta tener URL.
+- **Qué:** logos oficiales (Simple Icons). Activas: Instagram (`instagram.com/strokhq`) y WhatsApp. LinkedIn y Facebook preparadas pero ocultas hasta tener URL.
 - **Por qué:** enlazar perfiles que no existen se ve mal y resta en SEO.
 - **Dónde:** `socials` en `src/lib/contact.ts`, íconos en `src/components/brand-icons.tsx`.
 
@@ -157,3 +200,10 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - Sin portafolio hasta tener clientes propios de STROK.
 - Sin precios ni planes hasta definir el modelo de negocio.
 - Copy en español de México e inglés neutro; tono directo, sin relleno.
+
+---
+
+## 8. Contenido para redes (videos de Instagram y TikTok)
+- **Qué:** las decisiones de los videos (herramientas, look, voz, a quién le hablamos, cómo cierran, Instagram vs. TikTok e historial de versiones rechazadas) viven en `docs/contenido-redes.md`.
+- **Resumen de lo vigente:** Instagram le habla al dueño de negocio; TikTok, al público general con curiosidades de tecnología; todo faceless, producido por Claude; nada inventado y cifras marcadas como ejemplo; sin venta ni remate de logo al final: el video termina en la acción (comentar) y corta; voz "Brian" (ElevenLabs v4).
+

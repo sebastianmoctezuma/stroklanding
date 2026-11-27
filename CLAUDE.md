@@ -2,7 +2,7 @@
 
 ## Qué es
 Strok: startup de soluciones tecnológicas premium (software a la medida, automatización, apps internas) con base en Tampico, Tamaulipas, México. Mercado general, no enfocado a un nicho.
-- Dominio: pendiente, todavía no se compra (candidato: strok.com.mx). No hardcodear dominio ni correos; usar placeholders/variables de entorno.
+- Dominio: **strok.com.mx**, comprado el 2026-11-27 por 1 año (renovar antes del 2027-11-27). El apex redirige a **https://www.strok.com.mx** (canónico). `src/lib/contact.ts` lo usa como respaldo en producción; `NEXT_PUBLIC_SITE_URL` lo puede sobrescribir. El correo sigue pendiente hasta crear el buzón: no hardcodear correos.
 - Modelo de negocio: por definir.
 
 ## Registro de decisiones
@@ -18,6 +18,13 @@ Strok: startup de soluciones tecnológicas premium (software a la medida, automa
 
 ## Stack
 Next.js (App Router), TypeScript, Tailwind, Vercel. Para backend cuando aplique: PostgreSQL, Prisma, Supabase, Stripe.
+
+### Librería de componentes (regla para todos los proyectos de STROK)
+- Siempre se construye sobre una librería moderna de componentes: HeroUI, Material UI o shadcn/ui, la que mejor encaje con el stack.
+- En este proyecto (Next.js + Tailwind 4 + TypeScript) es **shadcn/ui** (estilo `base-nova`, primitivas Base UI, íconos lucide). Componentes en `src/components/ui/`, config en `components.json`.
+- Antes de hacer UI a mano, buscar el componente: `npx shadcn@latest search` / `npx shadcn@latest docs <componente>`. Agregar con `npx shadcn@latest add <componente>`.
+- Los tokens de shadcn (`--background`, `--primary`, `--muted-foreground`, etc.) están mapeados a la paleta de STROK en `globals.css` para ambos temas; no sobreescribir colores por componente. El tema oscuro se controla con `data-theme` (variante `dark:` incluida), no con la clase `.dark`.
+- Texto gris secundario: `text-muted-foreground` (ya no existe `text-muted`).
 
 ## Marca
 - Nombre: STROK (siempre en mayúsculas en el logotipo).
@@ -39,13 +46,15 @@ Una sola página, modo oscuro por defecto con toggle a modo claro en el header (
 - Bilingüe: español (default) e inglés, con selector de idioma visible. Todo el copy en archivos de traducción, nada hardcodeado.
 
 Secciones:
-1. Hero: propuesta clara + CTA a WhatsApp (no formularios). Fondo con malla de luz lima/verde muy sutil y grano (pedido explícito; mantenerlo discreto).
+1. Hero: propuesta clara + CTA a WhatsApp (no formularios). Fondo: en oscuro, luz gris de estudio con viñeta; en claro, malla gris carbón muy tenue. Sin verde en el fondo.
 2. ¿Te suena familiar?: problemas típicos en palabras del cliente.
-3. Servicios (3 máximo).
+3. Servicios (3 máximo): Software a la medida · Sitios web y tiendas en línea (landing pages, e-commerce, catálogos, invitaciones digitales) · Automatización e IA.
 4. Vista ilustrativa de un sistema (marcada "ejemplo ilustrativo · datos de muestra"; sin nombres propios de negocios).
 5. Proceso: descubrimiento (sesión sin costo) → diseño y construcción → evolución y soporte.
-6. Nosotros (quién está detrás): experiencia del equipo en voz "nosotros". Sin nombres de personas, sin clientes, sin proyectos concretos y sin años de experiencia.
-7. CTA final a WhatsApp (+ correo cuando exista el dominio).
+6. Lo que nos hace distintos: compromisos confirmados (precio cerrado, avances semanales, primera versión en semanas, trato directo con ingenieros, respuesta <24 h hábiles, garantía sin costo). No inventar compromisos ni plazos nuevos.
+7. Nosotros (quién está detrás): experiencia del equipo en voz "nosotros". Sin nombres de personas, sin clientes, sin proyectos concretos y sin años de experiencia.
+8. Preguntas frecuentes (shadcn Accordion + datos estructurados FAQPage). Solo respuestas confirmadas por el dueño.
+9. CTA final (+ correo cuando exista el dominio).
 
 - WhatsApp sin página intermedia para cualquier visitante: en celular se deja `wa.me` (abre la app nativo); en computadora se intenta WhatsApp Desktop con `whatsapp://` y, si no está, WhatsApp Web. Detalle en `docs/decisiones.md` 5.3; ver `src/components/whatsapp-direct.tsx`.
 - Contacto: asistente de 3 preguntas de toque en un modal liquid glass ("Empezar mi proyecto" y "Cuéntanos qué necesitas") que termina abriendo WhatsApp con el mensaje ya redactado. No pide teléfono ni guarda datos: el número llega cuando el cliente envía el WhatsApp. Siempre hay una salida directa a WhatsApp sin el asistente. Si algún día se captura el número en el sitio, se necesita backend y aviso de privacidad.
@@ -55,9 +64,10 @@ Secciones:
 
 ## SEO y redes
 - `NEXT_PUBLIC_SITE_URL` alimenta canonical, hreflang, sitemap, robots, Open Graph y JSON-LD. Sin ella se usa la URL de producción de Vercel; en local, localhost. Ponerla en cuanto exista el dominio.
-- Redes en `src/lib/contact.ts`: cada red aparece solo si tiene URL. Instagram (`https://www.instagram.com/strokmx/`) está activo; LinkedIn y Facebook se activan con `NEXT_PUBLIC_LINKEDIN_URL` / `NEXT_PUBLIC_FACEBOOK_URL`. No enlazar perfiles que no existen.
+- Redes en `src/lib/contact.ts`: cada red aparece solo si tiene URL. Instagram (`https://www.instagram.com/strokhq/`) está activo; LinkedIn y Facebook se activan con `NEXT_PUBLIC_LINKEDIN_URL` / `NEXT_PUBLIC_FACEBOOK_URL`. No enlazar perfiles que no existen.
 - Logos de marcas: los oficiales, en `src/components/brand-icons.tsx`.
 - Verificación de Google Search Console: `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
+- Contenido para Instagram y TikTok (videos): decisiones, versiones rechazadas y reglas en `docs/contenido-redes.md`. Léelo antes de hacer un video nuevo. Los proyectos de video viven en `~/dev/strok-videos/`.
 
 ## Restricciones
 - NO usar proyectos, nombres de clientes ni capturas de Controlify Solutions. Esos proyectos no son de Strok.

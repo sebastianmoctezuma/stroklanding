@@ -28,7 +28,8 @@ Soluciones construidas a la medida del negocio, no plantillas: sesión de descub
 ## Operating Context
 
 - Contacto principal: WhatsApp (número actual 52 833 439 4627, configurable por variable de entorno). Sin formularios.
-- Correo: pendiente hasta comprar el dominio (candidato strok.com.mx). Nunca hardcodear dominio ni correos.
+- Dominio: strok.com.mx (comprado el 2026-11-27, 1 año; canónico https://www.strok.com.mx).
+- Correo: pendiente hasta crear el buzón en strok.com.mx. Nunca hardcodear correos.
 - Proceso de trabajo: descubrimiento (sesión sin costo) → diseño y construcción → evolución y soporte.
 
 ## Capabilities and Constraints

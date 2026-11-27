@@ -12,10 +12,14 @@ export function whatsappUrl(message: string) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Public site URL for metadata, sitemap and structured data. Empty until the domain exists. */
+/** Dominio de producción (strok.com.mx redirige a www). */
+const PRODUCTION_SITE = "https://www.strok.com.mx";
+
+/** Public site URL for metadata, sitemap and structured data. */
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  (process.env.VERCEL_ENV === "production" ? PRODUCTION_SITE : "") ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
   "http://localhost:3000"
 ).replace(/\/$/, "");
 
@@ -24,7 +28,7 @@ export const siteUrl = (
  * Instagram is live; LinkedIn and Facebook show up when their env vars are set.
  */
 export const socials = [
-  { brand: "instagram", name: "Instagram", url: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/strokmx/" },
+  { brand: "instagram", name: "Instagram", url: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/strokhq/" },
   { brand: "linkedin", name: "LinkedIn", url: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "" },
   { brand: "facebook", name: "Facebook", url: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "" },
 ].filter((s) => s.url) as { brand: "instagram" | "linkedin" | "facebook"; name: string; url: string }[];

@@ -189,7 +189,7 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Pendiente de tu lado:** dar de alta Google Search Console con el dominio nuevo (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), crear el buzón de correo en strok.com.mx y ponerlo en `NEXT_PUBLIC_CONTACT_EMAIL`, y crear el Perfil de Negocio de Google en Tampico.
 
 ### 6.2 Redes
-- **Qué:** logos oficiales (Simple Icons). Activas: Instagram (`instagram.com/strokhq`) y WhatsApp. LinkedIn y Facebook preparadas pero ocultas hasta tener URL.
+- **Qué:** logos oficiales (Simple Icons). Activas: Instagram (`instagram.com/strokhq`), TikTok (`tiktok.com/@strokhq`, agregado el 2026-11-27) y WhatsApp. LinkedIn y Facebook preparadas pero ocultas hasta tener URL.
 - **Por qué:** enlazar perfiles que no existen se ve mal y resta en SEO.
 - **Dónde:** `socials` en `src/lib/contact.ts`, íconos en `src/components/brand-icons.tsx`.
 

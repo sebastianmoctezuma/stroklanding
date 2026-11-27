@@ -2,7 +2,7 @@
 
 Registro de lo decidido para los videos de STROK, con el porqué y lo que el dueño ya rechazó, para no repetirlo. Mismo formato que `docs/decisiones.md`: **qué**, **por qué**, **dónde**. Cada decisión nueva se agrega aquí en el mismo cambio que la aplica.
 
-Instagram correcto: **@strokhq** (el código tenía `strokmx` por error; corregido el 2026-11-27).
+Cuentas: Instagram **@strokhq** y TikTok **@strokhq** (https://www.tiktok.com/@strokhq). Instagram correcto: **@strokhq** (el código tenía `strokmx` por error; corregido el 2026-11-27).
 
 Estado al 2026-11-26: **la cuenta no tiene ninguna publicación todavía**; ya hay 1 video listo para Instagram y 2 para TikTok (Instagram `@strokhq`; TikTok por crear). El objetivo inmediato es la primera publicación en Instagram y una en TikTok, que puede ser diferente.
 

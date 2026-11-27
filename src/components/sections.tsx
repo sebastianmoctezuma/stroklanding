@@ -24,9 +24,8 @@ function SectionRule({ index, name }: { index: number; name: string }) {
   return (
     <div className="flex items-center">
       <div data-rule className="h-px flex-1 bg-line-strong" />
-      <p data-reveal="fade" style={delay(200)} className="flex items-baseline gap-2 pl-4 text-[0.75rem] text-faint">
-        <span className="font-mono tabular text-fg">0{index}</span>
-        <span>{name}</span>
+      <p data-reveal="fade" style={delay(200)} className="pl-4 text-[0.75rem] text-faint" data-section={index}>
+        {name}
       </p>
     </div>
   );

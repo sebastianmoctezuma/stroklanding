@@ -579,6 +579,80 @@ html.js .seq-cta:not([data-shown]) {
   animation-delay: calc(60ms + var(--i) * 70ms);
 }
 
+/* Hero, después de armarse: la S "piensa" (red neuronal sobre el símbolo). */
+@keyframes ai-pulse {
+  from {
+    stroke-dashoffset: 1.15;
+  }
+  to {
+    stroke-dashoffset: -0.15;
+  }
+}
+@keyframes ai-node {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes ai-activate {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.55;
+  }
+}
+@keyframes ai-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ai-wire {
+  stroke-dasharray: 1;
+  opacity: 0.8;
+  animation: draw 1100ms var(--ease-out) both;
+  animation-delay: calc(1500ms + var(--i) * 60ms);
+}
+.ai-pulse {
+  stroke-dasharray: 0.14 1;
+  stroke-dashoffset: 1.15;
+  filter: drop-shadow(0 0 3px var(--dot-glow));
+  animation: ai-pulse var(--d, 2s) linear infinite;
+  animation-delay: calc(2400ms + var(--i) * 230ms);
+}
+.ai-node,
+.ai-sat {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation:
+    ai-in 400ms var(--ease-out) forwards,
+    ai-node 2.4s ease-in-out infinite;
+  animation-delay:
+    calc(1700ms + var(--i) * 90ms),
+    calc(2100ms + var(--i) * 300ms);
+}
+.ai-sat {
+  animation-duration: 400ms, 3.2s;
+}
+.ai-activate {
+  opacity: 0;
+  mix-blend-mode: normal;
+  animation: ai-activate 4.8s ease-in-out infinite;
+  animation-delay: calc(2600ms + var(--i) * 800ms);
+}
+
 /* Hero copy: one staggered entrance on load. */
 .enter {
   animation: fade-up 600ms var(--ease-out) both;
@@ -632,6 +706,17 @@ html.js [data-rule="down"]:not([data-inview]) {
   .assemble-ghost,
   .enter {
     animation: fade 200ms ease both;
+  }
+  .ai-wire,
+  .ai-node,
+  .ai-sat {
+    animation: fade 200ms ease both;
+    opacity: 1;
+  }
+  .ai-pulse,
+  .ai-activate {
+    animation: none;
+    opacity: 0;
   }
   html.js [data-reveal]:not([data-inview]) {
     transform: none;

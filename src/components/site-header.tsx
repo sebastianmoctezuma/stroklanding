@@ -233,9 +233,6 @@ export function SiteHeader() {
                           className="-mx-3 flex items-center justify-between rounded-lg px-3 py-3.5 text-[1.0625rem] text-fg transition-colors duration-150 active:bg-tint"
                         >
                           {t(id)}
-                          <span className="text-[0.8125rem] text-faint tabular">
-                            0{i + 1}
-                          </span>
                         </a>
                       </motion.li>
                     ))}

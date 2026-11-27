@@ -131,6 +131,15 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 
 ---
 
+### Hero: la S "piensa" (2026-11-27)
+- **Qué:** después de armarse, sobre el símbolo aparece una red neuronal: cables tenues entre las caras y hacia 6 nodos externos, señales lima que viajan por ellos y caras que se "activan" por turnos. Con reduced motion solo aparece la red, sin movimiento.
+- **Por qué:** pedido del dueño: una animación en la S del hero que haga referencia a la IA.
+- **Dónde:** `src/components/assembly-figure.tsx` y las clases `.ai-*` en `globals.css`.
+
+### Sin numeración en las secciones (2026-11-27)
+- **Qué:** las reglas de sección y el menú móvil ya no muestran "01, 02…", solo el nombre.
+- **Por qué:** pedido del dueño.
+
 ## 5. Contacto y conversión
 
 ### 5.1 Estrategia

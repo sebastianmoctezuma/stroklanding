@@ -109,7 +109,7 @@ export function Hero() {
           {t("lead")}
         </p>
         <div className="enter mt-9 flex flex-wrap items-center justify-center gap-3" style={delay(320)}>
-          <ProjectButton label={tn("cta")} size="md" className="btn-glass btn-glass-lime" />
+          <ProjectButton label={tn("cta")} size="md" />
           <a
             href="#process"
             className="btn-glass press inline-flex h-13 items-center justify-center rounded-full px-6 text-[0.9375rem] font-semibold"

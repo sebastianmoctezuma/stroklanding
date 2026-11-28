@@ -151,7 +151,7 @@ export function SiteHeader() {
             <div className="hidden items-center justify-end gap-1.5 lg:flex">
               <LanguageSwitch group="desktop" />
               <span className="ml-1">
-                <ProjectButton label={t("cta")} size="sm" className="btn-glass btn-glass-lime" />
+                <ProjectButton label={t("cta")} size="sm" />
               </span>
             </div>
 

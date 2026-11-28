@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Strok | Custom Software Studio in Tampico, Mexico",
-    "description": "Software studio based in Tampico, Mexico. We build custom software, websites, online stores, automation and AI for companies and founders across Mexico and abroad, fully remote.",
+    "title": "Strok | Custom Software Development in Tampico, Mexico",
+    "description": "Software studio in Tampico, Mexico. We build custom software, websites, online stores and AI automation for companies across Mexico and abroad.",
     "ogAlt": "Strok, custom software studio"
   },
   "nav": {
@@ -54,16 +54,7 @@
     "marqueeLabel": "What we build"
   },
   "problems": {
-    "title": "Sound familiar?",
     "lead": "Each one costs you hours, sales and customers, every single day. The expensive part isn't fixing it. It's staying like this.",
-    "items": [
-      "Your inventory lives in a spreadsheet only one person understands.",
-      "You enter the same data in three different places.",
-      "Your sales team quotes over WhatsApp and nobody knows what closed.",
-      "Monthly reports take days of work.",
-      "You pay for generic software that doesn't fit how you work.",
-      "You're growing, but your processes are still manual."
-    ],
     "cta": "Tell us what you need",
     "intro": "Your business is growing, but…",
     "short": [
@@ -113,8 +104,6 @@
     ]
   },
   "showcase": {
-    "title": "This is what we build",
-    "lead": "A system built for your business works for you: it answers, alerts and reports on its own. Illustrative example with sample data.",
     "badge": "Illustrative example · sample data",
     "app": "Operations dashboard",
     "today": "Today",
@@ -185,30 +174,7 @@
       "S",
       "S"
     ],
-    "auto": "Weekly report emailed automatically",
-    "assistantTab": "AI assistant",
-    "live": {
-      "alert": {
-        "tag": "Automatic alert",
-        "title": "It warns you before you run out",
-        "item": "Gray cement 50 kg",
-        "detail": "8 left · minimum 20",
-        "action": "Purchase order ready"
-      },
-      "whatsapp": {
-        "tag": "WhatsApp",
-        "title": "It replies to your customer",
-        "msg": "Hi, your order P-1047 is on its way. It arrives today before 5.",
-        "meta": "Sent automatically"
-      },
-      "report": {
-        "tag": "Report",
-        "title": "It sends the report for you",
-        "total": "$44,850",
-        "delta": "+12% vs. last week",
-        "meta": "Every Monday, by email"
-      }
-    }
+    "auto": "Weekly report emailed automatically"
   },
   "process": {
     "title": "How we work",
@@ -219,39 +185,17 @@
       {
         "name": "We talk",
         "title": "You know the price before we start",
-        "description": "In a free session you tell us what you need. You leave with a fixed price and timeline.",
-        "card": {
-          "title": "Proposal",
-          "rows": [
-            "Fixed price",
-            "Set timeline"
-          ],
-          "tag": "Ready"
-        }
+        "description": "In a free session you tell us what you need. You leave with a fixed price and timeline."
       },
       {
         "name": "We build",
         "title": "We build it with your feedback",
-        "description": "Every week you test the progress and tell us what you think. We adjust along the way, not at the end.",
-        "card": {
-          "title": "This week's progress",
-          "rows": [
-            "Stage 2 of 4"
-          ],
-          "tag": "In progress"
-        }
+        "description": "Every week you test the progress and tell us what you think. We adjust along the way, not at the end."
       },
       {
         "name": "We stay with you",
         "title": "You're not on your own after launch",
-        "description": "We stay with you. If something breaks, we fix it at no cost.",
-        "card": {
-          "title": "Support",
-          "rows": [
-            "Issue fixed"
-          ],
-          "tag": "Resolved"
-        }
+        "description": "We stay with you. If something breaks, we fix it at no cost."
       }
     ]
   },
@@ -396,38 +340,5 @@
     "greeting": "Hi Strok",
     "iam": ", I'm {name}",
     "closing": "I'd like to book a discovery session."
-  },
-  "assistant": {
-    "thinking": "Thinking",
-    "thought": "Thought for",
-    "sources": "Checked:",
-    "placeholder": "Ask your business anything…",
-    "model": "Your business assistant",
-    "turns": [
-      {
-        "q": "How much did we sell this week, and what needs restocking?",
-        "a": "You're at **$44,850** in orders this week, up 12% from last week. **5 products are running low**; the most urgent is gray cement, 50 kg bags (8 left). Want me to draft the purchase order?",
-        "tools": [
-          "Orders",
-          "Inventory"
-        ]
-      },
-      {
-        "q": "Who's our top customer?",
-        "a": "**Distribuidora · Mayoreo** is your top customer: **$21,300** this month, almost half your sales. They order every 9 days on average, so their next order should come in Thursday.",
-        "tools": [
-          "Customers",
-          "Orders"
-        ]
-      },
-      {
-        "q": "Send this week's report",
-        "a": "Done. I put together the report with **sales by day**, orders by status and best sellers, and emailed it to you and your partner.",
-        "tools": [
-          "Reports",
-          "Email"
-        ]
-      }
-    ]
   }
 }

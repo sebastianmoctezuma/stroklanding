@@ -250,3 +250,10 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 ### Sección espejo retirada y cierre nuevo (2026-11-27)
 - **Qué:** se quitó "Con un sistema a tu medida…" (el dueño la pidió fuera). La página pasa de Servicios a Cómo trabajamos. El titular de Contacto es ahora **"Tú lo describes. Nosotros lo construimos."** y su bajada abre con "Nos enfocamos en quien lo va a usar: que sea simple, rápido y se sienta premium." (general a propósito: Strok no solo hace software a la medida; principio tipo Google de poner primero al usuario).
 - **Orden actual:** Hero → Tu negocio crece, pero… → Servicios → Cómo trabajamos → Lo que nos hace distintos → Nosotros → Preguntas → Contacto.
+
+### SEO y rendimiento (2026-11-27)
+- **Título:** "Strok | Desarrollo de software a la medida en Tampico, México" (antes "Estudio de software…"): "desarrollo de software" es como se busca. El descriptor oficial "estudio de software" sigue en la descripción y en la página.
+- **Descripción:** recortada a ~150 caracteres (antes 224, Google la cortaba) e incluye "páginas web" y "tiendas en línea".
+- **Datos estructurados:** cada servicio suma lo que incluye a su descripción (la frase visible es de beneficio y no trae palabras clave); se agregó Tamaulipas a la zona de servicio.
+- **Rendimiento en teléfonos:** los íconos de metal son imagen fija (sin WebGL ni three.js: tres canvas pintando durante el scroll le quitaban fluidez); se apagan los orbes animados y el grano del hero; los vidrios desenfocan menos; las dunas usan `svh` para no cambiar de tamaño cuando se esconde la barra del navegador. Se probó y se quitó `content-visibility: auto` (riesgo de saltos de scroll). Las placas "incluye" ya no usan `backdrop-filter` (no había nada que desenfocar).
+- **Mensajes:** se quitaron textos que ya no se muestran (asistente, tarjetas de proceso, demo) para no mandarlos al navegador.

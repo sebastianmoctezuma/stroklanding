@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Strok | Estudio de software a la medida en Tampico, México",
-    "description": "Estudio de software con base en Tampico. Desarrollamos software a la medida, sitios web, tiendas en línea, automatización e inteligencia artificial para empresas y emprendedores en todo México y el extranjero, 100% en línea.",
+    "title": "Strok | Desarrollo de software a la medida en Tampico, México",
+    "description": "Estudio de software en Tampico. Desarrollamos sistemas a la medida, páginas web, tiendas en línea y automatización con IA para empresas de todo México.",
     "ogAlt": "Strok, estudio de software a la medida"
   },
   "nav": {
@@ -54,16 +54,7 @@
     "marqueeLabel": "Lo que construimos"
   },
   "problems": {
-    "title": "¿Te suena familiar?",
     "lead": "Cada uno te cuesta horas, ventas y clientes, todos los días. Lo caro no es arreglarlo: es seguir así.",
-    "items": [
-      "Tu inventario vive en un Excel que solo una persona entiende.",
-      "Capturas los mismos datos en tres lugares distintos.",
-      "Tus vendedores cotizan por WhatsApp y nadie sabe qué se cerró.",
-      "Los reportes del mes te cuestan días de trabajo.",
-      "Pagas un software genérico que no se adapta a cómo trabajas.",
-      "Creces, pero tus procesos siguen siendo manuales."
-    ],
     "cta": "Cuéntanos qué necesitas",
     "intro": "Tu negocio crece, pero…",
     "short": [
@@ -113,8 +104,6 @@
     ]
   },
   "showcase": {
-    "title": "Así se ve lo que construimos",
-    "lead": "Un sistema hecho para tu negocio trabaja por ti: responde, avisa y reporta solo. Ejemplo ilustrativo con datos de muestra.",
     "badge": "Ejemplo ilustrativo · datos de muestra",
     "app": "Panel de operación",
     "today": "Hoy",
@@ -185,30 +174,7 @@
       "S",
       "D"
     ],
-    "auto": "Reporte semanal enviado por correo automáticamente",
-    "assistantTab": "Asistente con IA",
-    "live": {
-      "alert": {
-        "tag": "Aviso automático",
-        "title": "Te avisa antes de que falte",
-        "item": "Cemento gris 50 kg",
-        "detail": "Quedan 8 · mínimo 20",
-        "action": "Orden de compra lista"
-      },
-      "whatsapp": {
-        "tag": "WhatsApp",
-        "title": "Le responde a tu cliente",
-        "msg": "Hola, tu pedido P-1047 ya va en camino. Llega hoy antes de las 5.",
-        "meta": "Enviado automáticamente"
-      },
-      "report": {
-        "tag": "Reporte",
-        "title": "Te manda el reporte solo",
-        "total": "$44,850",
-        "delta": "+12% vs. semana pasada",
-        "meta": "Cada lunes, por correo"
-      }
-    }
+    "auto": "Reporte semanal enviado por correo automáticamente"
   },
   "process": {
     "title": "Cómo trabajamos",
@@ -219,39 +185,17 @@
       {
         "name": "Platicamos",
         "title": "Sabes el precio antes de empezar",
-        "description": "En una sesión sin costo nos cuentas qué necesitas. Sales con precio cerrado y plazo fijo.",
-        "card": {
-          "title": "Propuesta",
-          "rows": [
-            "Precio fijo",
-            "Plazo definido"
-          ],
-          "tag": "Lista"
-        }
+        "description": "En una sesión sin costo nos cuentas qué necesitas. Sales con precio cerrado y plazo fijo."
       },
       {
         "name": "Construimos",
         "title": "Lo construimos con tu opinión",
-        "description": "Cada semana pruebas el avance y nos dices qué opinas. Ajustamos sobre la marcha, no al final.",
-        "card": {
-          "title": "Avance de la semana",
-          "rows": [
-            "Etapa 2 de 4"
-          ],
-          "tag": "En curso"
-        }
+        "description": "Cada semana pruebas el avance y nos dices qué opinas. Ajustamos sobre la marcha, no al final."
       },
       {
         "name": "Te acompañamos",
         "title": "No te quedas solo al lanzar",
-        "description": "Seguimos contigo. Si algo falla, lo arreglamos sin costo.",
-        "card": {
-          "title": "Soporte",
-          "rows": [
-            "Error corregido"
-          ],
-          "tag": "Resuelto"
-        }
+        "description": "Seguimos contigo. Si algo falla, lo arreglamos sin costo."
       }
     ]
   },
@@ -396,38 +340,5 @@
     "greeting": "Hola Strok",
     "iam": ", soy {name}",
     "closing": "Me gustaría agendar una sesión de descubrimiento."
-  },
-  "assistant": {
-    "thinking": "Pensando",
-    "thought": "Pensó",
-    "sources": "Consultó:",
-    "placeholder": "Pregúntale lo que sea a tu negocio…",
-    "model": "Asistente de tu negocio",
-    "turns": [
-      {
-        "q": "¿Cuánto vendimos esta semana y qué falta surtir?",
-        "a": "Esta semana llevas **$44,850** en pedidos, 12% más que la semana pasada. Hay **5 productos con stock bajo**; el más urgente es el cemento gris de 50 kg (quedan 8). ¿Preparo la orden de compra?",
-        "tools": [
-          "Pedidos",
-          "Inventario"
-        ]
-      },
-      {
-        "q": "¿Qué cliente compra más?",
-        "a": "**Distribuidora · Mayoreo** es tu mejor cliente: **$21,300** este mes, casi la mitad de tus ventas. Compra cada 9 días en promedio, así que su próximo pedido debería llegar el jueves.",
-        "tools": [
-          "Clientes",
-          "Pedidos"
-        ]
-      },
-      {
-        "q": "Manda el reporte de la semana",
-        "a": "Listo. Armé el reporte con **ventas por día**, pedidos por estado y productos más vendidos, y lo mandé por correo a ti y a tu socio.",
-        "tools": [
-          "Reportes",
-          "Correo"
-        ]
-      }
-    ]
   }
 }

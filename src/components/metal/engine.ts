@@ -137,7 +137,7 @@ function frame(now: number) {
   raf = 0;
   const e = getEngine();
   if (!e) return;
-  const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+  const dt = last ? Math.min(0.07, (now - last) / 1000) : 0;
   last = now;
   clock += dt;
   const still = reduce();

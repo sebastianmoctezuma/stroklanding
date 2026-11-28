@@ -11,7 +11,7 @@ export async function StructuredData({ locale }: { locale: string }) {
   const meta = await getTranslations({ locale, namespace: "meta" });
   const footer = await getTranslations({ locale, namespace: "footer" });
   const messages = (await import(`../../messages/${locale}.json`)).default as {
-    services: { items: { name: string; description: string }[] };
+    services: { items: { name: string; description: string; points: string[] }[] };
     faq: { items: { q: string; a: string }[] };
   };
   const url = locale === routing.defaultLocale ? `${siteUrl}/` : `${siteUrl}/${locale}`;
@@ -37,6 +37,7 @@ export async function StructuredData({ locale }: { locale: string }) {
       // Based in Tampico, but the work is remote: Mexico first, and abroad.
       areaServed: [
         { "@type": "City", name: "Tampico" },
+        { "@type": "State", name: "Tamaulipas" },
         { "@type": "Country", name: "México" },
         { "@type": "Place", name: "Worldwide" },
       ],
@@ -58,7 +59,14 @@ export async function StructuredData({ locale }: { locale: string }) {
         name: footer("studio"),
         itemListElement: messages.services.items.map((item) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: item.name, description: item.description },
+          itemOffered: {
+            "@type": "Service",
+            name: item.name,
+            // La frase visible habla del beneficio; para buscadores se suma lo que incluye.
+            description: `${item.description} ${item.points.join(", ")}.`,
+            provider: { "@id": `${siteUrl}/#organization` },
+            areaServed: { "@type": "Country", name: "México" },
+          },
         })),
       },
     },

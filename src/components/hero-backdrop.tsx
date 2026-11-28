@@ -14,7 +14,7 @@ export function HeroBackdrop() {
         <span className="mesh-orb mesh-orb-b" />
         <span className="mesh-orb mesh-orb-c" />
       </div>
-      <div className="hero-dunes absolute inset-x-0 top-[18%] h-[min(92vh,64rem)] sm:top-[12%]">
+      <div className="hero-dunes absolute inset-x-0 top-[18%] h-[min(92svh,64rem)] sm:top-[12%]">
         <Image src="/hero/dunes-dark-v2.webp" alt="" fill priority quality={90} sizes="100vw" className="dunes-dark object-cover object-[50%_40%]" />
       </div>
       <div className="hero-scrim absolute inset-0" />

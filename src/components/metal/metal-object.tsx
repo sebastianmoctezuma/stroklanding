@@ -32,6 +32,9 @@ export function MetalObject({ kind, poster, sizes, className = "", phase = 0 }: 
     const el = box.current;
     const canvas = canvasRef.current;
     if (!el || !canvas) return;
+    // En teléfonos y tabletas se queda la imagen: tres canvas WebGL pintando mientras se hace
+    // scroll le quitan fluidez a la página, y así tampoco se descarga three.js.
+    if (window.matchMedia("(pointer: coarse), (max-width: 767px)").matches) return;
     let alive = true;
     let api: typeof import("./engine") | null = null;
     const inst = {

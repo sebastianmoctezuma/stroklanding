@@ -40,7 +40,18 @@
       "Fixed price",
       "Weekly progress",
       "Replies within 24 h"
-    ]
+    ],
+    "marquee": [
+      "Internal systems",
+      "Online stores",
+      "Automation",
+      "Artificial intelligence",
+      "Client portals",
+      "Apps for your team",
+      "Digital catalogs",
+      "Integrations and APIs"
+    ],
+    "marqueeLabel": "What we build"
   },
   "problems": {
     "title": "Sound familiar?",
@@ -56,12 +67,12 @@
     "cta": "Tell us what you need",
     "intro": "Your business is growing, but…",
     "short": [
-      "inventory lives in a spreadsheet.",
-      "you enter the same data three times.",
-      "quotes get lost in WhatsApp.",
-      "reports take days.",
-      "your software doesn’t fit how you work.",
-      "everything is still manual."
+      "only one person understands the inventory.",
+      "you enter the same data in three places.",
+      "quotes go out on WhatsApp and nobody knows what closed.",
+      "the monthly report costs you days.",
+      "you pay for software that doesn't fit you.",
+      "if someone is out, operations stall."
     ]
   },
   "services": {
@@ -71,7 +82,7 @@
     "items": [
       {
         "name": "Custom software",
-        "description": "Internal systems, platforms and apps designed around how your business works, not the other way around.",
+        "description": "Built around how your business works, not the other way around.",
         "points": [
           "Internal systems: inventory, CRM, operations",
           "Web platforms and apps",
@@ -81,7 +92,7 @@
       },
       {
         "name": "Websites and online stores",
-        "description": "A digital presence that sells: fast, built to rank on Google and easy to manage.",
+        "description": "Get found on Google and get sales: fast and easy to manage.",
         "points": [
           "Landing pages and company websites",
           "Online stores (e-commerce)",
@@ -91,7 +102,7 @@
       },
       {
         "name": "Automation and AI",
-        "description": "We connect your tools, remove repetitive work and add AI where it genuinely helps.",
+        "description": "Less repetitive work in your day, and AI only where it genuinely helps.",
         "points": [
           "Automated workflows",
           "System and API integrations",
@@ -103,7 +114,7 @@
   },
   "showcase": {
     "title": "This is what we build",
-    "lead": "Clear systems, built for your team's daily work. This is an illustrative example with sample data.",
+    "lead": "A system built for your business works for you: it answers, alerts and reports on its own. Illustrative example with sample data.",
     "badge": "Illustrative example · sample data",
     "app": "Operations dashboard",
     "today": "Today",
@@ -174,15 +185,41 @@
       "S",
       "S"
     ],
-    "auto": "Weekly report emailed automatically"
+    "auto": "Weekly report emailed automatically",
+    "assistantTab": "AI assistant",
+    "live": {
+      "alert": {
+        "tag": "Automatic alert",
+        "title": "It warns you before you run out",
+        "item": "Gray cement 50 kg",
+        "detail": "8 left · minimum 20",
+        "action": "Purchase order ready"
+      },
+      "whatsapp": {
+        "tag": "WhatsApp",
+        "title": "It replies to your customer",
+        "msg": "Hi, your order P-1047 is on its way. It arrives today before 5.",
+        "meta": "Sent automatically"
+      },
+      "report": {
+        "tag": "Report",
+        "title": "It sends the report for you",
+        "total": "$44,850",
+        "delta": "+12% vs. last week",
+        "meta": "Every Monday, by email"
+      }
+    }
   },
   "process": {
     "title": "How we work",
-    "lead": "Three steps, no detours.",
+    "lead": "No surprises: you know what it costs, when you get it and what happens after.",
+    "ctaLead": "The first step costs nothing.",
+    "cta": "Book my free session",
     "steps": [
       {
         "name": "We talk",
-        "description": "Tell us what you need in a complimentary session. You get a fixed price and timeline.",
+        "title": "You know the price before we start",
+        "description": "In a free session you tell us what you need. You leave with a fixed price and timeline.",
         "card": {
           "title": "Proposal",
           "rows": [
@@ -194,7 +231,8 @@
       },
       {
         "name": "We build",
-        "description": "We work in stages, and every week you see and test the progress.",
+        "title": "We build it with your feedback",
+        "description": "Every week you test the progress and tell us what you think. We adjust along the way, not at the end.",
         "card": {
           "title": "This week's progress",
           "rows": [
@@ -205,7 +243,8 @@
       },
       {
         "name": "We stay with you",
-        "description": "We launch and stick around. If something breaks, we fix it at no cost.",
+        "title": "You're not on your own after launch",
+        "description": "We stay with you. If something breaks, we fix it at no cost.",
         "card": {
           "title": "Support",
           "rows": [
@@ -299,8 +338,8 @@
     ]
   },
   "contact": {
-    "title": "Tell us what you want to build.",
-    "lead": "Answer three quick questions and book your complimentary discovery session. We work remotely, wherever you are.",
+    "title": "You describe it. We build it.",
+    "lead": "We focus on the people who will use it: simple, fast and premium to the touch. Answer three quick questions and book your complimentary discovery session.",
     "cta": "Start my project",
     "email": "Or email us at",
     "direct": "or message us directly on WhatsApp"
@@ -357,5 +396,38 @@
     "greeting": "Hi Strok",
     "iam": ", I'm {name}",
     "closing": "I'd like to book a discovery session."
+  },
+  "assistant": {
+    "thinking": "Thinking",
+    "thought": "Thought for",
+    "sources": "Checked:",
+    "placeholder": "Ask your business anything…",
+    "model": "Your business assistant",
+    "turns": [
+      {
+        "q": "How much did we sell this week, and what needs restocking?",
+        "a": "You're at **$44,850** in orders this week, up 12% from last week. **5 products are running low**; the most urgent is gray cement, 50 kg bags (8 left). Want me to draft the purchase order?",
+        "tools": [
+          "Orders",
+          "Inventory"
+        ]
+      },
+      {
+        "q": "Who's our top customer?",
+        "a": "**Distribuidora · Mayoreo** is your top customer: **$21,300** this month, almost half your sales. They order every 9 days on average, so their next order should come in Thursday.",
+        "tools": [
+          "Customers",
+          "Orders"
+        ]
+      },
+      {
+        "q": "Send this week's report",
+        "a": "Done. I put together the report with **sales by day**, orders by status and best sellers, and emailed it to you and your partner.",
+        "tools": [
+          "Reports",
+          "Email"
+        ]
+      }
+    ]
   }
 }

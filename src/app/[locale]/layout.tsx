@@ -92,7 +92,7 @@ export default async function LocaleLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var d=document.documentElement;d.classList.add('js');var u=navigator.userAgentData;if(u&&u.brands&&u.brands.some(function(b){return b.brand==='Chromium'}))d.classList.add('liquid');try{if(localStorage.getItem('strok-theme')==='light')d.setAttribute('data-theme','light')}catch(e){}})()",
+              "(function(){var d=document.documentElement;d.classList.add('js');var u=navigator.userAgentData;if(u&&u.brands&&u.brands.some(function(b){return b.brand==='Chromium'}))d.classList.add('liquid');})()",
           }}
         />
       </head>

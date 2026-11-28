@@ -40,7 +40,18 @@
       "Precio cerrado",
       "Avances cada semana",
       "Respuesta en menos de 24 h"
-    ]
+    ],
+    "marquee": [
+      "Sistemas internos",
+      "Tiendas en línea",
+      "Automatización",
+      "Inteligencia artificial",
+      "Portales de clientes",
+      "Apps para tu equipo",
+      "Catálogos digitales",
+      "Integraciones y APIs"
+    ],
+    "marqueeLabel": "Lo que construimos"
   },
   "problems": {
     "title": "¿Te suena familiar?",
@@ -56,12 +67,12 @@
     "cta": "Cuéntanos qué necesitas",
     "intro": "Tu negocio crece, pero…",
     "short": [
-      "el inventario vive en un Excel.",
-      "capturas lo mismo tres veces.",
-      "las cotizaciones se pierden en WhatsApp.",
-      "los reportes tardan días.",
-      "tu software no se adapta a ti.",
-      "todo sigue siendo manual."
+      "el inventario solo lo entiende una persona.",
+      "capturas lo mismo en tres lugares.",
+      "cotizas por WhatsApp y nadie sabe qué se cerró.",
+      "el reporte del mes te quita días.",
+      "pagas un software que no se adapta a ti.",
+      "si alguien falta, la operación se frena."
     ]
   },
   "services": {
@@ -71,7 +82,7 @@
     "items": [
       {
         "name": "Software a la medida",
-        "description": "Sistemas internos, plataformas y apps diseñados alrededor de cómo trabaja tu negocio, no al revés.",
+        "description": "Hecho alrededor de cómo trabaja tu negocio, no al revés.",
         "points": [
           "Sistemas internos: inventarios, CRM, operación",
           "Plataformas y apps web",
@@ -81,7 +92,7 @@
       },
       {
         "name": "Sitios web y tiendas en línea",
-        "description": "Presencia digital que vende: rápida, pensada para posicionarse en Google y fácil de administrar.",
+        "description": "Que te encuentren en Google y te compren: rápido y fácil de administrar.",
         "points": [
           "Landing pages y sitios corporativos",
           "Tiendas en línea (e-commerce)",
@@ -91,7 +102,7 @@
       },
       {
         "name": "Automatización e inteligencia artificial",
-        "description": "Conectamos tus herramientas, eliminamos el trabajo repetitivo y sumamos IA donde de verdad ayuda.",
+        "description": "Menos trabajo repetitivo en tu día a día, e IA solo donde de verdad ayuda.",
         "points": [
           "Flujos de trabajo automáticos",
           "Integración entre sistemas y APIs",
@@ -103,7 +114,7 @@
   },
   "showcase": {
     "title": "Así se ve lo que construimos",
-    "lead": "Sistemas claros, hechos para el día a día de tu equipo. Este es un ejemplo ilustrativo con datos de muestra.",
+    "lead": "Un sistema hecho para tu negocio trabaja por ti: responde, avisa y reporta solo. Ejemplo ilustrativo con datos de muestra.",
     "badge": "Ejemplo ilustrativo · datos de muestra",
     "app": "Panel de operación",
     "today": "Hoy",
@@ -174,15 +185,41 @@
       "S",
       "D"
     ],
-    "auto": "Reporte semanal enviado por correo automáticamente"
+    "auto": "Reporte semanal enviado por correo automáticamente",
+    "assistantTab": "Asistente con IA",
+    "live": {
+      "alert": {
+        "tag": "Aviso automático",
+        "title": "Te avisa antes de que falte",
+        "item": "Cemento gris 50 kg",
+        "detail": "Quedan 8 · mínimo 20",
+        "action": "Orden de compra lista"
+      },
+      "whatsapp": {
+        "tag": "WhatsApp",
+        "title": "Le responde a tu cliente",
+        "msg": "Hola, tu pedido P-1047 ya va en camino. Llega hoy antes de las 5.",
+        "meta": "Enviado automáticamente"
+      },
+      "report": {
+        "tag": "Reporte",
+        "title": "Te manda el reporte solo",
+        "total": "$44,850",
+        "delta": "+12% vs. semana pasada",
+        "meta": "Cada lunes, por correo"
+      }
+    }
   },
   "process": {
     "title": "Cómo trabajamos",
-    "lead": "Tres pasos, sin rodeos.",
+    "lead": "Sin sorpresas: sabes cuánto cuesta, cuándo lo recibes y qué pasa después.",
+    "ctaLead": "El primer paso no cuesta nada.",
+    "cta": "Agendar mi sesión sin costo",
     "steps": [
       {
         "name": "Platicamos",
-        "description": "Nos cuentas qué necesitas en una sesión sin costo. Te damos precio y plazo fijos.",
+        "title": "Sabes el precio antes de empezar",
+        "description": "En una sesión sin costo nos cuentas qué necesitas. Sales con precio cerrado y plazo fijo.",
         "card": {
           "title": "Propuesta",
           "rows": [
@@ -194,7 +231,8 @@
       },
       {
         "name": "Construimos",
-        "description": "Trabajamos por etapas y cada semana ves y pruebas el avance.",
+        "title": "Lo construimos con tu opinión",
+        "description": "Cada semana pruebas el avance y nos dices qué opinas. Ajustamos sobre la marcha, no al final.",
         "card": {
           "title": "Avance de la semana",
           "rows": [
@@ -205,7 +243,8 @@
       },
       {
         "name": "Te acompañamos",
-        "description": "Lanzamos y seguimos contigo. Si algo falla, lo arreglamos sin costo.",
+        "title": "No te quedas solo al lanzar",
+        "description": "Seguimos contigo. Si algo falla, lo arreglamos sin costo.",
         "card": {
           "title": "Soporte",
           "rows": [
@@ -299,8 +338,8 @@
     ]
   },
   "contact": {
-    "title": "Cuéntanos qué quieres construir.",
-    "lead": "Responde tres preguntas rápidas y agenda tu sesión de descubrimiento sin costo. Trabajamos en línea, estés donde estés.",
+    "title": "Tú lo describes. Nosotros lo construimos.",
+    "lead": "Nos enfocamos en quien lo va a usar: que sea simple, rápido y se sienta premium. Responde tres preguntas rápidas y agenda tu sesión de descubrimiento sin costo.",
     "cta": "Empezar mi proyecto",
     "email": "O escríbenos a",
     "direct": "o escríbenos directo por WhatsApp"
@@ -357,5 +396,38 @@
     "greeting": "Hola Strok",
     "iam": ", soy {name}",
     "closing": "Me gustaría agendar una sesión de descubrimiento."
+  },
+  "assistant": {
+    "thinking": "Pensando",
+    "thought": "Pensó",
+    "sources": "Consultó:",
+    "placeholder": "Pregúntale lo que sea a tu negocio…",
+    "model": "Asistente de tu negocio",
+    "turns": [
+      {
+        "q": "¿Cuánto vendimos esta semana y qué falta surtir?",
+        "a": "Esta semana llevas **$44,850** en pedidos, 12% más que la semana pasada. Hay **5 productos con stock bajo**; el más urgente es el cemento gris de 50 kg (quedan 8). ¿Preparo la orden de compra?",
+        "tools": [
+          "Pedidos",
+          "Inventario"
+        ]
+      },
+      {
+        "q": "¿Qué cliente compra más?",
+        "a": "**Distribuidora · Mayoreo** es tu mejor cliente: **$21,300** este mes, casi la mitad de tus ventas. Compra cada 9 días en promedio, así que su próximo pedido debería llegar el jueves.",
+        "tools": [
+          "Clientes",
+          "Pedidos"
+        ]
+      },
+      {
+        "q": "Manda el reporte de la semana",
+        "a": "Listo. Armé el reporte con **ventas por día**, pedidos por estado y productos más vendidos, y lo mandé por correo a ti y a tu socio.",
+        "tools": [
+          "Reportes",
+          "Correo"
+        ]
+      }
+    ]
   }
 }

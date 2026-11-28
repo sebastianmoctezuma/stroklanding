@@ -100,6 +100,10 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Qué:** tres frentes (respeta el máximo de 3): **Software a la medida** · **Sitios web y tiendas en línea** (landing pages, e-commerce, catálogos digitales, invitaciones digitales) · **Automatización e inteligencia artificial**.
 - **Por qué:** los clientes también piden landing pages, tiendas, catálogos e invitaciones; deben encontrarlo en la página, en el asistente ("Una página web, landing o tienda en línea", "Un catálogo o invitación digital") y en Google (meta descripción y datos estructurados).
 - **Reemplazada:** Software a la medida · Automatización e integraciones · IA aplicada (no mencionaba nada de web).
+- **Diseño de cada fila (2026-11-27):** dos columnas. Izquierda: ícono de metal + nombre + una frase de **para qué te sirve** (resultado, no lista). Derecha: placa con los puntos en rejilla de 2, cada uno con bloque lima y palomita negra. Sin etiqueta "Incluye" visible (solo en el nombre accesible de la lista).
+- **Por qué:** antes había tres columnas y la descripción repetía la lista ("Sistemas internos, plataformas y apps…" junto a "Sistemas internos / Plataformas y apps web"). Ahora la descripción dice el beneficio y la lista dice qué se entrega; nada se dice dos veces.
+- **Reemplazada (no repetir):** descripción que enumeraba lo mismo que "Incluye"; lista "Incluye" como renglones sueltos con hairline (sin diseño); etiqueta "INCLUYE" + contador repetida en cada fila; etiqueta "INCLUYE" única flotando arriba de la columna.
+- **Íconos de metal:** plata satinada cepillada en tiempo real (WebGL, un solo motor compartido en `src/components/metal/`), sin reflejo de color: plata neutra. **Rechazado tres veces:** reflejo lima en el metal (filo neón, luz suave lavada, tinte amplio); el lima se queda en la interfaz (palomitas, botones). Chat y moneda de Contacto: metal líquido con película tornasol que fluye (como el escudo de Plata). En claro, estudio de clave alta como Plata; en oscuro, grafito para que no deslumbre. Movimiento mínimo (flotan apenas) y una tira de luz que barre la superficie; no siguen el mouse ni se abren en piezas. **Rechazado:** cromo espejo (se veía plástico), reflejos negros, piezas que se separan, seguir el cursor.
 
 ### 4.1c Revisión del inglés
 - **Qué:** el inglés se escribe como inglés nativo, no como traducción: contracciones ("doesn't", "I'm"), términos usuales ("Out for delivery", "Walk-in", "Ongoing support") y etiquetas que se lean bien dentro del mensaje de WhatsApp ("Project:" en lugar de "I want:").
@@ -109,9 +113,9 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Por qué:** el cliente compra lo que puede imaginar. Se evitan nombres para no coincidir con negocios reales de Tampico.
 
 ### 4.2a Proceso: "Cómo trabajamos · Tres pasos, sin rodeos"
-- **Qué:** tres pasos en una línea (vertical en móvil): **Platicamos** (sesión sin costo, precio y plazo fijos) · **Construimos** (avance cada semana) · **Te acompañamos** (si algo falla, se arregla sin costo). Cada paso tiene dos frases cortas y una mini muestra de lo que recibe el cliente: la propuesta, la barra de avance semanal, el aviso de soporte. Los pasos van unidos por una sola vía continua: al entrar en pantalla, una chispa lima corre de paso en paso; al llegar, el círculo con el número se rellena con un pequeño rebote, el número cambia a palomita, sale una onda y aparece la muestra de ese paso.
+- **Qué (2026-11-27):** tres columnas estáticas en clave de inbound: etiqueta chica (`01 · PLATICAMOS`), un titular que responde la duda del cliente y una frase. **Sabes el precio antes de empezar** · **Lo construimos con tu opinión** (cada semana prueba el avance y da su retroalimentación; se ajusta sobre la marcha) · **No te quedas solo al lanzar**. Cierra con "El primer paso no cuesta nada." + botón "Agendar mi sesión sin costo" (abre el asistente de proyecto). Solo compromisos ya confirmados. Versión anterior del mismo día (nombre + una frase, sin cierre) reemplazada: informaba pero no atraía ni pedía nada.
 - **Por qué:** el cliente debe entenderlo de un vistazo, sin rodeos; corto y concreto.
-- **Reemplazadas (no repetir):** líneas sueltas por paso con numeritos arriba del título (correcto pero sin personalidad); escalera de tres columnas con pilas de cubos y texto genérico; la S de Strok armándose con frases tipo "Primero escuchamos / Construimos a la vista / Y nos quedamos" (forzado, largo, con acomodo de plantilla).
+- **Reemplazadas (no repetir):** tres paneles tipo acordeón que se abren con el scroll, con número gigante al fondo (rechazado: recargado); tres columnas unidas por una vía con chispa lima y círculos que cambian a palomita (primero automática, luego ligada al scroll; el dueño la vio común, "a lo wey"); líneas sueltas por paso con numeritos arriba del título (correcto pero sin personalidad); escalera de tres columnas con pilas de cubos y texto genérico; la S de Strok armándose con frases tipo "Primero escuchamos / Construimos a la vista / Y nos quedamos" (forzado, largo, con acomodo de plantilla).
 - **Dónde:** `src/components/process-builder.tsx`, textos en `process`.
 
 ### 4.2b Diferenciador: "Lo que nos hace distintos"
@@ -223,3 +227,26 @@ Orden: Hero → ¿Te suena familiar? → Servicios → Así se ve lo que constru
 - **Qué:** las decisiones de los videos (herramientas, look, voz, a quién le hablamos, cómo cierran, Instagram vs. TikTok e historial de versiones rechazadas) viven en `docs/contenido-redes.md`.
 - **Resumen de lo vigente:** Instagram le habla al dueño de negocio; TikTok, al público general con curiosidades de tecnología; todo faceless, producido por Claude; nada inventado y cifras marcadas como ejemplo; sin venta ni remate de logo al final: el video termina en la acción (comentar) y corta; voz "Brian" (ElevenLabs v4).
 
+
+### Modo claro retirado (2026-11-27)
+- **Qué:** el sitio es solo oscuro. Se quitó el toggle del header y la preferencia guardada (`strok-theme`) se limpia al cargar. Los tokens claros siguen en `globals.css` pero nada los activa.
+- **Por qué:** decisión del dueño; el look de la marca (plata sobre negro, lima) vive en oscuro.
+
+### Navbar flotante y placas de vidrio (2026-11-27)
+- **Navbar:** al salir del hero es un panel flotante redondeado completo (radio 1.5rem) con filo fino parejo en todo el contorno y desenfoque normal. **Rechazado:** filo solo abajo ("se ve raro"); panel sin filo (no se leía la forma); filtro líquido SVG en el header (se desfasaba y dejaba el vidrio a medias).
+- **Placas "incluye" de Servicios:** liquid glass (translúcidas, brillo arriba, filo fino, divisores de 1px).
+- **Nosotros:** cada punto lleva un ícono alusivo en una ficha (sistemas en producción, apps y plataformas, industrias).
+
+### "Así se ve lo que construimos": bento de liquid glass (2026-11-27)
+- **Qué:** cuatro tarjetas de vidrio sobre dos luces tenues: el asistente con IA (grande) y tres cosas que el sistema hace solo: **Te avisa antes de que falte** (stock bajo → orden de compra lista), **Le responde a tu cliente** (WhatsApp automático), **Te manda el reporte solo** (cada lunes). Datos de muestra, con la etiqueta de ejemplo ilustrativo.
+- **Por qué:** el dueño vio el asistente solo, en un marco de ventana, como algo que no daba valor. Ahora cada tarjeta nombra un beneficio concreto.
+- **Reemplazada:** asistente solo dentro de un marco tipo ventana de app.
+
+### "Con un sistema a tu medida…" reemplaza a "Así se ve lo que construimos" (2026-11-27)
+- **Qué:** sección espejo de "Tu negocio crece, pero…": las mismas seis situaciones ya resueltas (el inventario se actualiza solo, capturas una sola vez, etc.), misma tipografía, palomita lima, cierre con botón. Estática, sin demos ni datos de muestra.
+- **Por qué:** al dueño le gusta "Tu negocio crece, pero…" por simple y porque el cliente se identifica; el demo (chat de IA y tarjetas de vidrio con datos inventados) "no tenía sentido".
+- **Rechazadas (no repetir):** asistente de IA en marco de ventana; bento de liquid glass con asistente + tres tarjetas automáticas. Propuesta no construida: calculadora de horas.
+
+### Sección espejo retirada y cierre nuevo (2026-11-27)
+- **Qué:** se quitó "Con un sistema a tu medida…" (el dueño la pidió fuera). La página pasa de Servicios a Cómo trabajamos. El titular de Contacto es ahora **"Tú lo describes. Nosotros lo construimos."** y su bajada abre con "Nos enfocamos en quien lo va a usar: que sea simple, rápido y se sienta premium." (general a propósito: Strok no solo hace software a la medida; principio tipo Google de poner primero al usuario).
+- **Orden actual:** Hero → Tu negocio crece, pero… → Servicios → Cómo trabajamos → Lo que nos hace distintos → Nosotros → Preguntas → Contacto.

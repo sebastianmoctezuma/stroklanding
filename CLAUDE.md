@@ -43,7 +43,7 @@ Next.js (App Router), TypeScript, Tailwind, Vercel. Para backend cuando aplique:
 - Estilo: premium, limpio, profesional, sin exagerar. Nada de degradados llamativos ni ilustraciones genéricas.
 
 ## Landing (prioridad actual)
-Una sola página, modo oscuro por defecto con toggle a modo claro en el header (se guarda en localStorage).
+Una sola página, **solo modo oscuro** (el modo claro y su toggle se quitaron el 2026-11-27; no volver a agregarlos sin que el dueño lo pida).
 - Bilingüe: español (default) e inglés, con selector de idioma visible. Todo el copy en archivos de traducción, nada hardcodeado.
 
 Secciones:
@@ -61,7 +61,7 @@ Secciones:
 - Contacto: asistente de 3 preguntas de toque en un modal liquid glass ("Empezar mi proyecto" y "Cuéntanos qué necesitas") que termina abriendo WhatsApp con el mensaje ya redactado. No pide teléfono ni guarda datos: el número llega cuando el cliente envía el WhatsApp. Siempre hay una salida directa a WhatsApp sin el asistente. Si algún día se captura el número en el sitio, se necesita backend y aviso de privacidad.
 - **WhatsApp pendiente (2026-11-27):** no hay número de Strok todavía; el número personal del dueño se quitó. Con `NEXT_PUBLIC_WHATSAPP_NUMBER` vacío, `whatsappUrl()` devuelve `#whatsapp-pendiente` y `src/components/whatsapp-pending.tsx` intercepta el clic y muestra "WhatsApp está en camino" + enlace a Instagram; los datos estructurados omiten el teléfono. Al tener número, basta con poner la variable y todo vuelve a `wa.me`. Nunca volver a poner el número personal.
 - En móvil, botón flotante de WhatsApp (aparece tras el hero, se oculta en Contacto); el CTA del header solo en escritorio.
-- Header: barra liquid glass cuadrada, de lado a lado y pegada arriba (no pill flotante).
+- Header: sobre el hero va abierto, sin vidrio (estilo Roam: navegación a la izquierda, logo al centro, idioma y CTA a la derecha). Al salir del hero se vuelve un panel flotante de vidrio, redondeado completo y con filo fino parejo.
 - Sin anotaciones de geometría (cotas, marcas de registro, láminas "Fig.") ni muestras de la paleta en la página. La animación de ensamblaje del símbolo en el hero sí se queda.
 
 ## SEO y redes

@@ -2,7 +2,6 @@
 
 import {
   AnimatePresence,
-  LayoutGroup,
   motion,
   useReducedMotion,
 } from "motion/react";
@@ -12,17 +11,12 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   useTransition,
 } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { StrokLogo } from "./logo";
 import { ProjectButton } from "./project-wizard";
 
@@ -32,32 +26,22 @@ type Section = (typeof SECTIONS)[number];
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
 // Apple-style spring: quick, barely any bounce. Interruptible when the pointer changes its mind.
-const PILL_SPRING = { type: "spring", duration: 0.32, bounce: 0.12 } as const;
 
-/**
- * Switching locale re-renders <html> from the server layout, which drops the
- * data-theme attribute the toggle set. Re-apply the stored choice before paint.
- */
-function useThemePersistence() {
-  const locale = useLocale();
+/** El sitio es solo oscuro: se limpia la preferencia de tema claro que haya quedado guardada. */
+function useDarkOnly() {
   useLayoutEffect(() => {
-    let stored: string | null = null;
+    document.documentElement.removeAttribute("data-theme");
     try {
-      stored = localStorage.getItem("strok-theme");
+      localStorage.removeItem("strok-theme");
     } catch {}
-    const root = document.documentElement;
-    if (stored === "light") root.setAttribute("data-theme", "light");
-    else root.removeAttribute("data-theme");
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", stored === "light" ? "#f5f5f7" : "#0b0b0b");
-  }, [locale]);
+  }, []);
 }
 
 export function SiteHeader() {
-  useThemePersistence();
+  useDarkOnly();
   const t = useTranslations("nav");
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<Section | null>(null);
   const reduce = useReducedMotion();
@@ -79,7 +63,12 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const hero = document.getElementById("top");
+      const limit = hero ? hero.offsetTop + hero.offsetHeight * 0.55 : 400;
+      setPastHero(window.scrollY > limit);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -124,21 +113,15 @@ export function SiteHeader() {
           {t("skip")}
         </a>
         <LiquidFilter width={size.width} height={size.height} />
+        <div className={`header-wrap ${pastHero || open ? "is-floating" : ""}`}>
         <div
           ref={glassRef}
           data-scrolled={scrolled}
+          data-hero={!pastHero && !open}
           data-open={open}
-          className="glass"
+          className="glass header-glass"
         >
-          <div className="shell flex h-(--header-h) items-center gap-2">
-            <a
-              href="#top"
-              aria-label={t("home")}
-              className="mr-auto rounded-md text-fg"
-            >
-              <StrokLogo className="text-[1.15rem] sm:text-[1.4rem]" />
-            </a>
-
+          <div className="header-row flex h-(--header-h) items-center gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
             <nav aria-label={t("label")} className="hidden lg:block">
               <ul className="flex items-center gap-1">
                 {SECTIONS.map((id) => (
@@ -146,7 +129,7 @@ export function SiteHeader() {
                     <a
                       href={`#${id}`}
                       aria-current={active === id ? "location" : undefined}
-                      className={`on-glass block px-3 py-2 text-[0.875rem] transition-colors duration-150 hover:text-fg ${
+                      className={`on-glass block px-3 py-2 text-[0.9375rem] transition-colors duration-150 hover:text-fg ${
                         active === id ? "text-fg" : "text-muted-foreground"
                       }`}
                     >
@@ -157,14 +140,20 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            <div className="hidden items-center gap-1.5 lg:flex lg:pl-2">
-              <LanguageSwitch group="desktop" />
-              <ThemeToggle />
-            </div>
+            <a
+              href="#top"
+              aria-label={t("home")}
+              className="mr-auto rounded-md text-fg lg:mr-0 lg:justify-self-center"
+            >
+              <StrokLogo className="text-[1.15rem] sm:text-[1.4rem]" />
+            </a>
 
-            <span className="ml-1 hidden lg:block">
-              <ProjectButton label={t("cta")} size="sm" />
-            </span>
+            <div className="hidden items-center justify-end gap-1.5 lg:flex">
+              <LanguageSwitch group="desktop" />
+              <span className="ml-1">
+                <ProjectButton label={t("cta")} size="sm" className="btn-glass btn-glass-lime" />
+              </span>
+            </div>
 
             <button
               type="button"
@@ -213,7 +202,7 @@ export function SiteHeader() {
               >
                 <nav
                   aria-label={t("label")}
-                  className="shell border-t border-line pb-4 pt-2"
+                  className="border-t border-line px-5 pb-4 pt-2 sm:px-8"
                 >
                   <ul>
                     {SECTIONS.map((id, i) => (
@@ -239,12 +228,12 @@ export function SiteHeader() {
                   </ul>
                   <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
                     <LanguageSwitch group="mobile" />
-                    <ThemeToggle />
-                  </div>
+                        </div>
                 </nav>
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
         </div>
       </header>
     </TooltipProvider>
@@ -350,159 +339,92 @@ function LiquidFilter({ width, height }: { width: number; height: number }) {
   );
 }
 
+const LANG_SWITCH_CSS = `
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
+.enter,.hero-icon,.hero-dunes,.assemble-piece,.assemble-ghost{animation:none!important;opacity:1!important}`;
+
 function LanguageSwitch({ group }: { group: string }) {
   const t = useTranslations("nav");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
-  const reduce = useReducedMotion();
+  // Optimista: el indicador se mueve en el mismo frame del clic, sin esperar a la navegación.
+  const [shown, setShown] = useState<Locale>(locale);
+  const [seen, setSeen] = useState<Locale>(locale);
+  if (seen !== locale) {
+    setSeen(locale);
+    setShown(locale);
+  }
+  const idx = Math.max(0, routing.locales.indexOf(shown));
 
   const change = (next: Locale) => {
     if (next === locale) return;
+    setShown(next);
+    const root = document.documentElement;
     const hash = window.location.hash;
-    startTransition(() => {
-      router.replace(`${pathname}${hash}`, { locale: next, scroll: false });
+    // React reescribe los atributos de <html> al cambiar de locale, así que las reglas del
+    // cambio viven en un <style> propio: fundido corto y sin repetir las entradas del hero.
+    const style = document.createElement("style");
+    style.textContent = LANG_SWITCH_CSS;
+    document.head.appendChild(style);
+    const navigate = () =>
+      new Promise<void>((resolve) => {
+        const done = () => {
+          mo.disconnect();
+          clearTimeout(timer);
+          resolve();
+        };
+        // <html lang> trae región (es-MX), así que basta con que cambie.
+        const from = root.lang;
+        const mo = new MutationObserver(() => root.lang !== from && done());
+        const timer = setTimeout(done, 1500);
+        mo.observe(root, { attributes: true, attributeFilter: ["lang"] });
+        // Se fija la cookie aquí y se navega directo a la URL final: sin el rebote /es → 307 → /
+        // que hace el middleware cuando se pasa por el router de next-intl (2 viajes menos).
+        document.cookie = `NEXT_LOCALE=${next}; path=/; SameSite=Lax`;
+        startTransition(() => {
+          router.replace(`${getPathname({ href: pathname, locale: next })}${hash}`, { scroll: false });
+        });
+      });
+    const finish = () => setTimeout(() => style.remove(), 400);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Deja pintar el indicador ya movido y después un solo fundido corto de la página.
+    requestAnimationFrame(() => {
+      if (!reduceMotion && "startViewTransition" in document) {
+        document.startViewTransition(navigate).finished.finally(finish);
+      } else navigate().then(finish);
     });
   };
 
   return (
-    <LayoutGroup id={`lang-${group}`}>
-      <div
-        role="group"
-        aria-label={t("language")}
-        aria-busy={pending}
-        className="relative flex rounded-lg bg-well p-0.5"
-      >
-        {routing.locales.map((l) => (
-          <button
-            key={l}
-            type="button"
-            lang={l}
-            onClick={() => change(l)}
-            aria-pressed={l === locale}
-            className={`relative h-9 min-w-10 rounded-md px-2.5 text-[0.75rem] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
-              l === locale ? "text-fg" : "text-faint hover:text-fg"
-            }`}
-          >
-            {l === locale && (
-              <motion.span
-                layoutId="lang-thumb"
-                className="absolute inset-0 rounded-md bg-tint-strong shadow-[0_1px_2px_rgb(0_0_0/0.25)]"
-                transition={reduce ? { duration: 0 } : PILL_SPRING}
-              />
-            )}
-            <span className="relative">{l}</span>
-          </button>
-        ))}
-      </div>
-    </LayoutGroup>
-  );
-}
-
-type Theme = "dark" | "light";
-
-function subscribeTheme(onChange: () => void) {
-  const mo = new MutationObserver(onChange);
-  mo.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-  return () => mo.disconnect();
-}
-const readTheme = (): Theme =>
-  document.documentElement.getAttribute("data-theme") === "light"
-    ? "light"
-    : "dark";
-
-function ThemeToggle() {
-  const t = useTranslations("nav");
-  const theme = useSyncExternalStore<Theme>(
-    subscribeTheme,
-    readTheme,
-    () => "dark",
-  );
-
-  const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    const apply = () => {
-      document.documentElement.setAttribute("data-theme", next);
-      document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", next === "dark" ? "#0b0b0b" : "#f5f5f7");
-      try {
-        localStorage.setItem("strok-theme", next);
-      } catch {}
-    };
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    // One page-level crossfade instead of every element transitioning its own colours.
-    if (!reduceMotion && "startViewTransition" in document)
-      document.startViewTransition(apply);
-    else apply();
-  };
-
-  const isLight = theme === "light";
-
-  const label = isLight ? t("themeDark") : t("themeLight");
-
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={label}
-            className="press relative grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-tint hover:text-fg"
-          >
-            {/* Both icons stay mounted; they trade places with scale, blur and opacity. */}
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              className={`absolute size-[1.125rem] transition-[opacity,transform,filter] duration-200 ease-out-expo ${
-                isLight
-                  ? "scale-50 opacity-0 blur-[3px]"
-                  : "scale-100 opacity-100 blur-0"
-              }`}
-            >
-              <path
-                d="M16.5 11.2A6.7 6.7 0 0 1 8.8 3.5a6.7 6.7 0 1 0 7.7 7.7Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              className={`absolute size-[1.125rem] transition-[opacity,transform,filter] duration-200 ease-out-expo ${
-                isLight
-                  ? "scale-100 opacity-100 blur-0"
-                  : "scale-50 opacity-0 blur-[3px]"
-              }`}
-            >
-              <circle
-                cx="10"
-                cy="10"
-                r="3.25"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M10 2.5v1.75M10 15.75v1.75M2.5 10h1.75M15.75 10h1.75M4.7 4.7l1.24 1.24M14.06 14.06l1.24 1.24M4.7 15.3l1.24-1.24M14.06 5.94l1.24-1.24"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-        }
+    <div
+      role="group"
+      aria-label={t("language")}
+      aria-busy={pending}
+      data-group={group}
+      className="lang-switch relative grid grid-cols-2 rounded-lg bg-well p-0.5"
+    >
+      <span
+        aria-hidden="true"
+        className="lang-thumb pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-0.125rem)] rounded-md bg-tint-strong shadow-[0_1px_2px_rgb(0_0_0/0.25)]"
+        style={{ transform: `translateX(${idx * 100}%)` }}
       />
-      <TooltipContent side="bottom">{label}</TooltipContent>
-    </Tooltip>
+      {routing.locales.map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          onClick={() => change(l)}
+          aria-pressed={l === shown}
+          className={`relative h-9 min-w-10 rounded-md px-2.5 text-[0.75rem] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
+            l === shown ? "text-fg" : "text-faint hover:text-fg"
+          }`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
   );
 }
+
